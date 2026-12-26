@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 3 · The Double Refund · Keep the Ride Running</title>
 <meta name="description" content="Keep the Ride Running: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
+<meta property="og:type" content="website"><meta property="og:title" content="Lab 3 · The Double Refund · Keep the Ride Running"><meta property="og:description" content="The money moved. The answer didn&amp;#39;t come back. What now?"><meta property="og:image" content="https://varoonsahgal.github.io/keep-the-ride-running/images/card.png"><meta property="og:url" content="https://varoonsahgal.github.io/keep-the-ride-running/lab03.html"><meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261225a">
+<link rel="stylesheet" href="assets/site.css?v=20261226a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2310192B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214%22%20r%3D%228%22%20stroke%3D%22%23FFC845%22%2F%3E%3Cpath%20d%3D%22M16%206v16M8%2014h16M10.4%208.4l11.2%2011.2M21.6%208.4L10.4%2019.6%22%20stroke%3D%22%23FFC845%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16%2014l-5%2013M16%2014l5%2013M9%2027h14%22%20stroke%3D%22%23FF7A59%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22%23FF7A59%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%233DDCA0%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%236CC5FF%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%23A98BFF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 </head>
 <body data-page="lab03" data-lab-minutes="75">
@@ -69,10 +70,12 @@ python park.py ledger ORD-1019
   TB-0002  ORD-1019  $72.00  settled  09:00:08
 </code></pre>
 <p class="why"><strong>Why:</strong> the first payment settled at 09:00:03. Our code waited until 09:00:08, heard nothing, and asked again. Both sides did what they were told.</p>
-<figure class="diagram"><img src="images/diagrams/lab03-lost-answer.svg" alt="A sequence: Pip asks TokenBooth to pay, TokenBooth pays, the answer is lost, Pip asks again, TokenBooth pays again" loading="lazy"><figcaption>From where Pip stands, &#39;never arrived&#39; and &#39;arrived, answer lost&#39; look exactly the same.</figcaption></figure>
+<p>Now sit in Pip&#39;s chair. Each round is a new guest and a new timeout. Did the money move? Play at least five rounds.</p>
+<div class="lab-toy" data-toy="coin"><noscript><img src="images/diagrams/lab03-lost-answer.svg" alt="Pip asks TokenBooth to pay, TokenBooth pays, the answer is lost, Pip asks again and TokenBooth pays again"></noscript></div>
+
 <div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Timeout</span><p>A <strong>timeout</strong> is a decision to stop waiting. It says nothing about the other side. The request may have been lost on the way there, or the answer on the way back. Posting a letter works the same way: no reply does not mean it never arrived. So after a timeout on a payment, there are two possible worlds, and you can&#39;t tell which one you are in.</p>
 </div></div>
-<div class="callout predict"><div class="ico">🎟️</div><div><span class="box-lbl">Predict first</span><p>The simplest fix is to never try again. Who in this scenario would that hurt? Decide, then look at the traces of <code>REQ-302</code> and <code>REQ-303</code>: neither first try moved any money. Without a second try, both go home unpaid.</p>
+<div class="callout predict"><div class="ico">🎟️</div><div><span class="box-lbl">Predict first</span><p>The simplest fix is to never try again. How many of these guests would then go home unpaid? Pick a number, then read the traces. Count the first tries that moved no money.</p>
 </div></div>
 <section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">What did the timeout on REQ-301&#39;s first try prove?</p><ol class="opts"><li><button type="button" data-ok="0">The payment failed</button><div class="fb" hidden>The ledger shows it settled at 09:00:03.</div></li><li><button type="button" data-ok="0">TokenBooth was down</button><div class="fb" hidden>It paid within a second. Only the answer was lost.</div></li><li><button type="button" data-ok="1">Only that no answer came within five seconds</button><div class="fb" hidden>Right. Anything more is a guess, and the guess cost $72 (step 1.2).</div></li></ol></div></section>
 <h2 id="part-2-give-the-refund-a-name">Part 2 · Give the refund a name</h2>
@@ -264,7 +267,7 @@ python park.py check 3
 <li><strong>A timeout is not a no.</strong> It means you stopped listening.</li>
 <li><strong>Same intent, same key.</strong> Build it from the request, never from the try.</li>
 <li><strong>Too broad blocks, too narrow repeats.</strong> Test your key against both.</li>
-<li><strong>Look before you ask again.</strong> A question is free. A payment is not.</li>
+<li><strong>An empty look-up is not a no.</strong> The payment may still be on its way. That&#39;s why the answer is <code>uncertain</code>, not <code>failed</code>.</li>
 <li><strong>Give the model an honest word.</strong> Return <code>uncertain</code>, and Pip tells the truth.</li>
 </ul>
 </div></div>
@@ -277,6 +280,6 @@ python park.py check 3
 </main>
 <footer><span><b>Keep the Ride Running</b> · Gravity Grove, TokenBooth, their people and their guests are fictional, created for training.</span><span>Pip is a scripted stand-in for a language model, so every run gives the same result.</span></footer>
 <div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
-<script src="assets/site.js?v=20261225a"></script>
+<script src="assets/site.js?v=20261226a"></script>
 </body>
 </html>

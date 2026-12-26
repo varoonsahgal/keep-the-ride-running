@@ -267,7 +267,7 @@ Going to 4 is one step too far: only 36 are solved. Guests with a ride question 
 > - **An agent can always choose one more step.** Code has to hold the purse.
 > - **Watch the slow end.** Averages hide the people who suffer.
 > - **More workers don't fix a stuck one.** Decide when a conversation has to end.
-> - **Limit steps, time and money.** Set each just above what a good conversation needs.
+> - **A tight limit does harm.** At 3 calls, 36 guests were paid and then handed to a person who might pay them again. Set it just above what a good conversation needs.
 > - **Hand over early and with the details.** Giving up well is a feature.
 
 **Next:** that is Day 2. Tomorrow starts with Lab 9 · Sandbags First, where a faster, happier Pip is about to go live.

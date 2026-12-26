@@ -2,14 +2,15 @@
 // Notes: cue = clock time and minutes. Everything on a slide must fit; open slides/index.html?check to test.
 import fs from 'node:fs';
 import { DAYS, LABS } from './build.mjs';
-const V = '20261225a', out = []; let day = 1, sec = 'Welcome';
+const V = '20261226a', out = []; let day = 1, sec = 'Welcome';
 const md = s => s.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/_([^_]+)_/g, '<em>$1</em>');
 const notes = (cue, ...p) => `<aside class="notes"><p class="cue">${cue}</p>${p.map(x => `<p>${md(x)}</p>`).join('')}</aside>`;
 const add = (title, cls, inner, n) => out.push(`<!-- ${String(out.length + 1).padStart(2, '0')} -->\n<section class="slide d${day} ${cls}" data-title="${title.replace(/[_*]/g, "").replace(/"/g, "&quot;")}" data-sec="${sec}">\n${inner}\n${notes(...n)}\n</section>\n`);
 const K = k => `<p class="kicker reveal">${k}</p>`, H = h => `<h2 class="reveal" style="--d:.08s">${md(h)}</h2>`, wrap = x => `<div class="content">${x}</div>`;
 const PIP = mood => `<svg viewBox="-60 -56 120 110" aria-hidden="true"><path d="M-24-20Q0-48 24-20z" fill="#FF7A59"/><path d="M-9-31L-12-20H-4L-3-34zM5-34L5-20H13L11-31z" fill="#FFF4DC"/><circle cy="-39" r="4.5" fill="#FFC845"/><rect x="-30" y="-21" width="60" height="50" rx="19" fill="#FFF4DC"/><rect x="-22" y="-13" width="44" height="34" rx="13" fill="#10192B"/><circle cx="-9" r="4" fill="#3DDCA0"/><circle cx="9" r="4" fill="#3DDCA0"/><path d="${mood === 'oh' ? 'M-4 12a4 4.5 0 1 0 8 0a4 4.5 0 1 0-8 0' : 'M-11 9Q0 20 11 9'}" fill="none" stroke="#3DDCA0" stroke-width="3" stroke-linecap="round"/></svg>`;
 const WHEEL = fs.readFileSync(new URL('../pages/index.html', import.meta.url), 'utf8').match(/<div class="hero-art"[^>]*>\s*(<svg[\s\S]*?<\/svg>)/)[1];
-const wheel = i => WHEEL.replace(/id="(g1|fd|mk)"/g, `id="$1x${i}"`).replace(/url\(#(g1|fd|mk)\)/g, `url(#$1x${i})`);
+const BURSTS = [[60, 70, '#FFC845', 0], [470, 50, '#FF7A59', .9], [500, 230, '#A98BFF', 1.7], [30, 220, '#6CC5FF', 2.3]].map(([x, y, c, t]) => `<g stroke="${c}" stroke-width="4" stroke-linecap="round" style="animation:bulb 3.2s ${t}s ease-in-out infinite">${Array.from({ length: 12 }, (_, k) => { const a = k * Math.PI / 6, p = r => `${(x + r * Math.cos(a)).toFixed(1)} ${(y + r * Math.sin(a)).toFixed(1)}`; return `<path d="M${p(13)}L${p(k % 2 ? 26 : 36)}"/>`; }).join('')}</g>`).join('');
+const wheel = i => WHEEL.replace(/<a href="lab(\d\d)\.html" class="cab"/g, (m, n) => i && +n > i * 4 ? '<g class="cab"' : '<g class="cab is-done"').replace(/<\/a>/g, '</g>').replace('</svg>', i === 3 ? BURSTS + '</svg>' : '</svg>').replace(/id="(g1|fd|mk)"/g, `id="$1x${i}"`).replace(/url\(#(g1|fd|mk)\)/g, `url(#$1x${i})`);
 const pip = (m, c = 'corner') => `<div class="pip-${c} vis reveal" style="--d:.4s">${PIP(m)}</div>`;
 const D = n => `../images/diagrams/${n}.svg`, SH = n => `../images/shots/${n}.webp`;
 
@@ -124,7 +125,7 @@ ask('Lunch is over. Vote.', 'Which one should wake Dex at 3 a.m.?', ['The park i
 lab(11, ['Listen to the noise', 'Wait for a streak', 'Two rules', 'Challenge'], ['12:32 · to 13:15', 'Common stall: quiet minutes must neither count nor reset the streak.', 'Compare detection times in the chat. Solution: outage at 54, leak at 53.']);
 takes('Count the Till, Radio Check', ['Compare in _both_ directions.', 'Running it twice must be _boring_.', 'Alert on _harm_, with a _first action_.'], ['13:15 · 2 min', 'Two labs in one slide. We need the time for tonight.']);
 fig('Tonight', 'Five moves, always in this order', D('lab12-five-moves'), '', ['13:17 · 5 min', 'Do it with your hand: thumb is stop, little finger is report.', 'The hardest one is the first. Under stress everybody wants to understand before they stop.']);
-cards('Rules of the night', 'You are on the radio', [['Alone', 'Your callsign, your faults', 'Your neighbour has a different night.'], ['Quiet', 'Three causes', 'One is loud. Two hide behind it.'], ['Winning', '80 points', 'And no overpaid guest without a person on it.']],
+cards('Rules of the night', 'You are on the radio', [['Alone', 'Your callsign, your faults', 'Your neighbour has a different night.'], ['Quiet', 'Three causes', 'One is loud. Two hide behind it.'], ['Winning', '80 points', 'Nobody is still owed money. A person looks at everyone who got too much.']],
   ['13:22 · 3 min', 'Callsign: initials plus two digits. Forty more guests come only when they type `wave2`.', 'You play Nana. At 13:55 ask over the radio: "How many guests, and has it stopped?"', 'Everyone must have green checks 1 to 11. Give out the last catch-up word now.']);
 lab(12, ['Stop and look', 'Find three causes', 'Fix, then prove', 'Repair and report'], ['13:25 · 90 min, to 14:55', '13:40 refunds should be off everywhere. 14:05 at least two causes named. 14:30 wave 2 in. 14:45 submit.', 'Rescue ladder: point at the field guide, then ask "what does this cause not explain?", then the table in the instructor guide.', 'Trap: `work` pays stored wrong amounts. Let it happen. It is a good story for the review.']);
 cards('Incident review', 'No names. Four questions.', [['1', 'What did guests feel?', 'And for how long?'], ['2', 'What made it possible?', 'A missing check, not a careless person.'], ['3', 'What made it smaller?', 'Keep that.'], ['4', 'What will a computer do next time?', '"Be careful" isn\'t an answer.']],
@@ -139,7 +140,7 @@ add('Lights out', 's-title', `<div class="content"><p class="pretitle reveal">Ev
 const FAV = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#10192B"/><circle cx="16" cy="14" r="8" fill="none" stroke="#FFC845" stroke-width="2"/><path d="M16 14l-5 13M16 14l5 13" stroke="#FF7A59" stroke-width="2"/></svg>');
 fs.writeFileSync(new URL('../docs/slides/index.html', import.meta.url), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keep the Ride Running · Slides</title><meta name="description" content="Slides for Keep the Ride Running, a three-day hands-on course on AI agents in production."><meta name="theme-color" content="#10192B">
+<title>Keep the Ride Running · Slides</title><meta name="description" content="Slides for Keep the Ride Running, a three-day hands-on course on AI agents in production."><meta name="theme-color" content="#10192B"><meta property="og:title" content="Keep the Ride Running · Slides"><meta property="og:image" content="https://varoonsahgal.github.io/keep-the-ride-running/images/card.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${FAV}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"><link rel="stylesheet" href="deck.css?v=${V}">
 </head><body><div class="viewport" id="viewport"><div class="stage" id="stage">

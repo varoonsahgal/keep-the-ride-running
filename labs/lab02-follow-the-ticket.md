@@ -350,7 +350,7 @@ TokenBooth is not the slow part. The model is, by a factor of eight. Don't add `
 
 > [!TAKEAWAYS]
 > - **Read from the top, stop at the first surprise.** The rest is usually an echo.
-> - **An agent can fail with every step green.** The wrong tool, used correctly, leaves no error.
+> - **An agent can fail with every step green.** Two of Sunday's three complaints had no error in the trace. An alert on errors would have found only Otis.
 > - **One span per attempt.** Retries you can't see are retries you can't explain.
 > - **A green parent over red children** means someone swallowed an error.
 > - **Hide private data when you write it,** not when you show it.

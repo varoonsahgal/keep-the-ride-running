@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 10 · Count the Till · Keep the Ride Running</title>
 <meta name="description" content="Keep the Ride Running: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
+<meta property="og:type" content="website"><meta property="og:title" content="Lab 10 · Count the Till · Keep the Ride Running"><meta property="og:description" content="Two lists of the same night. They don&amp;#39;t agree, and one of them moved real money."><meta property="og:image" content="https://varoonsahgal.github.io/keep-the-ride-running/images/card.png"><meta property="og:url" content="https://varoonsahgal.github.io/keep-the-ride-running/lab10.html"><meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261225a">
+<link rel="stylesheet" href="assets/site.css?v=20261226a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2310192B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214%22%20r%3D%228%22%20stroke%3D%22%23FFC845%22%2F%3E%3Cpath%20d%3D%22M16%206v16M8%2014h16M10.4%208.4l11.2%2011.2M21.6%208.4L10.4%2019.6%22%20stroke%3D%22%23FFC845%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16%2014l-5%2013M16%2014l5%2013M9%2027h14%22%20stroke%3D%22%23FF7A59%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22%23FF7A59%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%233DDCA0%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%236CC5FF%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%23A98BFF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 </head>
 <body data-page="lab10" data-lab-minutes="50">
@@ -62,7 +63,9 @@
 <pre><code>python park.py ops
 python park.py ledger
 </code></pre>
-<p>There are 30 operations and 31 ledger rows. Find <strong>two</strong> differences yourself. Look for an order that appears twice in the ledger, and for one that is in only one of the lists.</p>
+<div class="callout predict"><div class="ico">🎟️</div><div><span class="box-lbl">Predict first</span><p>Our settled refunds add up to $1,880. TokenBooth&#39;s ledger says $2,008. How many refunds are wrong tonight? Pick a number.</p>
+</div></div>
+<p>Then find <strong>two</strong> differences by eye. Look for an order that appears twice in the ledger, and for one that is in only one of the lists.</p>
 <p class="see"><strong>You should see:</strong> at least one order with two payments, near the end of the ledger.</p>
 <p class="why"><strong>Why:</strong> now you know what a difference looks like, and why nobody will do this by eye every morning.</p>
 <div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Reconciliation and drift</span><p><strong>Reconciliation</strong> means comparing two records of the same events and explaining every difference. You do it when you check your bank statement against your receipts. The differences are called <strong>drift</strong>. Some drift is normal in any system that spans two companies. Drift that nobody looks at is how small losses become large ones.</p>
@@ -121,7 +124,7 @@ python park.py ledger
   duplicate     OP-D23     ORD-1375  TB-0031  9800
   orphan        -          ORD-1383  TB-0032  6400
 </code></pre>
-<p class="why"><strong>Why:</strong> each kind has its own cause and its own repair. A single number, &quot;seven problems&quot;, would help nobody.</p>
+<p class="why"><strong>Why:</strong> by the totals, the books are only $128 apart. The missing $98 and the duplicate $98 cancel each other out. Seven problems hid behind one small number.</p>
 <details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
 
 <p>For each operation, collect the ledger rows with the same <code>order_id</code>. The number of rows, 0, 1 or 2, already tells you most of the story.</p>
@@ -250,7 +253,7 @@ print(f&quot;Overpaid: ${total / 100:.2f}&quot;)
 <ul>
 <li><strong>Rollback is not repair.</strong> Someone has to count the till.</li>
 <li><strong>Compare in both directions.</strong> What you never recorded is only on their list.</li>
-<li><strong>Sort before you fix.</strong> Each kind has its own cause and its own repair.</li>
+<li><strong>Two books can agree and both be wrong.</strong> Three refunds matched at $128. Only the policy said $64.</li>
 <li><strong>Finish promises. Don&#39;t take back gifts.</strong> New decisions belong to people.</li>
 <li><strong>Running twice must be boring.</strong> Same key, same ticket, no surprise.</li>
 </ul>
@@ -264,6 +267,6 @@ print(f&quot;Overpaid: ${total / 100:.2f}&quot;)
 </main>
 <footer><span><b>Keep the Ride Running</b> · Gravity Grove, TokenBooth, their people and their guests are fictional, created for training.</span><span>Pip is a scripted stand-in for a language model, so every run gives the same result.</span></footer>
 <div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
-<script src="assets/site.js?v=20261225a"></script>
+<script src="assets/site.js?v=20261226a"></script>
 </body>
 </html>

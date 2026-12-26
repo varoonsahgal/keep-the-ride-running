@@ -7,7 +7,7 @@
 | **Time** | 65 min |
 | **Level** | Basic Python, classes |
 | **You need** | Lab 3 finished, or your instructor's word: `python park.py catchup 4 WORD` |
-| **You'll leave with** | An outage night with 16 calls to the payment company in place of 145 |
+| **You'll leave with** | An outage night that spares the payment company, and the price of doing so |
 
 > [!STORY] Dex Okafor · platform lead
 > "TokenBooth had a bad five minutes last night. Their engineer rang me and asked, very politely, if we could stop hammering them while they restart. Forty guests, a hundred and forty calls to a system that was already on the floor. Every one of those was us."
@@ -173,6 +173,9 @@ The `for` loop goes away. So do the `except` branches for timeouts and rate limi
 
 ### 3.3 · Play the outage again {4 min}
 
+> [!PREDICT]
+> The breaker cuts the calls. Does it also change how many guests get paid tonight? Decide before you run it.
+
 ```
 python park.py run outage
 python park.py trace REQ-410
@@ -185,7 +188,7 @@ python park.py check 3
 ![The Control Room after the fix, with 16 calls to TokenBooth, 5 texts sent and 35 tickets waiting](images/shots/lab04-after.webp "Same 5 guests completed, 16 calls. The other 35 are marked failed, because the ledger has no payment for them. Pip told them so honestly, and each has a ticket on the right.")
 
 > [!PROVED]
-> Fewer calls, same result for guests, and a provider that can get back on its feet. The score still says 35 failed, because no money moved yet. Those refunds are waiting safely, and nobody was told good news.
+> The same 5 guests are paid, with 16 calls in place of 145. It isn't free. With `TRIP_AFTER = 1000` the same night pays 20 guests and makes about 123 calls. The breaker put off 15 refunds to spare TokenBooth, and they wait in tickets. How much sparing is right is a business decision.
 
 ```quickcheck
 The breaker is open and a new guest asks for a refund. Why is an instant "not now" better than trying?
@@ -281,11 +284,11 @@ With `TRIP_AFTER = 2`, a short hiccup of two failures opens the breaker, and a r
 + 422, our request had a negative amount :: Right. They answered quickly and correctly. The problem is on our side (step 3.1).
 - 429, too many requests :: They are asking you to slow down. That counts.
 
-4. The outage is over. How does the breaker find out?
-- TokenBooth sends a message :: It doesn't know your breaker exists.
-- Someone restarts Pip :: That would work, and it should not be needed.
-+ After the rest, it lets a call through and that call works :: Right. One success closes it (step 3.1).
-- It counts to five :: It counts failures to open, not to close.
+4. Your agent runs as 20 separate processes. Each keeps its own breaker in memory and trips after 5 failures. The provider goes down. How many failed calls arrive before every breaker is open?
+- 5, because the breaker trips after five :: Each process counts only its own failures.
+- 20, one for each process :: One failure opens nothing. Each needs five.
++ 100, because no process sees the others' failures :: Right. Your breaker lives in the memory of one process (step 3.1). Share its state, or choose the number with all 20 in mind.
+- None, the breakers are already closed :: Closed means that calls go through.
 ```
 
 ## Key takeaways

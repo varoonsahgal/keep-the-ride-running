@@ -48,13 +48,15 @@ python park.py ledger ORD-1019
 
 **Why:** the first payment settled at 09:00:03. Our code waited until 09:00:08, heard nothing, and asked again. Both sides did what they were told.
 
-![A sequence: Pip asks TokenBooth to pay, TokenBooth pays, the answer is lost, Pip asks again, TokenBooth pays again](images/diagrams/lab03-lost-answer.svg "From where Pip stands, 'never arrived' and 'arrived, answer lost' look exactly the same.")
+Now sit in Pip's chair. Each round is a new guest and a new timeout. Did the money move? Play at least five rounds.
+
+<div class="lab-toy" data-toy="coin"><noscript><img src="images/diagrams/lab03-lost-answer.svg" alt="Pip asks TokenBooth to pay, TokenBooth pays, the answer is lost, Pip asks again and TokenBooth pays again"></noscript></div>
 
 > [!CONCEPT] Timeout
 > A **timeout** is a decision to stop waiting. It says nothing about the other side. The request may have been lost on the way there, or the answer on the way back. Posting a letter works the same way: no reply does not mean it never arrived. So after a timeout on a payment, there are two possible worlds, and you can't tell which one you are in.
 
 > [!PREDICT]
-> The simplest fix is to never try again. Who in this scenario would that hurt? Decide, then look at the traces of `REQ-302` and `REQ-303`: neither first try moved any money. Without a second try, both go home unpaid.
+> The simplest fix is to never try again. How many of these guests would then go home unpaid? Pick a number, then read the traces. Count the first tries that moved no money.
 
 ```quickcheck
 What did the timeout on REQ-301's first try prove?
@@ -339,7 +341,7 @@ The first call moved the money. The next two were recognised by their key. The l
 > - **A timeout is not a no.** It means you stopped listening.
 > - **Same intent, same key.** Build it from the request, never from the try.
 > - **Too broad blocks, too narrow repeats.** Test your key against both.
-> - **Look before you ask again.** A question is free. A payment is not.
+> - **An empty look-up is not a no.** The payment may still be on its way. That's why the answer is `uncertain`, not `failed`.
 > - **Give the model an honest word.** Return `uncertain`, and Pip tells the truth.
 
 **Next:** Lab 4 · When the Ride Stops. One lost answer was easy. Now TokenBooth goes down for five minutes.

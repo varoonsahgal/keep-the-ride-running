@@ -97,14 +97,53 @@
   const paintDone = () => {
     $$('[data-lab]').forEach(a => a.classList.toggle('is-done', !!done[a.dataset.lab]));
     const n = Object.keys(done).filter(k => /^lab\d\d$/.test(k)).length;
+    const cap = $('.wheelcap'); if (cap && n) cap.innerHTML = n < TOTAL ? `<b>${n} of ${TOTAL}</b> cabins lit.` : 'All twelve cabins lit. <a href="licence.html">Collect your licence</a>.';
     const ring = $('.score-ring'); if (ring) { $('b', ring).textContent = n; $('.ring-fg', ring).setAttribute('stroke-dasharray', `${(n / TOTAL) * 97.4} 100`); ring.title = `${n} of ${TOTAL} labs completed`; }
   };
+  const lit = id => { const n = Object.keys(done).filter(k => /^lab\d\d$/.test(k)).length + 1, t = document.createElement('a'); t.className = 'lit'; t.href = 'index.html'; t.setAttribute('role', 'status'); t.innerHTML = `<b>${+id.slice(3)}</b><span>Cabin ${+id.slice(3)} is lit.<small>${n < TOTAL ? `${TOTAL - n} to go · see the wheel` : 'The whole wheel is lit'}</small></span>`; document.body.appendChild(t); setTimeout(() => t.classList.add('go'), 30); setTimeout(() => t.classList.remove('go'), 6000); setTimeout(() => t.remove(), 6600); };
   paintDone();
   if (/^lab\d\d$/.test(page)) {
     const target = $('.callout.takeaways') || $$('h2').find(h => /takeaways/i.test(h.textContent));
     if (target && 'IntersectionObserver' in window) {
-      new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { done[page] = Date.now(); store.set('done', done); paintDone(); io.disconnect(); } }, { threshold: 0 }).observe(target);
+      new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { if (!done[page]) lit(page); done[page] = Date.now(); store.set('done', done); paintDone(); io.disconnect(); } }, { threshold: 0 }).observe(target);
     }
+  }
+
+  /* experiments inside a lab */
+  $$('[data-toy=coin]').forEach(el => {
+    el.innerHTML = `<div class="toy-two"><div class="toy-side"><small>What Pip sees</small><code>09:00:03  pay $72.00 ... sent</code><code>09:00:08  no answer. Timeout.</code></div>
+      <div class="toy-side toy-far"><small>TokenBooth's side</small><p class="toy-out">Behind the curtain</p></div></div>
+      <div class="toy-row"><button type="button" data-g="1">The money moved</button><button type="button" data-g="0">It didn't</button><button type="button" class="toy-next" hidden>Next guest</button><span class="toy-score"></span></div><p class="toy-say" aria-live="polite">Make your call.</p>`;
+    const far = $('.toy-far', el), out = $('.toy-out', el), nx = $('.toy-next', el), g = $$('[data-g]', el), say = $('.toy-say', el); let n = 0, ok = 0;
+    g.forEach(b => b.addEventListener('click', () => {
+      const moved = Math.random() < .5, hit = (b.dataset.g === '1') === moved; n++; ok += hit;
+      far.classList.add('open'); far.classList.toggle('paid', moved);
+      out.innerHTML = moved ? '<b>$72.00 paid.</b> The answer got lost on the way back.' : '<b>Nothing paid.</b> The request got lost on the way there.';
+      $('.toy-score', el).textContent = `${ok} of ${n} right`;
+      say.textContent = (hit ? 'Right. ' : 'Wrong. ') + (n < 5 ? 'Was there anything on the left that told you?' : 'The left side never changes, so nobody can beat a coin toss here. A retry without more information is a bet with somebody\'s money.');
+      g.forEach(x => x.hidden = true); nx.hidden = false; nx.focus({ preventScroll: true });
+    }));
+    nx.addEventListener('click', () => { far.classList.remove('open', 'paid'); out.textContent = 'Behind the curtain'; g.forEach(x => x.hidden = false); nx.hidden = true; if (n < 5) say.textContent = 'New guest, same timeout. Make your call.'; g[0].focus({ preventScroll: true }); });
+  });
+  $$('[data-toy=clean]').forEach(el => {
+    const steps = [5, 10, 20, 35, 50, 75, 100, 150, 200, 300, 500, 1000];
+    el.innerHTML = `<label class="toy-lab"><span>Guests without one wrong payment: <b class="toy-n"></b></span><input type="range" min="0" max="${steps.length - 1}" value="0"></label><div class="toy-dots" aria-hidden="true">${'<i></i>'.repeat(100)}</div><p class="toy-say" aria-live="polite"></p>`;
+    const r = $('input', el), d = $$('.toy-dots i', el);
+    const draw = () => { const n = steps[+r.value], p = (1 - Math.pow(.05, 1 / n)) * 100, k = Math.round(p);
+      $('.toy-n', el).textContent = n; d.forEach((x, i) => x.classList.toggle('bad', i < k));
+      $('.toy-say', el).innerHTML = `Up to <b>${p < 1 ? p.toFixed(1) : k} in 100</b> guests could still be paid wrong, and a run this clean would not be surprising.${n === 50 ? ' This is where your gate stops saying hold. It is a choice, not a proof.' : ''}<small>95% upper bound, if guests are alike and independent. For a quick estimate, divide 300 by the number of guests.</small>`; };
+    r.addEventListener('input', draw); draw();
+  });
+
+  /* licence */
+  if (page === 'licence') {
+    const f = { name: ['#lic-name', 'Your name'], cs: ['#lic-cs', 'XX·00'], score: ['#lic-score', '—'] }, L = k => $(`[data-lic=${k}]`);
+    const saved = store.get('licence', { cs: store.get('callsign', '') });
+    const paint = () => { for (const k in f) { let v = (saved[k] || '').trim(); if (k === 'cs') v = v.toUpperCase(); if (k === 'score' && v) v = Math.max(0, Math.min(100, +v || 0)) + ' of 100'; L(k).textContent = v || f[k][1]; } };
+    for (const k in f) { const i = $(f[k][0]); i.value = saved[k] || ''; i.addEventListener('input', () => { saved[k] = i.value; store.set('licence', saved); paint(); }); }
+    L('date').textContent = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+    $('.lic-row').innerHTML = Array.from({ length: 12 }, (_, i) => `<i class="d${Math.floor(i / 4) + 1}${done['lab' + String(i + 1).padStart(2, '0')] ? ' on' : ''}">${i + 1}</i>`).join('');
+    paint();
   }
 
   /* step tracker pill: "Step 4/11 · title" */

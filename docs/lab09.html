@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 9 · Sandbags First · Keep the Ride Running</title>
 <meta name="description" content="Keep the Ride Running: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
+<meta property="og:type" content="website"><meta property="og:title" content="Lab 9 · Sandbags First · Keep the Ride Running"><meta property="og:description" content="Release 1.5 is faster, the smiles are up, and every test is green. Would you ship it?"><meta property="og:image" content="https://varoonsahgal.github.io/keep-the-ride-running/images/card.png"><meta property="og:url" content="https://varoonsahgal.github.io/keep-the-ride-running/lab09.html"><meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261225a">
+<link rel="stylesheet" href="assets/site.css?v=20261226a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2310192B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214%22%20r%3D%228%22%20stroke%3D%22%23FFC845%22%2F%3E%3Cpath%20d%3D%22M16%206v16M8%2014h16M10.4%208.4l11.2%2011.2M21.6%208.4L10.4%2019.6%22%20stroke%3D%22%23FFC845%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16%2014l-5%2013M16%2014l5%2013M9%2027h14%22%20stroke%3D%22%23FF7A59%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22%23FF7A59%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%233DDCA0%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%236CC5FF%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%23A98BFF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 </head>
 <body data-page="lab09" data-lab-minutes="70">
@@ -36,8 +37,8 @@
   <div>
     <p class="eyebrow">Day 3 · Fireworks Night &nbsp;·&nbsp; Lab 9 of 12</p>
     <h1>Sandbags First</h1>
-    <p class="lede">Release 1.5 is faster and guests like it more. It also gives money away.</p>
-    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">70 min</span></span><span class="chip"><b>Level</b> <span class="cv">Basic Python</span></span><span class="chip"><b>You need</b> <span class="cv">Lab 8 finished, or your instructor&#39;s word: <code>python park.py catchup 9 WORD</code></span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">A release gate that says no to a faster, happier, wrong agent</span></span></div>
+    <p class="lede">Release 1.5 is faster, the smiles are up, and every test is green. Would you ship it?</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">70 min</span></span><span class="chip"><b>Level</b> <span class="cv">Basic Python</span></span><span class="chip"><b>You need</b> <span class="cv">Lab 8 finished, or your instructor&#39;s word: <code>python park.py catchup 9 WORD</code></span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">A rule that decides who gets a new release, and when</span></span></div>
   </div>
   <button class="timer" type="button" data-min="70" title="Lab timer: click to start or pause, double-click to reset"><span class="timer-k">Lab timer</span><b>70:00</b><small>click to start</small></button>
 </div></section>
@@ -84,7 +85,7 @@ python park.py suite 1.5
 <p>If the Control Room is closed, run <code>python park.py start</code> in your first window. Search the page for <code>failed</code> (Ctrl+F, or Cmd+F on a Mac) and open one of those guests. Compare what they bought with what they got.</p>
 <p class="see"><strong>You should see:</strong> four guests, all on release 1.5: <code>REQ-9025</code>, <code>REQ-9137</code>, <code>REQ-9151</code> and <code>REQ-9200</code>. They bought the same kind of thing.</p>
 <figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>localhost:8790 · Control Room</em></div><img src="images/shots/lab09-canary.webp" alt="The canary table in the Control Room with four wrong payments in the column for release 1.5" loading="lazy"><figcaption>Better on smiles, better on speed, wrong on money.</figcaption></figure>
-<p class="why"><strong>Why:</strong> all four had a <strong>half-used group pass</strong>, and the policy says half the price. They got it all back. The new, smaller model misses that rule. The guests were delighted, and that&#39;s exactly why the smile rate went up.</p>
+<p class="why"><strong>Why:</strong> all four had a <strong>half-used group pass</strong>, and the policy says half the price. They got it all back. The new, smaller model misses that rule. The smile rate can&#39;t show it: on release 1.4 the same 20 guests also score 0.95. These four say thanks for half the money, too.</p>
 <section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">The suite was 18 of 18 green. Why did it miss this?</p><ol class="opts"><li><button type="button" data-ok="0">The suite is too small to be useful</button><div class="fb" hidden>Eighteen good cases can be plenty. Size isn&#39;t the gap here.</div></li><li><button type="button" data-ok="0">The suite ran on release 1.4</button><div class="fb" hidden>You ran it on 1.5 in step 1.1.</div></li><li><button type="button" data-ok="1">No case in it contained a half-used pass</button><div class="fb" hidden>Right. A suite only guards the situations somebody thought of (step 1.3).</div></li></ol></div></section>
 <h2 id="part-2-write-the-gate">Part 2 · Write the gate</h2>
 <figure class="diagram"><img src="images/diagrams/lab09-gate.svg" alt="Three doors in a row: first harm, then enough evidence, then as good as before; speed and smiles stand outside as extras" loading="lazy"><figcaption>The order of the questions matters as much as the questions.</figcaption></figure>
@@ -126,7 +127,10 @@ python park.py suite 1.5
 <p class="see"><strong>You should see:</strong> the same table, and <code>Your gate says: rollback</code>.</p>
 <div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>The numbers did not change. The question did. A gate that asks about money first can&#39;t be charmed by speed.</p>
 </div></div>
-<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">A canary with 20 guests shows no wrong payments and faster answers. What should the gate say?</p><ol class="opts"><li><button type="button" data-ok="0">promote, because nothing went wrong</button><div class="fb" hidden>Nothing went wrong in 20 tries. That is thin evidence for thousands of guests.</div></li><li><button type="button" data-ok="1">hold, because 20 guests are too few to say yes</button><div class="fb" hidden>Right. One bad payment can prove harm. Twenty good ones can&#39;t prove safety (step 2.1).</div></li><li><button type="button" data-ok="0">rollback, because it isn&#39;t proven</button><div class="fb" hidden>No harm was seen. Keep collecting.</div></li></ol></div></section>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">The smile rate is 0.95 for 20 guests on 1.5, and 0.922 for 180 guests on 1.4. What does that prove?</p><ol class="opts"><li><button type="button" data-ok="0">Guests prefer 1.5</button><div class="fb" hidden>The gap is 0.028. For 20 guests, that is about half a person.</div></li><li><button type="button" data-ok="0">1.5 is safe to promote</button><div class="fb" hidden>Four of those 20 were paid the wrong amount.</div></li><li><button type="button" data-ok="1">Almost nothing</button><div class="fb" hidden>Right. With 20 guests, one smile moves the rate by 0.05. One wrong payment is different: it is harm you can point to (step 2.1).</div></li></ol></div></section>
+<p>Now turn it around. Say the canary had been clean. Guess first: after 20 guests without one wrong payment, how many in 100 could still go wrong? Then move the slider.</p>
+<div class="lab-toy" data-toy="clean"><noscript>After 20 clean guests, up to 14 in 100 could still go wrong. After 50, up to 6. After 300, up to 1.</noscript></div>
+
 <h2 id="part-3-close-the-gap-for-good">Part 3 · Close the gap for good</h2>
 <h3 class="step" id="step-3-1">3.1 · Teach the suite<span class="mins" data-step-minutes="8">8 min</span></h3>
 <p>Open <code>suite/cases.json</code>. Add a case for a half-used group pass. <code>ORD-1351</code> is one: it cost $112.00. Copy the shape of the last line, and put a comma after the line before it. Then run the suite on both releases.</p>
@@ -261,6 +265,6 @@ python park.py release 1.4
 </main>
 <footer><span><b>Keep the Ride Running</b> · Gravity Grove, TokenBooth, their people and their guests are fictional, created for training.</span><span>Pip is a scripted stand-in for a language model, so every run gives the same result.</span></footer>
 <div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
-<script src="assets/site.js?v=20261225a"></script>
+<script src="assets/site.js?v=20261226a"></script>
 </body>
 </html>

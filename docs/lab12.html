@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 12 · Fireworks Night · Keep the Ride Running</title>
 <meta name="description" content="Keep the Ride Running: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
+<meta property="og:type" content="website"><meta property="og:title" content="Lab 12 · Fireworks Night · Keep the Ride Running"><meta property="og:description" content="Full park. Three things are wrong. Nobody will tell you which."><meta property="og:image" content="https://varoonsahgal.github.io/keep-the-ride-running/images/card.png"><meta property="og:url" content="https://varoonsahgal.github.io/keep-the-ride-running/lab12.html"><meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261225a">
+<link rel="stylesheet" href="assets/site.css?v=20261226a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2310192B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214%22%20r%3D%228%22%20stroke%3D%22%23FFC845%22%2F%3E%3Cpath%20d%3D%22M16%206v16M8%2014h16M10.4%208.4l11.2%2011.2M21.6%208.4L10.4%2019.6%22%20stroke%3D%22%23FFC845%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16%2014l-5%2013M16%2014l5%2013M9%2027h14%22%20stroke%3D%22%23FF7A59%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22%23FF7A59%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%233DDCA0%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%236CC5FF%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%23A98BFF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 </head>
 <body data-page="lab12" data-lab-minutes="90">
@@ -239,7 +240,7 @@ python park.py ledger
 <li>Let the next forty in: <code>python park.py wave2</code>.</li>
 </ol>
 <p class="see"><strong>You should see:</strong> <code>Wave 2: 40 of 40 guests right</code>.</p>
-<p class="why"><strong>Why:</strong> forty new guests under tonight&#39;s conditions are the proof. If the number is lower, switch refunds off again. A cause is still open. Wave 2 comes only once, so those points may be gone, but you can still pass: fix the cause, then go on with Part 4.</p>
+<p class="why"><strong>Why:</strong> forty clean guests are strong evidence, not proof. A fault that hits one guest in fifty would slip past them 45% of the time. If the number is lower, switch refunds off again. A cause is still open. Wave 2 comes only once, so those points may be gone, but you can still pass: fix the cause, then go on with Part 4.</p>
 <section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">After the fix, wave 2 is 34 of 40. What is your first move?</p><ol class="opts"><li><button type="button" data-ok="0">Write the incident note, since most guests are fine</button><div class="fb" hidden>Six guests aren&#39;t, and more are coming.</div></li><li><button type="button" data-ok="0">Repair the six by hand</button><div class="fb" hidden>You would be mopping with the tap open.</div></li><li><button type="button" data-ok="1">Switch refunds off again, then trace one of the six</button><div class="fb" hidden>Right. Same five moves, second round (Part 1).</div></li></ol></div></section>
 <h2 id="part-4-repair-and-report">Part 4 · Repair and report</h2>
 <h3 class="step" id="step-4-1">4.1 · Count the till<span class="mins" data-step-minutes="8">8 min</span></h3>
@@ -324,14 +325,14 @@ python park.py submit
 <h2 id="key-takeaways">Key takeaways</h2>
 <div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
 <ul>
-<li><strong>Stop, keep, find, fix and prove, repair and report.</strong> Always in this order.</li>
+<li><strong>A rollback doesn&#39;t clean what the bad release wrote.</strong> Refunds stored by 1.5 keep the amounts of 1.5. Ask again before you resume.</li>
 <li><strong>The loud cause hides the quiet ones.</strong> Keep asking what it doesn&#39;t explain.</li>
 <li><strong>Prove the fix on new guests.</strong> &quot;It should work now&quot; isn&#39;t proof.</li>
 <li><strong>Count people, not errors.</strong> Say how many, since when, and what happens next.</li>
 <li><strong>&quot;The model did it&quot; is never the end.</strong> Ask what allowed it.</li>
 </ul>
 </div></div>
-<p><strong>Next:</strong> the incident review. Bring your three sentences from Challenge A.</p>
+<p><strong>Next:</strong> the incident review. Bring your three sentences from Challenge A. Then collect your <a href="licence.html">Ride Operator&#39;s Licence</a>.</p>
 
 <div class="pager">
   <a href="lab11.html"><small>Previous</small>← Lab 11 · Radio Check</a>
@@ -340,6 +341,6 @@ python park.py submit
 </main>
 <footer><span><b>Keep the Ride Running</b> · Gravity Grove, TokenBooth, their people and their guests are fictional, created for training.</span><span>Pip is a scripted stand-in for a language model, so every run gives the same result.</span></footer>
 <div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
-<script src="assets/site.js?v=20261225a"></script>
+<script src="assets/site.js?v=20261226a"></script>
 </body>
 </html>

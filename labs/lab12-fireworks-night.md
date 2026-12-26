@@ -195,7 +195,7 @@ You need both. Which goes first? Ask who decided the stored amounts, and when.
 
 **You should see:** `Wave 2: 40 of 40 guests right`.
 
-**Why:** forty new guests under tonight's conditions are the proof. If the number is lower, switch refunds off again. A cause is still open. Wave 2 comes only once, so those points may be gone, but you can still pass: fix the cause, then go on with Part 4.
+**Why:** forty clean guests are strong evidence, not proof. A fault that hits one guest in fifty would slip past them 45% of the time. If the number is lower, switch refunds off again. A cause is still open. Wave 2 comes only once, so those points may be gone, but you can still pass: fix the cause, then go on with Part 4.
 
 ```quickcheck
 After the fix, wave 2 is 34 of 40. What is your first move?
@@ -347,10 +347,10 @@ There's no single solution, because each callsign is different. Two things to no
 ## Key takeaways
 
 > [!TAKEAWAYS]
-> - **Stop, keep, find, fix and prove, repair and report.** Always in this order.
+> - **A rollback doesn't clean what the bad release wrote.** Refunds stored by 1.5 keep the amounts of 1.5. Ask again before you resume.
 > - **The loud cause hides the quiet ones.** Keep asking what it doesn't explain.
 > - **Prove the fix on new guests.** "It should work now" isn't proof.
 > - **Count people, not errors.** Say how many, since when, and what happens next.
 > - **"The model did it" is never the end.** Ask what allowed it.
 
-**Next:** the incident review. Bring your three sentences from Challenge A.
+**Next:** the incident review. Bring your three sentences from Challenge A. Then collect your [Ride Operator's Licence](licence.html).

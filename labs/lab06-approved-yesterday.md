@@ -269,11 +269,11 @@ Use a fingerprint for facts that must be **equal**. Use a plain comparison for f
 ## Quiz
 
 ```quiz
-1. An agent asks: "May I send the email to the client?" The user says yes. The agent then rewrites the email and sends it. What was missing?
-- A second user :: One person is enough if they see the right thing.
-+ A link between the yes and the exact text that was shown :: Right. The approval was for a text nobody sent (Part 2).
-- A better model :: Better models rewrite emails too.
-- A longer timeout :: Time is not the problem here.
+1. Refunds over $150 need a yes. An agent sends one guest $240 as two refunds of $120. Nobody was asked, and every fingerprint check passed. What was missing?
+- A longer fingerprint :: A fingerprint protects a yes. Here nobody asked for one.
+- A shorter expiry :: There was no approval to expire.
++ A limit on the total per guest or order, not on each refund :: Right. The gate looks at one refund at a time. Anything that can split the work can walk under it.
+- A second approver :: The first one was never asked.
 
 2. Where should the comparison of fingerprints happen?
 - In the prompt, so the model checks it :: The model is the one you are checking.

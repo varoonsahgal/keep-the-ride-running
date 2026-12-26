@@ -36,7 +36,10 @@ python park.py ops
 python park.py ledger
 ```
 
-There are 30 operations and 31 ledger rows. Find **two** differences yourself. Look for an order that appears twice in the ledger, and for one that is in only one of the lists.
+> [!PREDICT]
+> Our settled refunds add up to $1,880. TokenBooth's ledger says $2,008. How many refunds are wrong tonight? Pick a number.
+
+Then find **two** differences by eye. Look for an order that appears twice in the ledger, and for one that is in only one of the lists.
 
 **You should see:** at least one order with two payments, near the end of the ledger.
 
@@ -90,7 +93,7 @@ Run `python park.py books --dawn` after each kind you add.
   orphan        -          ORD-1383  TB-0032  6400
 ```
 
-**Why:** each kind has its own cause and its own repair. A single number, "seven problems", would help nobody.
+**Why:** by the totals, the books are only $128 apart. The missing $98 and the duplicate $98 cancel each other out. Seven problems hid behind one small number.
 
 <details><summary>Hint 1 · where to look</summary>
 
@@ -303,7 +306,7 @@ Three wrong amounts of $64, one duplicate of $98 and one orphan of $64. A `missi
 > [!TAKEAWAYS]
 > - **Rollback is not repair.** Someone has to count the till.
 > - **Compare in both directions.** What you never recorded is only on their list.
-> - **Sort before you fix.** Each kind has its own cause and its own repair.
+> - **Two books can agree and both be wrong.** Three refunds matched at $128. Only the policy said $64.
 > - **Finish promises. Don't take back gifts.** New decisions belong to people.
 > - **Running twice must be boring.** Same key, same ticket, no surprise.
 

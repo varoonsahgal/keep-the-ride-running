@@ -1,13 +1,13 @@
 # Lab 9 · Sandbags First
 
-> *Release 1.5 is faster and guests like it more. It also gives money away.*
+> *Release 1.5 is faster, the smiles are up, and every test is green. Would you ship it?*
 
 | | |
 |---|---|
 | **Time** | 70 min |
 | **Level** | Basic Python |
 | **You need** | Lab 8 finished, or your instructor's word: `python park.py catchup 9 WORD` |
-| **You'll leave with** | A release gate that says no to a faster, happier, wrong agent |
+| **You'll leave with** | A rule that decides who gets a new release, and when |
 
 > [!STORY] Dex Okafor · platform lead
 > "A new ride runs with sandbags in the seats before any guest sits down. Now I have release 1.5 of Pip on my desk. It answers in half the time and the smiles are up. Everyone wants it live before the fireworks. Run the sandbags first, please."
@@ -70,7 +70,7 @@ If the Control Room is closed, run `python park.py start` in your first window. 
 
 ![The canary table in the Control Room with four wrong payments in the column for release 1.5](images/shots/lab09-canary.webp "Better on smiles, better on speed, wrong on money.")
 
-**Why:** all four had a **half-used group pass**, and the policy says half the price. They got it all back. The new, smaller model misses that rule. The guests were delighted, and that's exactly why the smile rate went up.
+**Why:** all four had a **half-used group pass**, and the policy says half the price. They got it all back. The new, smaller model misses that rule. The smile rate can't show it: on release 1.4 the same 20 guests also score 0.95. These four say thanks for half the money, too.
 
 ```quickcheck
 The suite was 18 of 18 green. Why did it miss this?
@@ -135,11 +135,15 @@ python park.py canary 1.5 --percent 10
 > The numbers did not change. The question did. A gate that asks about money first can't be charmed by speed.
 
 ```quickcheck
-A canary with 20 guests shows no wrong payments and faster answers. What should the gate say?
-- promote, because nothing went wrong :: Nothing went wrong in 20 tries. That is thin evidence for thousands of guests.
-+ hold, because 20 guests are too few to say yes :: Right. One bad payment can prove harm. Twenty good ones can't prove safety (step 2.1).
-- rollback, because it isn't proven :: No harm was seen. Keep collecting.
+The smile rate is 0.95 for 20 guests on 1.5, and 0.922 for 180 guests on 1.4. What does that prove?
+- Guests prefer 1.5 :: The gap is 0.028. For 20 guests, that is about half a person.
+- 1.5 is safe to promote :: Four of those 20 were paid the wrong amount.
++ Almost nothing :: Right. With 20 guests, one smile moves the rate by 0.05. One wrong payment is different: it is harm you can point to (step 2.1).
 ```
+
+Now turn it around. Say the canary had been clean. Guess first: after 20 guests without one wrong payment, how many in 100 could still go wrong? Then move the slider.
+
+<div class="lab-toy" data-toy="clean"><noscript>After 20 clean guests, up to 14 in 100 could still go wrong. After 50, up to 6. After 300, up to 1.</noscript></div>
 
 ## Part 3 · Close the gap for good
 

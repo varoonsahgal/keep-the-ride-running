@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = path.join(ROOT, 'docs');
-const V = '20261225a'; // bump on every CSS/JS change
+const V = '20261226a'; // bump on every CSS/JS change
 export const SITE = 'Keep the Ride Running';
 
 // ── Course model: the single source of truth for days, labs and minutes ─────────
@@ -42,6 +42,7 @@ const EXTRA = [
   { id: 'setup', md: 'setup.md', title: 'Before class', kicker: 'Staff entrance' },
   { id: 'resources', md: 'resources.md', title: 'Resources', kicker: 'Lost and found' },
   { id: 'handout', md: 'handout.md', title: 'Cheat sheet', kicker: 'Print me', kind: 'handout' },
+  { id: 'licence', md: 'licence.md', title: 'Your licence', kicker: 'Lights out' },
   { id: 'assessment', md: 'assessment.md', title: 'Pre and post check', kicker: 'Ten questions' },
 ];
 
@@ -69,6 +70,9 @@ function routeStrip(current) {
   </div></nav>`;
 }
 
+const URL_BASE = 'https://varoonsahgal.github.io/keep-the-ride-running/';
+const ogText = l => (l || '').replace(/<[^>]+>/g, '') || 'Three days, twelve labs, one very polite agent. Learn to run AI agents after the demo.';
+
 export function shell({ id, title, docTitle, hueClass, body, kicker, lede, meta, prev, next, mast = true, kind = '', labMinutes = 0, prefix = '', noindex = false }) {
   return `<!doctype html>
 <html lang="en" class="${hueClass || ''}">
@@ -77,7 +81,7 @@ export function shell({ id, title, docTitle, hueClass, body, kicker, lede, meta,
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<title>${esc(docTitle || title)} · ${SITE}</title>
 <meta name="description" content="${SITE}: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
-<script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+${noindex ? '' : `<meta property="og:type" content="website"><meta property="og:title" content="${esc(docTitle || title)}${id === 'index' ? '' : ' · ' + SITE}"><meta property="og:description" content="${esc(ogText(lede))}"><meta property="og:image" content="${URL_BASE}images/card.png"><meta property="og:url" content="${URL_BASE}${id === 'index' ? '' : id + '.html'}"><meta name="twitter:card" content="summary_large_image">\n`}<script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="${prefix}assets/site.css?v=${V}">

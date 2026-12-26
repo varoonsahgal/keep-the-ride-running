@@ -197,7 +197,7 @@ python park.py check 5
 **You should see:** `6 of 6 passed. Sticker earned.`
 
 > [!PROVED]
-> You can now kill Pip at any moment. The record says how far it got, the key makes asking again harmless, and nobody consults the model twice about the same money.
+> You can now kill Pip at any moment, and the money comes out right. Only the money: TokenBooth recognises a repeated key. Challenge A asks which of Pip's actions has no such protection.
 
 ```quickcheck
 The process dies right after TokenBooth pays. On restart, what stops a second payment?
@@ -326,7 +326,7 @@ This is a good first dashboard for any agent that acts. It lists the work that s
 ## Key takeaways
 
 > [!TAKEAWAYS]
-> - **Trust the record, not the memory.** Memory dies with the process.
+> - **A key protects one decision.** Ask the model twice and you have two: $64, then $48, both paid.
 > - **Write the intention first.** Then every crash leaves a note.
 > - **Ask the model once.** Store its answer and act on the stored copy.
 > - **Record plus key.** One keeps the decision, the other makes repeating it harmless.

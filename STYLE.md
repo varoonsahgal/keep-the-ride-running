@@ -20,7 +20,7 @@ Who reads this: a developer or operations engineer in a live class, on a second 
 - No text references a future lab, except the `Next:` line.
 
 ## Facts and honesty
-- Every number and every output comes from a real run of the kit. Transcripts are in `brief/runs/`. Re-run `tools/verify_kit.py` and `tools/verify_gameday.py` after any change to the kit, then rebuild the zip with `tools/build_kit.py`.
+- Every number and every output comes from a real run of the kit. Transcripts are in `brief/runs/`. Re-run `tools/verify_kit.py` and `tools/verify_gameday.py` (kept out of the public repo, because they contain pieces of the solutions) after any change to the kit, then rebuild the zip with `tools/build_kit.py`.
 - Outside facts carry a source link. If a source can't be opened, the claim goes.
 - No client names. Gravity Grove, TokenBooth and the cast only.
 

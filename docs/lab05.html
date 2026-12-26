@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 5 · Power Cut · Keep the Ride Running</title>
 <meta name="description" content="Keep the Ride Running: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
+<meta property="og:type" content="website"><meta property="og:title" content="Lab 5 · Power Cut · Keep the Ride Running"><meta property="og:description" content="Pip dies halfway through a refund. When it wakes up, it remembers nothing."><meta property="og:image" content="https://varoonsahgal.github.io/keep-the-ride-running/images/card.png"><meta property="og:url" content="https://varoonsahgal.github.io/keep-the-ride-running/lab05.html"><meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261225a">
+<link rel="stylesheet" href="assets/site.css?v=20261226a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2310192B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214%22%20r%3D%228%22%20stroke%3D%22%23FFC845%22%2F%3E%3Cpath%20d%3D%22M16%206v16M8%2014h16M10.4%208.4l11.2%2011.2M21.6%208.4L10.4%2019.6%22%20stroke%3D%22%23FFC845%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16%2014l-5%2013M16%2014l5%2013M9%2027h14%22%20stroke%3D%22%23FF7A59%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22%23FF7A59%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%233DDCA0%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%236CC5FF%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%23A98BFF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 </head>
 <body data-page="lab05" data-lab-minutes="70">
@@ -154,7 +155,7 @@ python park.py trace REQ-501
 <pre><code>python park.py check 5
 </code></pre>
 <p class="see"><strong>You should see:</strong> <code>6 of 6 passed. Sticker earned.</code></p>
-<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>You can now kill Pip at any moment. The record says how far it got, the key makes asking again harmless, and nobody consults the model twice about the same money.</p>
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>You can now kill Pip at any moment, and the money comes out right. Only the money: TokenBooth recognises a repeated key. Challenge A asks which of Pip&#39;s actions has no such protection.</p>
 </div></div>
 <section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">The process dies right after TokenBooth pays. On restart, what stops a second payment?</p><ol class="opts"><li><button type="button" data-ok="0">The operation is marked settled</button><div class="fb" hidden>It is still executing. The crash came before that update.</div></li><li><button type="button" data-ok="0">The model remembers the first refund</button><div class="fb" hidden>The model remembers nothing between runs.</div></li><li><button type="button" data-ok="1">The stored amount produces the same key, and TokenBooth recognises it</button><div class="fb" hidden>Right. The record keeps the decision. The key makes repeating it harmless (step 3.3).</div></li></ol></div></section>
 <div class="callout atwork"><div class="ico">🛠️</div><div><span class="box-lbl">At your work</span><p>Agent frameworks can save progress for you: LangGraph calls it a checkpoint, Temporal calls it durable execution. Read the small print. When a LangGraph step resumes after a pause for a human, &quot;any code that ran before the interrupt will execute again&quot;. Saving progress tells you where you were. It does not make the last step safe to repeat. That part is still your key. (<a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph docs</a>)</p>
@@ -253,7 +254,7 @@ for op in operations.stuck(Ctx(world()), 600):
 <h2 id="key-takeaways">Key takeaways</h2>
 <div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
 <ul>
-<li><strong>Trust the record, not the memory.</strong> Memory dies with the process.</li>
+<li><strong>A key protects one decision.</strong> Ask the model twice and you have two: $64, then $48, both paid.</li>
 <li><strong>Write the intention first.</strong> Then every crash leaves a note.</li>
 <li><strong>Ask the model once.</strong> Store its answer and act on the stored copy.</li>
 <li><strong>Record plus key.</strong> One keeps the decision, the other makes repeating it harmless.</li>
@@ -269,6 +270,6 @@ for op in operations.stuck(Ctx(world()), 600):
 </main>
 <footer><span><b>Keep the Ride Running</b> · Gravity Grove, TokenBooth, their people and their guests are fictional, created for training.</span><span>Pip is a scripted stand-in for a language model, so every run gives the same result.</span></footer>
 <div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
-<script src="assets/site.js?v=20261225a"></script>
+<script src="assets/site.js?v=20261226a"></script>
 </body>
 </html>

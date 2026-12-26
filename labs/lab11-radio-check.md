@@ -243,6 +243,6 @@ More than 1 for 3 minutes is a good place to stop. The last rule that works, 1 m
 > - **A rate needs a count.** One out of two is not an outage.
 > - **Patience buys trust.** Wait for a streak, and people keep listening.
 > - **Watch what piles up.** Quiet failures show in the pile, not in the replies.
-> - **Every page starts with an action.** No first action, no alert.
+> - **Silence is not health.** If guests drop to zero, both of your rules stay quiet. That is the price of skipping quiet minutes, so watch for no traffic as well.
 
 **Next:** Lab 12 · Fireworks Night. The park is full, the sky is dark, and your radio just crackled.

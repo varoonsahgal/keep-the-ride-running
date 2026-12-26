@@ -311,8 +311,8 @@ It prints `REQ-103`, `REQ-105`, `REQ-109` and `REQ-112`. This is the most useful
 ## Key takeaways
 
 > [!TAKEAWAYS]
-> - **A happy reply is not a refund.** Grade what changed in the world, not what the agent said about it.
-> - **Name your ledger.** Every agent has one system that knows the truth. Decide which, out loud.
+> - **A happy reply is not a refund.** On Saturday, four of nine happy replies were wrong.
+> - **Name your ledger, and your rule.** The ledger knows what was paid. Only the policy knows what was owed. "Completed" needs both.
 > - **Uncertain is an answer.** Give it its own word, or it will hide inside success.
 > - **Watch the bottom number.** Correct refusals are not failures.
 > - **Count false good news.** Those are the guests you lose.
