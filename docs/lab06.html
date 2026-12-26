@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" class="d2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 6 · Approved Yesterday, Changed Today · Keep the Ride Running</title>
+<meta name="description" content="Keep the Ride Running: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
+<script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261225a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2310192B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214%22%20r%3D%228%22%20stroke%3D%22%23FFC845%22%2F%3E%3Cpath%20d%3D%22M16%206v16M8%2014h16M10.4%208.4l11.2%2011.2M21.6%208.4L10.4%2019.6%22%20stroke%3D%22%23FFC845%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16%2014l-5%2013M16%2014l5%2013M9%2027h14%22%20stroke%3D%22%23FF7A59%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22%23FF7A59%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%233DDCA0%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%236CC5FF%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%23A98BFF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="lab06" data-lab-minutes="60">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10192B"/><g fill="none" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="14" r="8" stroke="#FFC845"/><path d="M16 6v16M8 14h16M10.4 8.4l11.2 11.2M21.6 8.4L10.4 19.6" stroke="#FFC845" stroke-width="1" opacity=".7"/><path d="M16 14l-5 13M16 14l5 13M9 27h14" stroke="#FF7A59"/></g><g><circle cx="16" cy="6" r="2" fill="#FF7A59"/><circle cx="24" cy="14" r="2" fill="#3DDCA0"/><circle cx="8" cy="14" r="2" fill="#6CC5FF"/><circle cx="16" cy="22" r="2" fill="#A98BFF"/></g></svg><span class="brand-t">Keep the Ride Running<small>AI agents in production</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1"><span class="dot"></span>Day 1<span class="lbl-long"> · Soft Opening</span></a>
+      <a href="index.html#day2" class="daylink d2" aria-current="page"><span class="dot"></span>Day 2<span class="lbl-long"> · Peak Season</span></a>
+      <a href="index.html#day3" class="daylink d3"><span class="dot"></span>Day 3<span class="lbl-long"> · Fireworks Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Day 2 · Peak Season &nbsp;·&nbsp; Lab 6 of 12</p>
+    <h1>Approved Yesterday, Changed Today</h1>
+    <p class="lede">Marisol said yes to $180. The guest got $240.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">60 min</span></span><span class="chip"><b>Level</b> <span class="cv">Basic Python</span></span><span class="chip"><b>You need</b> <span class="cv">Lab 5 finished, or your instructor&#39;s word: <code>python park.py catchup 6 WORD</code></span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">Approvals that stop counting when the refund changes or the day ends</span></span></div>
+  </div>
+  <button class="timer" type="button" data-min="60" title="Lab timer: click to start or pause, double-click to reset"><span class="timer-k">Lab timer</span><b>60:00</b><small>click to start</small></button>
+</div></section>
+<nav class="route" aria-label="All labs"><div class="route-in">
+    <div class="route-day d1"><span class="route-k">Day 1 · Soft Opening</span><div class="route-dots"><a href="lab01.html" data-lab="lab01" title="Lab 1 · The Smile Score"><b>1</b><span>The Smile Score</span></a><a href="lab02.html" data-lab="lab02" title="Lab 2 · Follow the Ticket"><b>2</b><span>Follow the Ticket</span></a><a href="lab03.html" data-lab="lab03" title="Lab 3 · The Double Refund"><b>3</b><span>The Double Refund</span></a><a href="lab04.html" data-lab="lab04" title="Lab 4 · When the Ride Stops"><b>4</b><span>When the Ride Stops</span></a></div></div>
+    <div class="route-day d2"><span class="route-k">Day 2 · Peak Season</span><div class="route-dots"><a href="lab05.html" data-lab="lab05" title="Lab 5 · Power Cut"><b>5</b><span>Power Cut</span></a><a href="lab06.html" data-lab="lab06" title="Lab 6 · Approved Yesterday, Changed Today" aria-current="page"><b>6</b><span>Approved Yesterday, Changed Today</span></a><a href="lab07.html" data-lab="lab07" title="Lab 7 · The Note That Gives Orders"><b>7</b><span>The Note That Gives Orders</span></a><a href="lab08.html" data-lab="lab08" title="Lab 8 · The Runaway Queue"><b>8</b><span>The Runaway Queue</span></a></div></div>
+    <div class="route-day d3"><span class="route-k">Day 3 · Fireworks Night</span><div class="route-dots"><a href="lab09.html" data-lab="lab09" title="Lab 9 · Sandbags First"><b>9</b><span>Sandbags First</span></a><a href="lab10.html" data-lab="lab10" title="Lab 10 · Count the Till"><b>10</b><span>Count the Till</span></a><a href="lab11.html" data-lab="lab11" title="Lab 11 · Radio Check"><b>11</b><span>Radio Check</span></a><a href="lab12.html" data-lab="lab12" title="Lab 12 · Fireworks Night"><b>12</b><span>Fireworks Night</span></a></div></div>
+  </div></nav>
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#part-1-go-behind-her-back">Part 1 · Go behind her back</a></li><li><a href="#part-2-tie-the-yes-to-what-she-saw">Part 2 · Tie the yes to what she saw</a></li><li><a href="#part-3-let-the-yes-run-out">Part 3 · Let the yes run out</a></li><li><a href="#on-your-own">On your own</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details><aside class="story"><span class="story-k">📻 On the radio: Marisol Vega · guest services supervisor</span><p>&quot;I approve every refund over $150. It takes me ten seconds: I look at the amount and the guest, and I press the button. Yesterday I approved $180 for a season pass. Finance says $240 went out with my name on it. I never saw $240.&quot;</p>
+</aside>
+<div class="callout overview"><div class="ico">🧭</div><div><span class="box-lbl">Overview</span><p>You approve a refund, change it behind Marisol&#39;s back, and then tie every yes to the exact thing she saw.</p>
+<p class="ov-learn"><b>New ideas, each taught in the step that uses it:</b><span>approval gate</span><span>check then use</span><span>fingerprint</span><span>expiry</span></p>
+</div></div>
+<h2 id="part-1-go-behind-her-back">Part 1 · Go behind her back</h2>
+<h3 class="step" id="step-1-1">1.1 · Ask for a yes<span class="mins" data-step-minutes="5">5 min</span></h3>
+<pre><code>python park.py run bigpass
+python park.py ops
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>REQ-601</code> is in state <code>awaiting_approval</code> for $180.00. In the Control Room, <strong>Marisol&#39;s screen</strong> shows the same refund with two buttons. Pip told the guest that a supervisor needs to agree.</p>
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>localhost:8790 · Control Room</em></div><img src="images/shots/lab06-ask-before.webp" alt="Marisol's screen in the Control Room with a refund of 180 dollars, a green Approve button and a red Reject button" loading="lazy"><figcaption>Marisol&#39;s screen, top right. Approve here does the same as the approve command.</figcaption></figure>
+<p class="why"><strong>Why:</strong> no process is waiting. The question is a row in a table, so Marisol can take her time, and Pip can even be switched off.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Approval gate</span><p>An <strong>approval gate</strong> is a step the agent can&#39;t pass alone. Pip may ask for a refund over $150, and only a person can release it. A good gate shows the person exactly what will happen: what, how much, to whom.</p>
+</div></div>
+<h3 class="step" id="step-1-2">1.2 · Change it after the yes<span class="mins" data-step-minutes="6">6 min</span></h3>
+<ol>
+<li>Click <strong>Approve</strong> on Marisol&#39;s screen.</li>
+<li>The guest calls and wants the $60 parking added. A colleague edits the refund. Use your own operation id from <code>python park.py ops</code>.</li>
+</ol>
+<pre><code>python park.py amend OP-60f497 24000
+</code></pre>
+<ol start="3">
+<li>Let Pip finish the work.</li>
+</ol>
+<pre><code>python park.py work
+python park.py ledger ORD-1066
+</code></pre>
+<p class="see"><strong>You should see:</strong> TokenBooth paid $240.00. Marisol approved $180.00.</p>
+<p class="why"><strong>Why:</strong> the starter code asks one question: is there an approval for this operation? There is. Nobody asked what it was for.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Check, then use</span><p>There is a gap between the moment something is <strong>checked</strong> and the moment it is <strong>used</strong>. If the thing can change in that gap, the check is worthless. You show your passport at the desk, then hand your boarding pass to a friend. Security people call this <em>time of check to time of use</em>. With human approval the gap can be a whole day.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">What exactly did the starter code verify before paying?</p><ol class="opts"><li><button type="button" data-ok="0">That Marisol approved $240.00</button><div class="fb" hidden>She never saw that number.</div></li><li><button type="button" data-ok="1">That an approved row exists for this operation id</button><div class="fb" hidden>Right. The id stayed the same while the amount changed (step 1.2).</div></li><li><button type="button" data-ok="0">That the guest was honest</button><div class="fb" hidden>Nothing here looks at the guest.</div></li></ol></div></section>
+<h2 id="part-2-tie-the-yes-to-what-she-saw">Part 2 · Tie the yes to what she saw</h2>
+<figure class="diagram"><img src="images/diagrams/lab06-fingerprint.svg" alt="A refund slip and an approval stamp, each with a short code made from the facts of the refund; when the amount changes the codes differ" loading="lazy"><figcaption>The code is made from the exact refund. Change one fact and the codes stop matching.</figcaption></figure>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Fingerprint</span><p>A <strong>fingerprint</strong> is a short code computed from some data. The same data always gives the same code, and the smallest change gives a very different one. Python&#39;s <code>hashlib.sha256</code> makes one. Store the fingerprint next to the yes. Later, compute it again and compare: if the two codes differ, something changed.</p>
+</div></div>
+<h3 class="step" id="step-2-1">2.1 · Make the fingerprint<span class="mins" data-step-minutes="10">10 min</span></h3>
+<p>Open <code>service/approvals.py</code> and add a function <code>fingerprint(op)</code>. Decide which facts Marisol&#39;s yes depends on. Put them into one text, with a separator between them, and hash it:</p>
+<pre><code class="language-python">import hashlib
+
+hashlib.sha256(text.encode()).hexdigest()[:16]
+</code></pre>
+<p>Then change <code>ask</code> so it stores the fingerprint in the <code>approvals</code> table. The column is called <code>fingerprint</code>.</p>
+<p>Look at what you stored. Save this as <code>mine.py</code> next to <code>park.py</code>:</p>
+<pre><code class="language-python">from park import world
+
+for row in world().desk.execute(&quot;SELECT amount_cents, fingerprint FROM approvals&quot;):
+    print(tuple(row))
+</code></pre>
+<pre><code>python park.py run bigpass
+python mine.py
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>18000</code> and a code of 16 characters. If it says <code>None</code>, <code>ask</code> doesn&#39;t store the code yet.</p>
+<p class="why"><strong>Why:</strong> choosing the facts is the real decision. Leave one out, and that one can change for free.</p>
+<h3 class="step" id="step-2-2">2.2 · Compare before you pay<span class="mins" data-step-minutes="12">12 min</span></h3>
+<p><code>check(ctx, op)</code> returns <code>&quot;ok&quot;</code>, <code>&quot;pending&quot;</code> or <code>&quot;rejected&quot;</code>. Change it so that a yes counts only when the stored fingerprint matches the refund as it is <strong>now</strong>. If it doesn&#39;t match, ask Marisol again.</p>
+<p>Watch two traps:</p>
+<ul>
+<li>Don&#39;t ask twice while the same question is still open.</li>
+<li>A <code>rejected</code> answer for the same refund stays rejected.</li>
+</ul>
+<p class="see"><strong>You should see:</strong> in <code>python park.py check 6</code>, both lines about something changing after the yes turn to <code>PASS</code>.</p>
+<p class="why"><strong>Why:</strong> the comparison happens at the last moment before money moves. That closes the gap.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p><code>latest(ctx, op)</code> returns the newest approval row, or <code>None</code>. Its <code>fingerprint</code> is what Marisol saw.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>There are two cases: the newest row is about this exact refund, or it isn&#39;t. No row at all belongs to the second case.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Work out one true-or-false value first: same refund or not. If not, ask and return <code>pending</code>. If yes, the row&#39;s own status is the answer.</p>
+</div></details>
+
+<h3 class="step" id="step-2-3">2.3 · Play the scene again<span class="mins" data-step-minutes="6">6 min</span></h3>
+<p>Repeat Part 1: <code>run bigpass</code>, approve, <code>amend</code> to <code>24000</code>, <code>work</code>, <code>ledger</code>.</p>
+<p class="see"><strong>You should see:</strong> nothing was paid for <code>ORD-1066</code>. Marisol&#39;s screen shows a new question, for $240.00, and her old answer for $180.00 below it.</p>
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>localhost:8790 · Control Room</em></div><img src="images/shots/lab06-fixed.webp" alt="Marisol's screen with a new question for 240 dollars above an approved row for 180 dollars" loading="lazy"><figcaption>The old yes is still on record. It no longer opens the gate.</figcaption></figure>
+<p class="why"><strong>Why:</strong> Marisol keeps her ten-second job, and her name only goes on amounts she saw.</p>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Why put the guest id in the fingerprint, when the operation id already points to one refund?</p><ol class="opts"><li><button type="button" data-ok="0">To make the code longer and safer</button><div class="fb" hidden>Length is not what protects you.</div></li><li><button type="button" data-ok="1">Someone could change who gets the money while the id stays the same</button><div class="fb" hidden>Right. Any fact that can change and matters to the yes belongs in the code (step 2.1).</div></li><li><button type="button" data-ok="0">Because Marisol knows the guests by id</button><div class="fb" hidden>She doesn&#39;t, and the code is not for reading.</div></li></ol></div></section>
+<h2 id="part-3-let-the-yes-run-out">Part 3 · Let the yes run out</h2>
+<h3 class="step" id="step-3-1">3.1 · Add an end time<span class="mins" data-step-minutes="7">7 min</span></h3>
+<p>A yes from Tuesday should not pay out on Friday. <code>ctx.config[&quot;approval_valid_s&quot;]</code> holds 28,800 seconds, which is 8 hours. The approval row has <code>decided_at</code>, in the same seconds as <code>ctx.clock.now()</code>.</p>
+<p>When an approval is too old, treat it like a changed refund: ask again.</p>
+<p>Test it by letting nine hours pass:</p>
+<pre><code>python park.py approve
+python park.py clock 9
+python park.py work
+</code></pre>
+<p class="see"><strong>You should see:</strong> nothing is paid, and Marisol has a new question. Approve it and run <code>work</code> again: now $240.00 goes out.</p>
+<p class="why"><strong>Why:</strong> things change that no fingerprint can see. The guest may have been helped at the counter in the meantime.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Expiry</span><p>An <strong>expiry</strong> is a time after which a permission stops working by itself. It is a safety net for everything you did not think of. A day ticket works the same way: nobody has to cancel it.</p>
+</div></div>
+<h3 class="step" id="step-3-2">3.2 · Inspection<span class="mins" data-step-minutes="3">3 min</span></h3>
+<pre><code>python park.py check 6
+python park.py check 5
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>6 of 6 passed. Sticker earned.</code>, and check 5 is still green.</p>
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>A yes now covers one refund, for one guest, for one amount, for one working day. Pip can&#39;t stretch it, and neither can a colleague in a hurry.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">An approval is 7 hours old, and the fingerprint matches. Pip was restarted twice in between. Pay?</p><ol class="opts"><li><button type="button" data-ok="1">Yes. It is the same refund and the yes is still valid</button><div class="fb" hidden>Right. Restarts don&#39;t matter, because both the refund and the approval are on record.</div></li><li><button type="button" data-ok="0">No. Ask again after every restart</button><div class="fb" hidden>Marisol would drown in questions and start clicking without looking.</div></li><li><button type="button" data-ok="0">No. Seven hours is too long</button><div class="fb" hidden>The rule says eight. If that feels wrong, change the rule in <code>config.json</code>, not the code.</div></li></ol></div></section>
+<div class="callout atwork"><div class="ico">🛠️</div><div><span class="box-lbl">At your work</span><p>In September 2026 a researcher looked at coding agents with approval prompts and described <strong>six ways</strong> that what runs can differ from what was approved, among them a changed argument, an expired moment and a different tool. The draft calls it <em>approval laundering</em>. Its defence looks like yours: a token bound to the agent, the tool, the arguments, the scope and an expiry. It also shows a limit: a token can&#39;t see what a script does once it runs. (<a href="https://arxiv.org/abs/2609.38983">Draft paper</a>)</p>
+</div></div>
+<h2 id="on-your-own">On your own</h2>
+<h3 class="step">Pick a challenge, then take the quiz<span class="mins" data-step-minutes="11">11 min</span></h3>
+<h3 class="challenge-h">Challenge A · Think: does she need to be asked again?</h3>
+<p>Marisol approved $180.00 for <code>ORD-1066</code> an hour ago. For each change, decide: pay, or ask again?</p>
+<ol>
+<li>The amount drops to $120.00.</li>
+<li>The guest corrects a spelling mistake in their name.</li>
+<li>Pip moves from release 1.4 to release 1.5.</li>
+<li>The guest asks for the money on a different wallet.</li>
+</ol>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Go back to what Marisol looks at in her ten seconds.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Would she have answered differently if she had known?</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>One of these is under $150. Look at the first line of <code>check</code>.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<ol>
+<li><strong>Pay.</strong> $120.00 is under the limit and needs no approval at all.</li>
+<li><strong>Pay.</strong> Her decision did not depend on the spelling. If your fingerprint includes the name, it will ask, and people learn to click without reading.</li>
+<li><strong>Pay.</strong> She approved a refund, not a version of the software. The amount was fixed before the change.</li>
+<li><strong>Ask again.</strong> Who receives the money is the heart of the decision. This is also what a thief would change.</li>
+</ol>
+<p>Too few facts in the fingerprint, and changes slip through. Too many, and Marisol is asked so often that her yes means nothing.</p>
+</div></details>
+
+<h3 class="challenge-h">Challenge B · Build: less is fine</h3>
+<p>Marisol says: &quot;If the amount goes <em>down</em>, don&#39;t bother me.&quot; Change your code so that a lower amount is covered by the old yes, and a higher amount is not. Every line of <code>check 6</code> must stay green.</p>
+<p class="expected"><strong>Expected:</strong> after her yes to $180.00, <code>amend</code> to <code>16000</code> pays $160.00 without a new question. <code>amend</code> to <code>24000</code> still asks.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>A hash can tell you &quot;same&quot; or &quot;different&quot;. It can&#39;t tell you &quot;less&quot;.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>The approval row also has a plain <code>amount_cents</code> column.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Take one fact out of the fingerprint and check it by hand.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<p>Take <code>amount_cents</code> out of the fingerprint text, then compare it in <code>check</code>:</p>
+<pre><code class="language-python">same = (row is not None and row[&quot;fingerprint&quot;] == fingerprint(op)
+        and op[&quot;amount_cents&quot;] &lt;= row[&quot;amount_cents&quot;])
+</code></pre>
+<p>Use a fingerprint for facts that must be <strong>equal</strong>. Use a plain comparison for facts that have a <strong>limit</strong>. Many good approvals have a limit in them: up to this amount, up to this many emails, only in this folder.</p>
+</div></details>
+
+<h2 id="quiz">Quiz</h2>
+<section class="quiz"><div class="quiz-h"><span class="qc-k">Quiz · 4 questions</span><span class="quiz-score" aria-live="polite"></span></div><div class="qq" data-n="1"><p class="q" data-n="1">An agent asks: &quot;May I send the email to the client?&quot; The user says yes. The agent then rewrites the email and sends it. What was missing?</p><ol class="opts"><li><button type="button" data-ok="0">A second user</button><div class="fb" hidden>One person is enough if they see the right thing.</div></li><li><button type="button" data-ok="1">A link between the yes and the exact text that was shown</button><div class="fb" hidden>Right. The approval was for a text nobody sent (Part 2).</div></li><li><button type="button" data-ok="0">A better model</button><div class="fb" hidden>Better models rewrite emails too.</div></li><li><button type="button" data-ok="0">A longer timeout</button><div class="fb" hidden>Time is not the problem here.</div></li></ol></div><div class="qq" data-n="2"><p class="q" data-n="2">Where should the comparison of fingerprints happen?</p><ol class="opts"><li><button type="button" data-ok="0">In the prompt, so the model checks it</button><div class="fb" hidden>The model is the one you are checking.</div></li><li><button type="button" data-ok="0">When the approval is given</button><div class="fb" hidden>At that moment they always match.</div></li><li><button type="button" data-ok="1">In code, right before the action</button><div class="fb" hidden>Right. The smaller the gap between check and use, the less can change in it (step 2.2).</div></li><li><button type="button" data-ok="0">In a report the next morning</button><div class="fb" hidden>The money is gone by then.</div></li></ol></div><div class="qq" data-n="3"><p class="q" data-n="3">Marisol gets 300 approval requests a day and approves all of them. What is the best fix?</p><ol class="opts"><li><button type="button" data-ok="0">Add a second approver</button><div class="fb" hidden>Now two people click without reading.</div></li><li><button type="button" data-ok="0">Remove approvals</button><div class="fb" hidden>Then the large ones go out unseen as well.</div></li><li><button type="button" data-ok="1">Ask only for actions that are big or hard to undo, and let rules handle the rest</button><div class="fb" hidden>Right. A yes is worth something when the person has time to look.</div></li><li><button type="button" data-ok="0">Make the button bigger</button><div class="fb" hidden>It would speed up the wrong thing.</div></li></ol></div><div class="qq" data-n="4"><p class="q" data-n="4">What does an expiry protect you from?</p><ol class="opts"><li><button type="button" data-ok="1">Changes that nobody recorded</button><div class="fb" hidden>Right. The fingerprint covers what you listed. Time covers the rest (step 3.1).</div></li><li><button type="button" data-ok="0">Slow approvers</button><div class="fb" hidden>They can answer whenever they like. The clock starts at their yes.</div></li><li><button type="button" data-ok="0">Double payments</button><div class="fb" hidden>The idempotency key does that.</div></li><li><button type="button" data-ok="0">Restarts</button><div class="fb" hidden>The stored record does that.</div></li></ol></div></section>
+<h2 id="key-takeaways">Key takeaways</h2>
+<div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
+<ul>
+<li><strong>A yes covers what the person saw.</strong> Nothing more.</li>
+<li><strong>Check at the last moment.</strong> The gap between check and use is where things change.</li>
+<li><strong>Fingerprint the facts that matter.</strong> Who, what, how much. Not the spelling.</li>
+<li><strong>Let permissions run out.</strong> Expiry catches what you forgot.</li>
+<li><strong>Protect the approver&#39;s attention.</strong> Too many questions make every yes worthless.</li>
+</ul>
+</div></div>
+<p><strong>Next:</strong> Lab 7 · The Note That Gives Orders. People can now trust the approval. Can Pip trust what it reads?</p>
+
+<div class="pager">
+  <a href="lab05.html"><small>Previous</small>← Lab 5 · Power Cut</a>
+  <a href="lab07.html" class="next"><small>Next</small>Lab 7 · The Note That Gives Orders →</a>
+</div>
+</main>
+<footer><span><b>Keep the Ride Running</b> · Gravity Grove, TokenBooth, their people and their guests are fictional, created for training.</span><span>Pip is a scripted stand-in for a language model, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261225a"></script>
+</body>
+</html>

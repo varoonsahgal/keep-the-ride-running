@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="Three workers with and without a budget" font-family="'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif">
+<title>Three workers with and without a budget</title><defs>
+<marker id="aFF7A59" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF7A59"/></marker>
+<marker id="a3DDCA0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3DDCA0"/></marker>
+<marker id="aFFC845" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FFC845"/></marker>
+<marker id="aA98BFF" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A98BFF"/></marker>
+<marker id="a6CC5FF" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6CC5FF"/></marker>
+<marker id="aFF5D6C" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF5D6C"/></marker>
+<marker id="aAEB6D2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AEB6D2"/></marker>
+</defs><rect width="960" height="400" rx="22" fill="#10192B"/><circle cx="891" cy="341" r="0.7" fill="#fff" opacity="0.12"/><circle cx="335" cy="102" r="0.7" fill="#fff" opacity="0.12"/><circle cx="381" cy="55" r="1.4" fill="#fff" opacity="0.12"/><circle cx="111" cy="327" r="1.4" fill="#fff" opacity="0.3"/><circle cx="30" cy="205" r="1" fill="#fff" opacity="0.12"/><circle cx="810" cy="55" r="1" fill="#fff" opacity="0.2"/><circle cx="264" cy="168" r="0.7" fill="#fff" opacity="0.2"/><circle cx="641" cy="326" r="0.7" fill="#fff" opacity="0.12"/><circle cx="43" cy="283" r="1" fill="#fff" opacity="0.2"/><circle cx="808" cy="392" r="1.4" fill="#fff" opacity="0.2"/><circle cx="219" cy="134" r="1.4" fill="#fff" opacity="0.12"/><circle cx="936" cy="362" r="1.4" fill="#fff" opacity="0.12"/><circle cx="384" cy="383" r="0.7" fill="#fff" opacity="0.2"/><circle cx="32" cy="301" r="0.7" fill="#fff" opacity="0.3"/><circle cx="552" cy="190" r="1" fill="#fff" opacity="0.2"/><circle cx="537" cy="105" r="1" fill="#fff" opacity="0.3"/><circle cx="274" cy="41" r="0.7" fill="#fff" opacity="0.3"/><circle cx="745" cy="319" r="1" fill="#fff" opacity="0.3"/><circle cx="198" cy="140" r="1.4" fill="#fff" opacity="0.2"/><circle cx="193" cy="84" r="1.4" fill="#fff" opacity="0.3"/><circle cx="77" cy="316" r="1" fill="#fff" opacity="0.12"/><circle cx="426" cy="309" r="1" fill="#fff" opacity="0.12"/><circle cx="678" cy="391" r="0.7" fill="#fff" opacity="0.12"/><circle cx="890" cy="325" r="0.7" fill="#fff" opacity="0.12"/><circle cx="811" cy="53" r="0.7" fill="#fff" opacity="0.12"/><circle cx="210" cy="261" r="1.4" fill="#fff" opacity="0.12"/><circle cx="663" cy="38" r="1" fill="#fff" opacity="0.3"/><circle cx="676" cy="318" r="1.4" fill="#fff" opacity="0.2"/><circle cx="777" cy="31" r="0.7" fill="#fff" opacity="0.3"/><circle cx="500" cy="56" r="0.7" fill="#fff" opacity="0.12"/><circle cx="676" cy="163" r="1" fill="#fff" opacity="0.2"/><circle cx="650" cy="315" r="1.4" fill="#fff" opacity="0.2"/><circle cx="715" cy="158" r="1.4" fill="#fff" opacity="0.12"/><circle cx="297" cy="71" r="1.4" fill="#fff" opacity="0.3"/><circle cx="219" cy="95" r="1.4" fill="#fff" opacity="0.2"/><circle cx="825" cy="352" r="0.7" fill="#fff" opacity="0.2"/><circle cx="324" cy="372" r="0.7" fill="#fff" opacity="0.2"/><circle cx="777" cy="177" r="1.4" fill="#fff" opacity="0.12"/><circle cx="732" cy="280" r="1.4" fill="#fff" opacity="0.2"/><circle cx="878" cy="115" r="1.4" fill="#fff" opacity="0.3"/><circle cx="405" cy="264" r="1.4" fill="#fff" opacity="0.12"/><circle cx="361" cy="138" r="0.7" fill="#fff" opacity="0.12"/><circle cx="458" cy="111" r="1.4" fill="#fff" opacity="0.2"/><circle cx="497" cy="34" r="0.7" fill="#fff" opacity="0.12"/><circle cx="698" cy="127" r="1.4" fill="#fff" opacity="0.3"/><circle cx="41" cy="272" r="0.7" fill="#fff" opacity="0.12"/>
+<text x="40" y="48" font-size="18" fill="#FF9AA4" text-anchor="start" font-weight="800" >No budget: stuck conversations hold the line</text>
+<text x="40" y="82" font-size="14" fill="#AEB6D2" text-anchor="start" font-weight="500" >worker 1</text>
+<rect x="124" y="64" width="800" height="25" rx="6" fill="#182440" stroke="none" stroke-width="0"/>
+<rect x="124" y="64" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="164" y="64" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="204" y="64" width="701" height="25" rx="6" fill="#FF5D6C" stroke="none" stroke-width="0"/>
+<text x="40" y="116" font-size="14" fill="#AEB6D2" text-anchor="start" font-weight="500" >worker 2</text>
+<rect x="124" y="98" width="800" height="25" rx="6" fill="#182440" stroke="none" stroke-width="0"/>
+<rect x="140" y="98" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="188" y="98" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="252" y="98" width="669" height="25" rx="6" fill="#FF5D6C" stroke="none" stroke-width="0"/>
+<text x="40" y="150" font-size="14" fill="#AEB6D2" text-anchor="start" font-weight="500" >worker 3</text>
+<rect x="124" y="132" width="800" height="25" rx="6" fill="#182440" stroke="none" stroke-width="0"/>
+<rect x="148" y="132" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="220" y="132" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="268" y="132" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="316" y="132" width="525" height="25" rx="6" fill="#FF5D6C" stroke="none" stroke-width="0"/>
+<rect x="852" y="132" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<text x="40" y="218" font-size="18" fill="#3DDCA0" text-anchor="start" font-weight="800" >With a budget: stuck conversations end, the line moves</text>
+<text x="40" y="252" font-size="14" fill="#AEB6D2" text-anchor="start" font-weight="500" >worker 1</text>
+<rect x="124" y="234" width="800" height="25" rx="6" fill="#182440" stroke="none" stroke-width="0"/>
+<rect x="124" y="234" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="164" y="234" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="204" y="234" width="141" height="25" rx="6" fill="#FFC845" stroke="none" stroke-width="0"/>
+<rect x="364" y="234" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="444" y="234" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="540" y="234" width="141" height="25" rx="6" fill="#FFC845" stroke="none" stroke-width="0"/>
+<rect x="716" y="234" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="812" y="234" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<text x="40" y="286" font-size="14" fill="#AEB6D2" text-anchor="start" font-weight="500" >worker 2</text>
+<rect x="124" y="268" width="800" height="25" rx="6" fill="#182440" stroke="none" stroke-width="0"/>
+<rect x="140" y="268" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="188" y="268" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="252" y="268" width="141" height="25" rx="6" fill="#FFC845" stroke="none" stroke-width="0"/>
+<rect x="428" y="268" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="500" y="268" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="588" y="268" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="684" y="268" width="141" height="25" rx="6" fill="#FFC845" stroke="none" stroke-width="0"/>
+<rect x="860" y="268" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<text x="40" y="320" font-size="14" fill="#AEB6D2" text-anchor="start" font-weight="500" >worker 3</text>
+<rect x="124" y="302" width="800" height="25" rx="6" fill="#182440" stroke="none" stroke-width="0"/>
+<rect x="148" y="302" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="220" y="302" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="268" y="302" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="316" y="302" width="141" height="25" rx="6" fill="#FFC845" stroke="none" stroke-width="0"/>
+<rect x="476" y="302" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="564" y="302" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="652" y="302" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="764" y="302" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="844" y="302" width="29" height="25" rx="6" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<rect x="250" y="362" width="20" height="14" rx="4" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<text x="278" y="375" font-size="15" fill="#F4F1E8" text-anchor="start" font-weight="500" >normal guest</text>
+<rect x="430" y="362" width="20" height="14" rx="4" fill="#FF5D6C" stroke="none" stroke-width="0"/>
+<text x="458" y="375" font-size="15" fill="#F4F1E8" text-anchor="start" font-weight="500" >stuck guest</text>
+<rect x="600" y="362" width="20" height="14" rx="4" fill="#FFC845" stroke="none" stroke-width="0"/>
+<text x="628" y="375" font-size="15" fill="#F4F1E8" text-anchor="start" font-weight="500" >handed to a person</text>
+</svg>

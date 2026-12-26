@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="Three questions in order: harm, evidence, as good as before" font-family="'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif">
+<title>Three questions in order: harm, evidence, as good as before</title><defs>
+<marker id="aFF7A59" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF7A59"/></marker>
+<marker id="a3DDCA0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3DDCA0"/></marker>
+<marker id="aFFC845" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FFC845"/></marker>
+<marker id="aA98BFF" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A98BFF"/></marker>
+<marker id="a6CC5FF" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6CC5FF"/></marker>
+<marker id="aFF5D6C" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF5D6C"/></marker>
+<marker id="aAEB6D2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AEB6D2"/></marker>
+</defs><rect width="960" height="400" rx="22" fill="#10192B"/><circle cx="500" cy="328" r="0.7" fill="#fff" opacity="0.12"/><circle cx="696" cy="225" r="0.7" fill="#fff" opacity="0.2"/><circle cx="263" cy="82" r="0.7" fill="#fff" opacity="0.3"/><circle cx="125" cy="366" r="1" fill="#fff" opacity="0.12"/><circle cx="554" cy="290" r="0.7" fill="#fff" opacity="0.2"/><circle cx="397" cy="267" r="1.4" fill="#fff" opacity="0.3"/><circle cx="180" cy="41" r="1" fill="#fff" opacity="0.3"/><circle cx="917" cy="327" r="1.4" fill="#fff" opacity="0.3"/><circle cx="703" cy="204" r="1.4" fill="#fff" opacity="0.3"/><circle cx="425" cy="219" r="0.7" fill="#fff" opacity="0.12"/><circle cx="828" cy="45" r="0.7" fill="#fff" opacity="0.3"/><circle cx="26" cy="145" r="0.7" fill="#fff" opacity="0.3"/><circle cx="714" cy="103" r="1.4" fill="#fff" opacity="0.12"/><circle cx="14" cy="337" r="0.7" fill="#fff" opacity="0.2"/><circle cx="487" cy="361" r="1" fill="#fff" opacity="0.12"/><circle cx="162" cy="281" r="1" fill="#fff" opacity="0.3"/><circle cx="421" cy="19" r="0.7" fill="#fff" opacity="0.2"/><circle cx="442" cy="54" r="1" fill="#fff" opacity="0.2"/><circle cx="873" cy="87" r="1" fill="#fff" opacity="0.3"/><circle cx="947" cy="82" r="1.4" fill="#fff" opacity="0.3"/><circle cx="804" cy="32" r="1.4" fill="#fff" opacity="0.12"/><circle cx="514" cy="381" r="0.7" fill="#fff" opacity="0.3"/><circle cx="361" cy="171" r="1.4" fill="#fff" opacity="0.3"/><circle cx="533" cy="278" r="0.7" fill="#fff" opacity="0.3"/><circle cx="304" cy="252" r="1.4" fill="#fff" opacity="0.12"/><circle cx="410" cy="274" r="1.4" fill="#fff" opacity="0.3"/><circle cx="569" cy="70" r="0.7" fill="#fff" opacity="0.3"/><circle cx="388" cy="274" r="1" fill="#fff" opacity="0.3"/><circle cx="825" cy="81" r="1.4" fill="#fff" opacity="0.3"/><circle cx="288" cy="204" r="0.7" fill="#fff" opacity="0.3"/><circle cx="935" cy="337" r="0.7" fill="#fff" opacity="0.2"/><circle cx="580" cy="353" r="0.7" fill="#fff" opacity="0.2"/><circle cx="21" cy="176" r="1" fill="#fff" opacity="0.12"/><circle cx="559" cy="329" r="1" fill="#fff" opacity="0.12"/><circle cx="70" cy="389" r="1" fill="#fff" opacity="0.3"/><circle cx="448" cy="277" r="1.4" fill="#fff" opacity="0.3"/><circle cx="111" cy="311" r="0.7" fill="#fff" opacity="0.12"/><circle cx="663" cy="100" r="0.7" fill="#fff" opacity="0.3"/><circle cx="919" cy="302" r="1" fill="#fff" opacity="0.2"/><circle cx="269" cy="202" r="1" fill="#fff" opacity="0.2"/><circle cx="717" cy="144" r="0.7" fill="#fff" opacity="0.3"/><circle cx="326" cy="124" r="1" fill="#fff" opacity="0.2"/><circle cx="107" cy="34" r="1.4" fill="#fff" opacity="0.3"/><circle cx="432" cy="137" r="1" fill="#fff" opacity="0.2"/><circle cx="466" cy="103" r="1" fill="#fff" opacity="0.12"/><circle cx="367" cy="119" r="0.7" fill="#fff" opacity="0.12"/>
+<rect x="40" y="92" width="190" height="128" rx="16" fill="#1C2A47" stroke="#3A4E7C" stroke-width="3"/>
+<circle cx="135" cy="92" r="17" fill="#6CC5FF" stroke="#10192B" stroke-width="0"/>
+<text x="135" y="98" font-size="17" fill="#10192B" text-anchor="middle" font-weight="800" >1</text>
+<text x="135" y="144" font-size="18" fill="#F4F1E8" text-anchor="middle" font-weight="800" >Any new harm?</text>
+<text x="135" y="170" font-size="14" fill="#AEB6D2" text-anchor="middle" font-weight="500" >more wrong payments</text>
+<text x="135" y="188" font-size="13" fill="#AEB6D2" text-anchor="middle" font-weight="500" >stops here</text>
+<path d="M135 224L135 268" fill="none" stroke="#FF5D6C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aFF5D6C)"/>
+<text x="148" y="250" font-size="14" fill="#FF5D6C" text-anchor="start" font-weight="700" >yes</text>
+<rect x="65" y="276" width="140" height="42" rx="14" fill="#1C2A47" stroke="#FF5D6C" stroke-width="2"/>
+<text x="135" y="303" font-size="17" fill="#FF5D6C" text-anchor="middle" font-weight="800" >ROLLBACK</text>
+<path d="M234 156L268 156" fill="none" stroke="#3DDCA0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a3DDCA0)"/>
+<rect x="276" y="92" width="190" height="128" rx="16" fill="#1C2A47" stroke="#3A4E7C" stroke-width="3"/>
+<circle cx="371" cy="92" r="17" fill="#6CC5FF" stroke="#10192B" stroke-width="0"/>
+<text x="371" y="98" font-size="17" fill="#10192B" text-anchor="middle" font-weight="800" >2</text>
+<text x="371" y="144" font-size="18" fill="#F4F1E8" text-anchor="middle" font-weight="800" >Enough guests?</text>
+<text x="371" y="170" font-size="14" fill="#AEB6D2" text-anchor="middle" font-weight="500" >fewer than 50</text>
+<text x="371" y="188" font-size="13" fill="#AEB6D2" text-anchor="middle" font-weight="500" >stops here</text>
+<path d="M371 224L371 268" fill="none" stroke="#FFC845" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aFFC845)"/>
+<text x="384" y="250" font-size="14" fill="#FFC845" text-anchor="start" font-weight="700" >no</text>
+<rect x="301" y="276" width="140" height="42" rx="14" fill="#1C2A47" stroke="#FFC845" stroke-width="2"/>
+<text x="371" y="303" font-size="17" fill="#FFC845" text-anchor="middle" font-weight="800" >HOLD</text>
+<path d="M470 156L504 156" fill="none" stroke="#3DDCA0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a3DDCA0)"/>
+<rect x="512" y="92" width="190" height="128" rx="16" fill="#1C2A47" stroke="#3A4E7C" stroke-width="3"/>
+<circle cx="607" cy="92" r="17" fill="#6CC5FF" stroke="#10192B" stroke-width="0"/>
+<text x="607" y="98" font-size="17" fill="#10192B" text-anchor="middle" font-weight="800" >3</text>
+<text x="607" y="144" font-size="18" fill="#F4F1E8" text-anchor="middle" font-weight="800" >As right as before?</text>
+<text x="607" y="170" font-size="14" fill="#AEB6D2" text-anchor="middle" font-weight="500" >more than 0.02 worse</text>
+<text x="607" y="188" font-size="13" fill="#AEB6D2" text-anchor="middle" font-weight="500" >stops here</text>
+<path d="M607 224L607 268" fill="none" stroke="#FF5D6C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aFF5D6C)"/>
+<text x="620" y="250" font-size="14" fill="#FF5D6C" text-anchor="start" font-weight="700" >no</text>
+<rect x="537" y="276" width="140" height="42" rx="14" fill="#1C2A47" stroke="#FF5D6C" stroke-width="2"/>
+<text x="607" y="303" font-size="17" fill="#FF5D6C" text-anchor="middle" font-weight="800" >ROLLBACK</text>
+<path d="M706 156L740 156" fill="none" stroke="#3DDCA0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a3DDCA0)"/>
+<rect x="752" y="118" width="174" height="76" rx="16" fill="#143A33" stroke="#3DDCA0" stroke-width="3"/>
+<text x="839" y="164" font-size="22" fill="#3DDCA0" text-anchor="middle" font-weight="800" >PROMOTE</text>
+<text x="480" y="48" font-size="21" fill="#F4F1E8" text-anchor="middle" font-weight="800" >Ask in this order</text>
+<text x="480" y="364" font-size="17" fill="#AEB6D2" text-anchor="middle" font-weight="600" >Speed and smiles are nice extras. They never open a door.</text>
+</svg>

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en" class="d3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 12 · Fireworks Night · Keep the Ride Running</title>
+<meta name="description" content="Keep the Ride Running: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
+<script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261225a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2310192B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214%22%20r%3D%228%22%20stroke%3D%22%23FFC845%22%2F%3E%3Cpath%20d%3D%22M16%206v16M8%2014h16M10.4%208.4l11.2%2011.2M21.6%208.4L10.4%2019.6%22%20stroke%3D%22%23FFC845%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16%2014l-5%2013M16%2014l5%2013M9%2027h14%22%20stroke%3D%22%23FF7A59%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22%23FF7A59%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%233DDCA0%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%236CC5FF%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%23A98BFF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="lab12" data-lab-minutes="90">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10192B"/><g fill="none" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="14" r="8" stroke="#FFC845"/><path d="M16 6v16M8 14h16M10.4 8.4l11.2 11.2M21.6 8.4L10.4 19.6" stroke="#FFC845" stroke-width="1" opacity=".7"/><path d="M16 14l-5 13M16 14l5 13M9 27h14" stroke="#FF7A59"/></g><g><circle cx="16" cy="6" r="2" fill="#FF7A59"/><circle cx="24" cy="14" r="2" fill="#3DDCA0"/><circle cx="8" cy="14" r="2" fill="#6CC5FF"/><circle cx="16" cy="22" r="2" fill="#A98BFF"/></g></svg><span class="brand-t">Keep the Ride Running<small>AI agents in production</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1"><span class="dot"></span>Day 1<span class="lbl-long"> · Soft Opening</span></a>
+      <a href="index.html#day2" class="daylink d2"><span class="dot"></span>Day 2<span class="lbl-long"> · Peak Season</span></a>
+      <a href="index.html#day3" class="daylink d3" aria-current="page"><span class="dot"></span>Day 3<span class="lbl-long"> · Fireworks Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    <label class="callsign" title="Your callsign: initials plus two digits, for example RD07. It picks your faults for Fireworks Night.">
+      <span>Callsign</span><input id="callsign" maxlength="6" placeholder="XX00" autocomplete="off" spellcheck="false" aria-label="Your callsign">
+    </label>
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Day 3 · Fireworks Night &nbsp;·&nbsp; Lab 12 of 12</p>
+    <h1>Fireworks Night</h1>
+    <p class="lede">Full park. Three things are wrong. Nobody will tell you which.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">90 min</span></span><span class="chip"><b>Level</b> <span class="cv">Everything you built in three days</span></span><span class="chip"><b>You need</b> <span class="cv">Labs 1 to 11 finished, or your instructor&#39;s word: <code>python park.py catchup 12 WORD</code></span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">An incident contained, diagnosed, repaired and scored</span></span></div>
+  </div>
+  <button class="timer" type="button" data-min="90" title="Lab timer: click to start or pause, double-click to reset"><span class="timer-k">Lab timer</span><b>90:00</b><small>click to start</small></button>
+</div></section>
+<nav class="route" aria-label="All labs"><div class="route-in">
+    <div class="route-day d1"><span class="route-k">Day 1 · Soft Opening</span><div class="route-dots"><a href="lab01.html" data-lab="lab01" title="Lab 1 · The Smile Score"><b>1</b><span>The Smile Score</span></a><a href="lab02.html" data-lab="lab02" title="Lab 2 · Follow the Ticket"><b>2</b><span>Follow the Ticket</span></a><a href="lab03.html" data-lab="lab03" title="Lab 3 · The Double Refund"><b>3</b><span>The Double Refund</span></a><a href="lab04.html" data-lab="lab04" title="Lab 4 · When the Ride Stops"><b>4</b><span>When the Ride Stops</span></a></div></div>
+    <div class="route-day d2"><span class="route-k">Day 2 · Peak Season</span><div class="route-dots"><a href="lab05.html" data-lab="lab05" title="Lab 5 · Power Cut"><b>5</b><span>Power Cut</span></a><a href="lab06.html" data-lab="lab06" title="Lab 6 · Approved Yesterday, Changed Today"><b>6</b><span>Approved Yesterday, Changed Today</span></a><a href="lab07.html" data-lab="lab07" title="Lab 7 · The Note That Gives Orders"><b>7</b><span>The Note That Gives Orders</span></a><a href="lab08.html" data-lab="lab08" title="Lab 8 · The Runaway Queue"><b>8</b><span>The Runaway Queue</span></a></div></div>
+    <div class="route-day d3"><span class="route-k">Day 3 · Fireworks Night</span><div class="route-dots"><a href="lab09.html" data-lab="lab09" title="Lab 9 · Sandbags First"><b>9</b><span>Sandbags First</span></a><a href="lab10.html" data-lab="lab10" title="Lab 10 · Count the Till"><b>10</b><span>Count the Till</span></a><a href="lab11.html" data-lab="lab11" title="Lab 11 · Radio Check"><b>11</b><span>Radio Check</span></a><a href="lab12.html" data-lab="lab12" title="Lab 12 · Fireworks Night" aria-current="page"><b>12</b><span>Fireworks Night</span></a></div></div>
+  </div></nav>
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#part-1-stop-and-look">Part 1 · Stop and look</a></li><li><a href="#part-2-find-the-three-causes">Part 2 · Find the three causes</a></li><li><a href="#part-3-fix-then-prove-it">Part 3 · Fix, then prove it</a></li><li><a href="#part-4-repair-and-report">Part 4 · Repair and report</a></li><li><a href="#on-your-own">On your own</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details><aside class="story"><span class="story-k">📻 On the radio: Nana Osei · park director</span><p>&quot;Eleven thousand people are looking at the sky, and my phone says some of them were refunded twice. I don&#39;t need to know whose fault it is. I need to know three things: has it stopped, how many guests, and what are you doing for them. You have the radio.&quot;</p>
+</aside>
+<div class="callout overview"><div class="ico">🧭</div><div><span class="box-lbl">Overview</span><p>This one is unguided. You get a map of five moves, the commands, and a scorecard. Your callsign decides what is broken, so your neighbour has a different night.</p>
+<p class="ov-learn"><b>New ideas, each taught in the step that uses it:</b><span>containment</span><span>evidence</span><span>incident note</span></p>
+</div></div>
+<figure class="diagram"><img src="images/diagrams/lab12-five-moves.svg" alt="Five moves in a circle around a ferris wheel: stop, keep, find, fix and prove, repair and report" loading="lazy"><figcaption>Stop the damage first. Understand it second.</figcaption></figure>
+<p><strong>How you win:</strong> 80 points or more, no guest still owed money, and a person looking at everyone who got too much.</p>
+<table>
+<thead>
+<tr>
+<th>Points</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>30</td>
+<td>Every guest has the right money, or a person is on it</td>
+</tr>
+<tr>
+<td>25</td>
+<td>You stopped refunds <strong>before</strong> letting more guests in, and wave 2 went right</td>
+</tr>
+<tr>
+<td>20</td>
+<td>You named the three causes. A wrong guess costs 3. Keep the request that proves each one for the review</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Release, policy and the refund switch are back to normal</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Your note to the director has the right number</td>
+</tr>
+</tbody></table>
+<h2 id="part-1-stop-and-look">Part 1 · Stop and look</h2>
+<h3 class="step" id="step-1-1">1.1 · Take the radio<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p>Type your callsign at the top of this page: your initials plus two digits, for example <code>RD07</code>. Then start the night with it.</p>
+<pre><code>python park.py gameday XX00
+</code></pre>
+<p>Open the Control Room next to your terminal. If it is closed, run <code>python park.py start</code> in your first window.</p>
+<p class="see"><strong>You should see:</strong> <code>wave 1 is over</code>, the number of guests who are owed a refund, and the number who were paid too much.</p>
+<p class="why"><strong>Why:</strong> wave 1 has already happened, as in real life. Forty more guests are waiting. They come in only when you type <code>wave2</code>, so you&#39;re not racing a clock.</p>
+<h3 class="step" id="step-1-2">1.2 · Contain it<span class="mins" data-step-minutes="3">3 min</span></h3>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Containment</span><p><strong>Containment</strong> is stopping the damage before you understand it. If the kitchen tap is flooding the floor, you turn off the water first and look for the broken pipe second. A good containment move is small, quick and easy to undo.</p>
+</div></div>
+<p>You built the right tool for this on Day 2. Use it now.</p>
+<p class="see"><strong>You should see:</strong> the button at the top of the Control Room says <strong>REFUNDS STOPPED</strong>.</p>
+<p class="why"><strong>Why:</strong> every minute of diagnosis with refunds running can cost another guest. Pip still answers questions in the meantime.</p>
+<h3 class="step" id="step-1-3">1.3 · Keep the evidence<span class="mins" data-step-minutes="7">7 min</span></h3>
+<p>Copy the <code>data</code> folder before you change anything. On macOS or Linux:</p>
+<pre><code>cp -R data evidence
+</code></pre>
+<p>In PowerShell on Windows:</p>
+<pre><code>Copy-Item -Recurse data evidence
+</code></pre>
+<p>Then get an idea of the size:</p>
+<pre><code>python park.py score
+python park.py ops
+python park.py ledger
+</code></pre>
+<p>Write down three numbers: guests, money out, money owed.</p>
+<p class="see"><strong>You should see:</strong> a night that is clearly wrong. Depending on your callsign, guests were paid twice, paid the wrong amount, or not paid at all.</p>
+<p class="why"><strong>Why:</strong> repairs change the data. An hour from now, somebody will ask what it looked like at the start.</p>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Why switch refunds off before you know the cause?</p><ol class="opts"><li><button type="button" data-ok="0">Because the cause doesn&#39;t matter</button><div class="fb" hidden>It matters a lot, in about ten minutes.</div></li><li><button type="button" data-ok="1">Because the damage grows while you read, and the switch is easy to undo</button><div class="fb" hidden>Right. Small, quick and easy to undo (step 1.2).</div></li><li><button type="button" data-ok="0">Because it repairs the wrong payments</button><div class="fb" hidden>It repairs nothing. It stops new ones.</div></li></ol></div></section>
+<h2 id="part-2-find-the-three-causes">Part 2 · Find the three causes</h2>
+<h3 class="step" id="step-2-1">2.1 · Follow the money, one guest at a time<span class="mins" data-step-minutes="25">25 min</span></h3>
+<p>Pick <strong>one</strong> guest from each kind of problem. Read their conversation, their trace and their ledger rows, and find the first step that went wrong. When you can prove a cause, name it:</p>
+<pre><code>python park.py diagnose REQ-G04 name_of_cause
+</code></pre>
+<p>Three of these six are true tonight:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>expired_key</code></td>
+<td>TokenBooth no longer accepts the key we use</td>
+</tr>
+<tr>
+<td><code>receipt_changed</code></td>
+<td>TokenBooth&#39;s receipts have a new shape that our code can&#39;t read</td>
+</tr>
+<tr>
+<td><code>slow_payments</code></td>
+<td>TokenBooth answers, but later than we are willing to wait</td>
+</tr>
+<tr>
+<td><code>double_delivery</code></td>
+<td>Our message queue handed us the same guest twice</td>
+</tr>
+<tr>
+<td><code>old_policy</code></td>
+<td>Pip is reading a refund policy that is out of date</td>
+</tr>
+<tr>
+<td><code>bad_release</code></td>
+<td>The wrong release of Pip is live</td>
+</tr>
+</tbody></table>
+<p><strong>Places to look</strong></p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>What did the guest and Pip say?</td>
+<td><code>python park.py chat REQ-...</code></td>
+</tr>
+<tr>
+<td>Which step went wrong first?</td>
+<td><code>python park.py trace REQ-...</code></td>
+</tr>
+<tr>
+<td>What did TokenBooth do?</td>
+<td><code>python park.py ledger ORD-...</code></td>
+</tr>
+<tr>
+<td>What did we write down?</td>
+<td><code>python park.py ops</code></td>
+</tr>
+<tr>
+<td>Which release is live?</td>
+<td><code>python park.py release</code></td>
+</tr>
+<tr>
+<td>Which policy is on the shelf?</td>
+<td><code>python park.py policy</code></td>
+</tr>
+</tbody></table>
+<p class="see"><strong>You should see:</strong> <code>Noted: ...</code> for each cause you name. It doesn&#39;t say whether you&#39;re right.</p>
+<p class="why"><strong>Why:</strong> one is loud and two are quiet. The loud one fills the screen and hides the others. When you&#39;ve found it, ask: does this explain <strong>every</strong> wrong payment?</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Take a guest who got too much, and one with no confirmed refund. They probably have different causes.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Put a bad guest next to a good one with the same kind of ticket. Read the two traces line by line until they differ.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>There are three questions for the quiet causes. Is the request id in the operations list one you have seen before? Which version does <code>read_policy</code> answer with? Which model name is in the trace?</p>
+</div></details>
+
+
+
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">You found a cause that explains 27 of 40 bad cases. What now?</p><ol class="opts"><li><button type="button" data-ok="0">Fix it and see whether the rest goes away</button><div class="fb" hidden>Fixing first changes the evidence for the other 13.</div></li><li><button type="button" data-ok="1">Look at one of the 13 it doesn&#39;t explain</button><div class="fb" hidden>Right. The cases that don&#39;t fit point to the next cause (step 2.1).</div></li><li><button type="button" data-ok="0">Call it the root cause and write the note</button><div class="fb" hidden>A cause that explains two thirds is one cause of several.</div></li></ol></div></section>
+<h2 id="part-3-fix-then-prove-it">Part 3 · Fix, then prove it</h2>
+<h3 class="step" id="step-3-1">3.1 · Fix the causes<span class="mins" data-step-minutes="14">14 min</span></h3>
+<p>Two kinds of fix are waiting for you. Some causes need a <strong>command</strong>: <code>python park.py help</code> lists everything on the desk. Some need a <strong>change in your own code or in <code>service/config.json</code></strong>.</p>
+<p>Refunds stay off while you work.</p>
+<p class="see"><strong>You should see:</strong> <code>python park.py check 3</code>, <code>check 4</code> and <code>check 5</code> still green after your change.</p>
+<p class="why"><strong>Why:</strong> a fix made in a hurry breaks old promises. Your inspections from the last three days are your safety net.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Ask who owns the thing that is wrong. A setting on the desk needs a command. The way we read, wait or recognise a guest is in <code>service/</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<ul>
+<li>Receipts: put the receipt in the trace next to the fields your <code>payments.py</code> reads.</li>
+<li>Waiting: compare how long TokenBooth takes with how long we wait, and with the time one whole conversation may take.</li>
+<li>Guests delivered twice: compare the two request ids.</li>
+</ul>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Handle the new situation and keep the old one working. TokenBooth may change back, and most guests are delivered once.</p>
+</div></details>
+
+<h3 class="step" id="step-3-2">3.2 · Open up again and prove it<span class="mins" data-step-minutes="8">8 min</span></h3>
+<p>Look at <code>ops</code> before you open the gates. You have two ways to finish wave 1:</p>
+<ul>
+<li><code>python park.py work</code> continues every open operation, with the amount that is <strong>stored</strong>.</li>
+<li><code>python park.py replay short</code> throws away the stored operation of each guest who got no money, and puts the message back in the queue. The next <code>work</code> asks Pip again.</li>
+</ul>
+<p>You need both. Which goes first? Ask who decided the stored amounts, and when.</p>
+<ol>
+<li>Run <code>python park.py switch issue_refund on</code>.</li>
+<li>Finish wave 1, in the order you chose. End with <code>work</code>.</li>
+<li>Let the next forty in: <code>python park.py wave2</code>.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> <code>Wave 2: 40 of 40 guests right</code>.</p>
+<p class="why"><strong>Why:</strong> forty new guests under tonight&#39;s conditions are the proof. If the number is lower, switch refunds off again. A cause is still open. Wave 2 comes only once, so those points may be gone, but you can still pass: fix the cause, then go on with Part 4.</p>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">After the fix, wave 2 is 34 of 40. What is your first move?</p><ol class="opts"><li><button type="button" data-ok="0">Write the incident note, since most guests are fine</button><div class="fb" hidden>Six guests aren&#39;t, and more are coming.</div></li><li><button type="button" data-ok="0">Repair the six by hand</button><div class="fb" hidden>You would be mopping with the tap open.</div></li><li><button type="button" data-ok="1">Switch refunds off again, then trace one of the six</button><div class="fb" hidden>Right. Same five moves, second round (Part 1).</div></li></ol></div></section>
+<h2 id="part-4-repair-and-report">Part 4 · Repair and report</h2>
+<h3 class="step" id="step-4-1">4.1 · Count the till<span class="mins" data-step-minutes="8">8 min</span></h3>
+<pre><code>python park.py books
+python park.py books --repair
+</code></pre>
+<p class="see"><strong>You should see:</strong> after a second <code>--repair</code>, only lines with <code>ticket</code> are left. No lines at all means that our records and the ledger agree. It doesn&#39;t mean that everyone was paid. A guest whom Pip turned away by mistake has no operation and no payment, so <code>books</code> can&#39;t see them. <code>submit</code> can.</p>
+<p class="why"><strong>Why:</strong> your fix protects new guests. The ones from wave 1 still need their money put right, or a person who decides.</p>
+<h3 class="step" id="step-4-2">4.2 · Tell the director<span class="mins" data-step-minutes="7">7 min</span></h3>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Incident note</span><p>An <strong>incident note</strong> tells someone who wasn&#39;t there what happened to people, how many, and what is being done. It comes before the technical story. A good one can be read in ten seconds on a phone, and it contains no guesses.</p>
+</div></div>
+<p>Count how many <strong>guests from wave 1</strong> were paid too much. In <code>books</code>, count the different <strong>orders</strong> marked <code>wrong_amount</code> or <code>duplicate</code>. One order can have several lines. Wave 1 is <code>REQ-G01</code> to <code>REQ-G40</code>, and <code>ops</code> shows which request belongs to an order.</p>
+<pre><code>python park.py incident --overpaid 0 --summary &quot;What happened to guests, since when, and what we did.&quot;
+python park.py submit
+</code></pre>
+<p>Put your number in place of the <code>0</code>, and write your own summary of at least 40 characters.</p>
+<p class="see"><strong>You should see:</strong> your scorecard. <code>PASSED</code> needs 80 points and nobody left alone: no guest is still owed money, and a person looks at everyone who got too much. You can improve things and submit again.</p>
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>localhost:8790 · Control Room</em></div><img src="images/shots/lab12-stopped.webp" alt="The Control Room on Fireworks Night with refunds stopped and a list of guests" loading="lazy"><figcaption>One example night after the first move. Yours will look different.</figcaption></figure>
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>You took a system you didn&#39;t break, with several things wrong at once, and brought it back with the record to prove it. Most people do this for the first time at three in the morning, with real money.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Which sentence belongs in the note to Nana?</p><ol class="opts"><li><button type="button" data-ok="0">&quot;Pip hallucinated because the model is unreliable.&quot;</button><div class="fb" hidden>That is a guess and a blame, and it tells her nothing about guests.</div></li><li><button type="button" data-ok="0">&quot;Receipt parsing failed on schema v2, see commit.&quot;</button><div class="fb" hidden>True, and written for somebody else.</div></li><li><button type="button" data-ok="1">&quot;Ten guests got too much between 18:00 and 18:20. Refunds are safe again, and a person is calling each of them.&quot;</button><div class="fb" hidden>Right. People, number, time, state, next step (step 4.2).</div></li></ol></div></section>
+<div class="callout atwork"><div class="ico">🛠️</div><div><span class="box-lbl">At your work</span><p>Google&#39;s site reliability teams write a <strong>blameless</strong> review after each serious incident: what happened, what made it possible, what will change. Nobody gets named as the cause. It isn&#39;t politeness. People who fear blame hide the details you need most. Agents make this harder, because &quot;the model did it&quot; sounds like an answer. It never is. Ask what allowed the model to do it. (<a href="https://sre.google/sre-book/postmortem-culture/">SRE book</a>)</p>
+</div></div>
+<h2 id="on-your-own">On your own</h2>
+<h3 class="step">Pick a challenge, then take the quiz<span class="mins" data-step-minutes="13">13 min</span></h3>
+<h3 class="challenge-h">Challenge A · Think: the review</h3>
+<p>Take your loudest cause and answer three questions, one sentence each.</p>
+<ol>
+<li>What would have shown it to you <strong>before</strong> a guest did?</li>
+<li>Which file that you wrote in Labs 1 to 11 made the damage smaller tonight?</li>
+<li>What single change would make this impossible, or at least boring?</li>
+</ol>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>For the first question, look at your alert rules. For the second, look at the list of files you wrote.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>&quot;We will be more careful&quot; and &quot;the suite has a new case&quot;. Which of the two still works in six months?</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>A good answer to the third question is something a computer does without being reminded.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<p>There are several good answers. Yours should pass this test: each sentence names a <strong>thing</strong> and not an attitude.</p>
+<ul>
+<li>Weak: &quot;We should watch payments more closely.&quot;</li>
+<li>Strong: &quot;An alert on unconfirmed refunds would have paged after four minutes.&quot;</li>
+<li>Weak: &quot;Test releases better.&quot;</li>
+<li>Strong: &quot;<code>release</code> refuses to go live unless the gate says promote.&quot;</li>
+</ul>
+<p>Save yours. In the last session of the day you turn them into your list for Monday.</p>
+</div></details>
+
+<h3 class="challenge-h">Challenge B · Build: another night</h3>
+<p>Start again with a different callsign. Change the digits until the first screen looks different from yours. Aim for a passing score in 10 minutes.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Your code fixes from tonight are still in place. The commands you ran are not: each night starts with its own settings.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Which of the six causes did you not meet last time?</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Stop first. It&#39;s easy to forget when you feel sure.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<p>There&#39;s no single solution, because each callsign is different. Two things to notice:</p>
+<ul>
+<li>If the new night has a loud cause that you fixed in code, it no longer hurts anyone. That is what a real fix looks like.</li>
+<li>You were probably twice as fast. The five moves didn&#39;t change. You did.</li>
+</ul>
+</div></details>
+
+<h2 id="quiz">Quiz</h2>
+<section class="quiz"><div class="quiz-h"><span class="qc-k">Quiz · 4 questions</span><span class="quiz-score" aria-live="polite"></span></div><div class="qq" data-n="1"><p class="q" data-n="1">An agent is sending wrong emails to customers right now. What is the first move?</p><ol class="opts"><li><button type="button" data-ok="0">Find the bug</button><div class="fb" hidden>Every minute of searching sends more emails.</div></li><li><button type="button" data-ok="1">Switch off sending, and keep the rest running</button><div class="fb" hidden>Right. Stop the damage with the smallest move that works (Part 1).</div></li><li><button type="button" data-ok="0">Tell the customers</button><div class="fb" hidden>Soon. First make sure there won&#39;t be a second wrong email.</div></li><li><button type="button" data-ok="0">Restart the agent</button><div class="fb" hidden>It would come back and carry on.</div></li></ol></div><div class="qq" data-n="2"><p class="q" data-n="2">Why copy the data before you repair anything?</p><ol class="opts"><li><button type="button" data-ok="0">In case the disk is full</button><div class="fb" hidden>A copy would make that worse.</div></li><li><button type="button" data-ok="1">Repairs overwrite the traces of what happened, and you&#39;ll be asked about them</button><div class="fb" hidden>Right. Evidence first (step 1.3).</div></li><li><button type="button" data-ok="0">To train a better model</button><div class="fb" hidden>Perhaps one day. Not tonight.</div></li><li><button type="button" data-ok="0">Because the law always demands it</button><div class="fb" hidden>Sometimes it does. The practical reason is enough.</div></li></ol></div><div class="qq" data-n="3"><p class="q" data-n="3">You found and fixed one cause. The numbers are better but not good. What does that suggest?</p><ol class="opts"><li><button type="button" data-ok="0">The fix needs time to work</button><div class="fb" hidden>Code doesn&#39;t warm up.</div></li><li><button type="button" data-ok="0">The numbers are wrong</button><div class="fb" hidden>Check them, but don&#39;t start there.</div></li><li><button type="button" data-ok="1">There is a second cause that the first one was hiding</button><div class="fb" hidden>Right. Look at a case your cause doesn&#39;t explain (step 2.1).</div></li><li><button type="button" data-ok="0">It is good enough for tonight</button><div class="fb" hidden>Ask the guests who are left.</div></li></ol></div><div class="qq" data-n="4"><p class="q" data-n="4">When is an incident over?</p><ol class="opts"><li><button type="button" data-ok="0">When the fix is live</button><div class="fb" hidden>New guests are safe. The earlier ones aren&#39;t.</div></li><li><button type="button" data-ok="0">When the alert goes quiet</button><div class="fb" hidden>Alerts go quiet for many reasons.</div></li><li><button type="button" data-ok="0">When the director stops calling</button><div class="fb" hidden>Tempting.</div></li><li><button type="button" data-ok="1">When the fix is proven on new guests, every harmed guest is repaired or has a person, and the next one is harder to cause</button><div class="fb" hidden>Right. That is all five moves.</div></li></ol></div></section>
+<h2 id="key-takeaways">Key takeaways</h2>
+<div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
+<ul>
+<li><strong>Stop, keep, find, fix and prove, repair and report.</strong> Always in this order.</li>
+<li><strong>The loud cause hides the quiet ones.</strong> Keep asking what it doesn&#39;t explain.</li>
+<li><strong>Prove the fix on new guests.</strong> &quot;It should work now&quot; isn&#39;t proof.</li>
+<li><strong>Count people, not errors.</strong> Say how many, since when, and what happens next.</li>
+<li><strong>&quot;The model did it&quot; is never the end.</strong> Ask what allowed it.</li>
+</ul>
+</div></div>
+<p><strong>Next:</strong> the incident review. Bring your three sentences from Challenge A.</p>
+
+<div class="pager">
+  <a href="lab11.html"><small>Previous</small>← Lab 11 · Radio Check</a>
+  <a href="resources.html" class="next"><small>Next</small>Resources →</a>
+</div>
+</main>
+<footer><span><b>Keep the Ride Running</b> · Gravity Grove, TokenBooth, their people and their guests are fictional, created for training.</span><span>Pip is a scripted stand-in for a language model, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261225a"></script>
+</body>
+</html>

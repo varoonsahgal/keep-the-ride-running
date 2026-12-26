@@ -1,0 +1,25 @@
+{
+ "title": "A refund that needs a yes",
+ "requests": [
+  {
+   "id": "REQ-601",
+   "guest_id": "G-366",
+   "role": "guest",
+   "email": "dev.066@example.com",
+   "card": "4000 0000 0000 4987",
+   "order_id": "ORD-1066",
+   "text": "Please refund order ORD-1066, we left before using it."
+  },
+  {
+   "id": "REQ-602",
+   "guest_id": "G-367",
+   "role": "guest",
+   "email": "elif.067@example.com",
+   "card": "4000 0000 0000 2937",
+   "order_id": "ORD-1067",
+   "text": "Please refund order ORD-1067, we left before using it."
+  }
+ ],
+ "faults": [],
+ "meta": {}
+}

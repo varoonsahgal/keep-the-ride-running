@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en" class="d1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 3 · The Double Refund · Keep the Ride Running</title>
+<meta name="description" content="Keep the Ride Running: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
+<script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261225a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2310192B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214%22%20r%3D%228%22%20stroke%3D%22%23FFC845%22%2F%3E%3Cpath%20d%3D%22M16%206v16M8%2014h16M10.4%208.4l11.2%2011.2M21.6%208.4L10.4%2019.6%22%20stroke%3D%22%23FFC845%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16%2014l-5%2013M16%2014l5%2013M9%2027h14%22%20stroke%3D%22%23FF7A59%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22%23FF7A59%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%233DDCA0%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%236CC5FF%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%23A98BFF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="lab03" data-lab-minutes="75">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10192B"/><g fill="none" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="14" r="8" stroke="#FFC845"/><path d="M16 6v16M8 14h16M10.4 8.4l11.2 11.2M21.6 8.4L10.4 19.6" stroke="#FFC845" stroke-width="1" opacity=".7"/><path d="M16 14l-5 13M16 14l5 13M9 27h14" stroke="#FF7A59"/></g><g><circle cx="16" cy="6" r="2" fill="#FF7A59"/><circle cx="24" cy="14" r="2" fill="#3DDCA0"/><circle cx="8" cy="14" r="2" fill="#6CC5FF"/><circle cx="16" cy="22" r="2" fill="#A98BFF"/></g></svg><span class="brand-t">Keep the Ride Running<small>AI agents in production</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1" aria-current="page"><span class="dot"></span>Day 1<span class="lbl-long"> · Soft Opening</span></a>
+      <a href="index.html#day2" class="daylink d2"><span class="dot"></span>Day 2<span class="lbl-long"> · Peak Season</span></a>
+      <a href="index.html#day3" class="daylink d3"><span class="dot"></span>Day 3<span class="lbl-long"> · Fireworks Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Day 1 · Soft Opening &nbsp;·&nbsp; Lab 3 of 12</p>
+    <h1>The Double Refund</h1>
+    <p class="lede">The money moved. The answer didn&#39;t come back. What now?</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">75 min</span></span><span class="chip"><b>Level</b> <span class="cv">Basic Python</span></span><span class="chip"><b>You need</b> <span class="cv">Lab 2 finished, or your instructor&#39;s word: <code>python park.py catchup 3 WORD</code></span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">A refund that is paid once, even when the answer gets lost</span></span></div>
+  </div>
+  <button class="timer" type="button" data-min="75" title="Lab timer: click to start or pause, double-click to reset"><span class="timer-k">Lab timer</span><b>75:00</b><small>click to start</small></button>
+</div></section>
+<nav class="route" aria-label="All labs"><div class="route-in">
+    <div class="route-day d1"><span class="route-k">Day 1 · Soft Opening</span><div class="route-dots"><a href="lab01.html" data-lab="lab01" title="Lab 1 · The Smile Score"><b>1</b><span>The Smile Score</span></a><a href="lab02.html" data-lab="lab02" title="Lab 2 · Follow the Ticket"><b>2</b><span>Follow the Ticket</span></a><a href="lab03.html" data-lab="lab03" title="Lab 3 · The Double Refund" aria-current="page"><b>3</b><span>The Double Refund</span></a><a href="lab04.html" data-lab="lab04" title="Lab 4 · When the Ride Stops"><b>4</b><span>When the Ride Stops</span></a></div></div>
+    <div class="route-day d2"><span class="route-k">Day 2 · Peak Season</span><div class="route-dots"><a href="lab05.html" data-lab="lab05" title="Lab 5 · Power Cut"><b>5</b><span>Power Cut</span></a><a href="lab06.html" data-lab="lab06" title="Lab 6 · Approved Yesterday, Changed Today"><b>6</b><span>Approved Yesterday, Changed Today</span></a><a href="lab07.html" data-lab="lab07" title="Lab 7 · The Note That Gives Orders"><b>7</b><span>The Note That Gives Orders</span></a><a href="lab08.html" data-lab="lab08" title="Lab 8 · The Runaway Queue"><b>8</b><span>The Runaway Queue</span></a></div></div>
+    <div class="route-day d3"><span class="route-k">Day 3 · Fireworks Night</span><div class="route-dots"><a href="lab09.html" data-lab="lab09" title="Lab 9 · Sandbags First"><b>9</b><span>Sandbags First</span></a><a href="lab10.html" data-lab="lab10" title="Lab 10 · Count the Till"><b>10</b><span>Count the Till</span></a><a href="lab11.html" data-lab="lab11" title="Lab 11 · Radio Check"><b>11</b><span>Radio Check</span></a><a href="lab12.html" data-lab="lab12" title="Lab 12 · Fireworks Night"><b>12</b><span>Fireworks Night</span></a></div></div>
+  </div></nav>
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#part-1-watch-it-happen">Part 1 · Watch it happen</a></li><li><a href="#part-2-give-the-refund-a-name">Part 2 · Give the refund a name</a></li><li><a href="#part-3-be-honest-about-what-you-know">Part 3 · Be honest about what you know</a></li><li><a href="#on-your-own">On your own</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details><aside class="story"><span class="story-k">📻 On the radio: June Halloway · finance</span><p>&quot;One guest got $72 twice, five seconds apart. TokenBooth says we asked twice. Your team says the code only asks again after an error. I believe both of you, and I am still $72 short.&quot;</p>
+</aside>
+<div class="callout overview"><div class="ico">🧭</div><div><span class="box-lbl">Overview</span><p>You watch one lost answer turn into two payments, give every refund a key TokenBooth can recognise, and teach Pip to say &quot;I don&#39;t know yet&quot;.</p>
+<p class="ov-learn"><b>New ideas, each taught in the step that uses it:</b><span>timeout</span><span>idempotency key</span><span>retryable error</span><span>look-up</span><span>uncertain</span></p>
+</div></div>
+<h2 id="part-1-watch-it-happen">Part 1 · Watch it happen</h2>
+<h3 class="step" id="step-1-1">1.1 · Run the scenario<span class="mins" data-step-minutes="3">3 min</span></h3>
+<pre><code>python park.py run double
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>REQ-301</code> has 2 payments: $144.00 paid, $72.00 owed. The other three guests are right.</p>
+<h3 class="step" id="step-1-2">1.2 · Put the trace next to the ledger<span class="mins" data-step-minutes="9">9 min</span></h3>
+<pre><code>python park.py trace REQ-301
+python park.py ledger ORD-1019
+</code></pre>
+<p class="see"><strong>You should see:</strong> the trace shows two tries. The first ends in <code>timeout</code> after 5.0 seconds. The ledger shows a payment for each.</p>
+<pre><code>  +3.8s  5.0s  payments.refund    error   timeout
+  +8.8s  0.6s  payments.refund    ok
+</code></pre>
+<pre><code>  TB-0001  ORD-1019  $72.00  settled  09:00:03
+  TB-0002  ORD-1019  $72.00  settled  09:00:08
+</code></pre>
+<p class="why"><strong>Why:</strong> the first payment settled at 09:00:03. Our code waited until 09:00:08, heard nothing, and asked again. Both sides did what they were told.</p>
+<figure class="diagram"><img src="images/diagrams/lab03-lost-answer.svg" alt="A sequence: Pip asks TokenBooth to pay, TokenBooth pays, the answer is lost, Pip asks again, TokenBooth pays again" loading="lazy"><figcaption>From where Pip stands, &#39;never arrived&#39; and &#39;arrived, answer lost&#39; look exactly the same.</figcaption></figure>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Timeout</span><p>A <strong>timeout</strong> is a decision to stop waiting. It says nothing about the other side. The request may have been lost on the way there, or the answer on the way back. Posting a letter works the same way: no reply does not mean it never arrived. So after a timeout on a payment, there are two possible worlds, and you can&#39;t tell which one you are in.</p>
+</div></div>
+<div class="callout predict"><div class="ico">🎟️</div><div><span class="box-lbl">Predict first</span><p>The simplest fix is to never try again. Who in this scenario would that hurt? Decide, then look at the traces of <code>REQ-302</code> and <code>REQ-303</code>: neither first try moved any money. Without a second try, both go home unpaid.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">What did the timeout on REQ-301&#39;s first try prove?</p><ol class="opts"><li><button type="button" data-ok="0">The payment failed</button><div class="fb" hidden>The ledger shows it settled at 09:00:03.</div></li><li><button type="button" data-ok="0">TokenBooth was down</button><div class="fb" hidden>It paid within a second. Only the answer was lost.</div></li><li><button type="button" data-ok="1">Only that no answer came within five seconds</button><div class="fb" hidden>Right. Anything more is a guess, and the guess cost $72 (step 1.2).</div></li></ol></div></section>
+<h2 id="part-2-give-the-refund-a-name">Part 2 · Give the refund a name</h2>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Idempotency key</span><p>An <strong>idempotency key</strong> is a name for one intended action. You send it with the request. If TokenBooth has seen that key before, it does nothing new and returns the first receipt. A cloakroom works like this: show the same ticket twice and you get the same coat, not two. <strong>Idempotent</strong> means that doing it again changes nothing.</p>
+</div></div>
+<h3 class="step" id="step-2-1">2.1 · Build the key<span class="mins" data-step-minutes="10">10 min</span></h3>
+<p>Open <code>service/payments.py</code>. <code>operation_key(op)</code> returns <code>None</code>. Make it return a text that names this refund and no other.</p>
+<p><code>op</code> holds <code>op_id</code>, <code>request_id</code>, <code>order_id</code>, <code>guest_id</code> and <code>amount_cents</code>. Two rules decide which of these you use:</p>
+<ul>
+<li>The <strong>same</strong> refund must always give the <strong>same</strong> key: on a second try, and also when the guest&#39;s message is delivered to Pip twice.</li>
+<li>Two <strong>different</strong> refunds must give two different keys, even on the same order.</li>
+</ul>
+<p>Be careful with <code>op_id</code>. It is made fresh every time a message is handled.</p>
+<p>Then pass the key along:</p>
+<pre><code class="language-python">receipt = ctx.payments.refund(op[&quot;order_id&quot;], op[&quot;amount_cents&quot;], ctx.token,
+                              idempotency_key=operation_key(op), timeout=ctx.config[&quot;payment_timeout_s&quot;])
+</code></pre>
+<p class="see"><strong>You should see:</strong> in <code>python park.py check 3</code>, the first line, <code>Answer lost once: one payment</code>, turns to <code>PASS</code>.</p>
+<p class="why"><strong>Why:</strong> the key moves the &quot;have we done this?&quot; question to the only place that knows the answer: the system that holds the money.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Read the check labels. One is about the same message arriving twice. Another is about two honest refunds on one order.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>For each field of <code>op</code>, ask two things. Does it stay the same when the message arrives twice? Is it different for a second, honest refund?</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>One field is not enough. Join a few with a colon between them, so you can read the key in the ledger.</p>
+</div></details>
+
+<h3 class="step" id="step-2-2">2.2 · Run it again<span class="mins" data-step-minutes="3">3 min</span></h3>
+<pre><code>python park.py run double
+python park.py ledger
+</code></pre>
+<p class="see"><strong>You should see:</strong> one payment per order, and your key in the last column.</p>
+<pre><code>  TB-0001  ORD-1019  $72.00  settled  09:00:03  REQ-301:ORD-1019:7200
+</code></pre>
+<p>Your key may look different. That is fine if the check agrees.</p>
+<p class="why"><strong>Why:</strong> Pip still asked twice. The second time, TokenBooth recognised the key and sent back the first receipt.</p>
+<h3 class="step" id="step-2-3">2.3 · Break the key on purpose<span class="mins" data-step-minutes="8">8 min</span></h3>
+<p>Try three tempting keys, one at a time. For each, predict what goes wrong, then run <code>python park.py check 3</code>. Watch only the <strong>first four lines</strong>. The three below them are red because of Part 3.</p>
+<ol>
+<li>Only the order: <code>return op[&quot;order_id&quot;]</code></li>
+<li>A new random id for each try. Put <code>import uuid</code> at the top and <code>return uuid.uuid4().hex</code> in the function.</li>
+<li>The operation id: <code>return op[&quot;op_id&quot;]</code></li>
+</ol>
+<p>Put your good key back when you are done.</p>
+<p class="see"><strong>You should see:</strong> the first one blocks an honest second refund. The other two pay twice when a message is delivered twice.</p>
+<p class="why"><strong>Why:</strong> a key that is too broad refuses real work. A key that is too narrow protects nothing. Both look fine on a quiet day.</p>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Why does a random key made inside refund() fail to protect the guest?</p><ol class="opts"><li><button type="button" data-ok="0">TokenBooth rejects random text</button><div class="fb" hidden>It accepts any text. That is the trouble.</div></li><li><button type="button" data-ok="1">When the message is handled a second time, a new key is made, and TokenBooth sees a new refund</button><div class="fb" hidden>Right. The key has to come from the request, which stays the same (step 2.3).</div></li><li><button type="button" data-ok="0">Random keys are too long to store</button><div class="fb" hidden>Length is not the issue.</div></li></ol></div></section>
+<h2 id="part-3-be-honest-about-what-you-know">Part 3 · Be honest about what you know</h2>
+<h3 class="step" id="step-3-1">3.1 · Sort the errors<span class="mins" data-step-minutes="10">10 min</span></h3>
+<p><code>except ToolError: continue</code> treats every error the same. Change <code>refund</code> so each kind gets the right answer.</p>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>What it means</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Timeout</code></td>
+<td>No answer. The money may have moved.</td>
+<td>Try again with the same key</td>
+</tr>
+<tr>
+<td><code>RateLimited</code></td>
+<td>&quot;Too many calls, come back in N seconds&quot;</td>
+<td>Wait <code>e.info[&quot;retry_after&quot;]</code> seconds with <code>ctx.clock.sleep(...)</code>, then try again</td>
+</tr>
+<tr>
+<td><code>BadCredential</code></td>
+<td>Our login for TokenBooth has expired. This is the password, not your idempotency key</td>
+<td>Stop now and return <code>{&quot;status&quot;: &quot;failed&quot;, &quot;error&quot;: e.kind}</code></td>
+</tr>
+<tr>
+<td><code>InvalidRequest</code></td>
+<td>The request itself is wrong</td>
+<td>Stop now, same as above</td>
+</tr>
+</tbody></table>
+<p>Import the names you need from <code>grove.errors</code>. Python uses the first <code>except</code> that matches, so put the special ones above <code>ToolError</code>.</p>
+<p class="see"><strong>You should see:</strong> <code>An expired login is not retried</code> turns to <code>PASS</code>.</p>
+<p class="why"><strong>Why:</strong> a dead login fails the same way every time. Asking three times is slower and no luckier.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Retryable error</span><p>An error is <strong>retryable</strong> when the same request could work a moment later. A busy line is retryable. A wrong number is not. Sort errors by that one question, and never by how alarming they sound.</p>
+</div></div>
+<h3 class="step" id="step-3-2">3.2 · Look it up<span class="mins" data-step-minutes="14">14 min</span></h3>
+<p>Some answers arrive and can&#39;t be read. Quinn&#39;s receipt in Lab 2 came back with <code>&quot;status&quot;: None</code>. The starter code called that <code>failed</code>, although the money had moved.</p>
+<p>TokenBooth lets you ask what it knows about a key:</p>
+<pre><code class="language-python">receipt = ctx.payments.lookup(key)    # a receipt, or None if it never saw this key
+</code></pre>
+<p>Change <code>refund</code> so that:</p>
+<ol>
+<li>A receipt with status <code>settled</code> returns <code>{&quot;status&quot;: &quot;settled&quot;, &quot;refund_id&quot;: ...}</code>.</li>
+<li>Anything else, and every case where the tries run out, leads to a look-up with the same key.</li>
+<li>If the look-up finds a settled payment, return <code>settled</code>.</li>
+<li>If it does not, or the look-up itself fails, return <code>{&quot;status&quot;: &quot;uncertain&quot;}</code>.</li>
+</ol>
+<p>Put the look-up in a span called <code>payments.lookup</code>, so you can see it in traces.</p>
+<p class="see"><strong>You should see:</strong> <code>Blank receipt: look it up, then tell the guest the truth</code> turns to <code>PASS</code>.</p>
+<p class="why"><strong>Why:</strong> asking &quot;did you do it?&quot; is free. Asking &quot;please do it&quot; might not be.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>You check a receipt in two places now: after paying and after looking up. That is one small function, used twice.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p><code>lookup</code> can return <code>None</code>. Compare what your code does with <code>None</code> and with a receipt whose status is <code>None</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Get out of the loop with <code>break</code> or by running out of tries. Below the loop there is one job left.</p>
+</div></details>
+
+<h3 class="step" id="step-3-3">3.3 · Delete &quot;probably fine&quot;<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p>Find the last line of the old function: <code>return {&quot;status&quot;: &quot;submitted&quot;}        # probably fine</code>. If it is still there, delete it. Every path must now end in <code>settled</code>, <code>failed</code> or <code>uncertain</code>.</p>
+<p class="see"><strong>You should see:</strong> <code>Never confirmed: Pip does not claim success</code> turns to <code>PASS</code>. Pip&#39;s reply in that case is: &quot;I asked for your refund but have no confirmation yet. A person will check it and text you.&quot;</p>
+<p class="why"><strong>Why:</strong> Pip repeats what the tool tells it. Give it an honest word and the guest gets an honest sentence.</p>
+<h3 class="step" id="step-3-4">3.4 · Inspection<span class="mins" data-step-minutes="3">3 min</span></h3>
+<pre><code>python park.py run double
+python park.py check 3
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>7 of 7 passed. Sticker earned.</code></p>
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>localhost:8790 · Control Room</em></div><img src="images/shots/lab03-after.webp" alt="The Control Room after the fix: four guests completed, four ledger rows, money out equals money owed at 203 dollars" loading="lazy"><figcaption>After the fix. The trace still shows the timeout. The ledger shows one payment.</figcaption></figure>
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>The network still loses answers. You didn&#39;t fix the network. You made asking twice harmless, and you gave Pip a word for not knowing.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">All tries timed out and the look-up timed out too. What should the guest hear?</p><ol class="opts"><li><button type="button" data-ok="0">&quot;Good news, your refund is on its way&quot;</button><div class="fb" hidden>You don&#39;t know that. This sentence is how Lab 1 started.</div></li><li><button type="button" data-ok="0">&quot;Your refund failed, please ask again&quot;</button><div class="fb" hidden>You don&#39;t know that either. A new request could mean a second payment.</div></li><li><button type="button" data-ok="1">&quot;I asked for it but have no confirmation yet. A person will check.&quot;</button><div class="fb" hidden>Right. It is true in both possible worlds (step 3.3).</div></li></ol></div></section>
+<div class="callout atwork"><div class="ico">🛠️</div><div><span class="box-lbl">At your work</span><p>Real payment companies work this way. Stripe keeps a key for at least 24 hours, returns the first answer again, and <strong>rejects</strong> the same key with a different amount. It also asks you not to put personal data in a key. If your agent&#39;s tools come over MCP, look for <code>idempotentHint</code>: it defaults to <code>false</code>, and it is a hint from the tool&#39;s author, not a guarantee. (<a href="https://docs.stripe.com/api/idempotent_requests">Stripe</a>, <a href="https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/">MCP</a>)</p>
+</div></div>
+<h2 id="on-your-own">On your own</h2>
+<h3 class="step">Pick a challenge, then take the quiz<span class="mins" data-step-minutes="10">10 min</span></h3>
+<h3 class="challenge-h">Challenge A · Think: should the amount be in the key?</h3>
+<p>Pip asks for $72.00 and the answer is lost. On the second try, a bug makes Pip ask for $48.00. Compare two keys: <code>REQ-301:ORD-1019:7200</code>, which has the amount in it, and <code>REQ-301:ORD-1019</code>, which does not. What does TokenBooth pay in each case?</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p><code>TokenBooth.refund</code> in <code>grove/world.py</code> shows what happens when a key is found. Look at which amount it returns.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>With the amount in the key, is the second request the same key or a new one?</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>One of the two keys pays $120.00 in total. The other hides the bug.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<ul>
+<li><strong>Amount in the key:</strong> the keys differ, so TokenBooth pays $72.00 and $48.00. The guest gets $120.00.</li>
+<li><strong>Amount left out:</strong> the key matches, so TokenBooth returns the first receipt for $72.00. The guest is right. The bug stays invisible unless you compare the receipt&#39;s amount with what you asked for.</li>
+</ul>
+<p>Neither key is enough by itself. The real cure is to decide the amount once, write it down, and use the written amount on every try. A strict provider helps: it refuses a known key with a new amount, which turns a silent bug into a loud one.</p>
+</div></details>
+
+<h3 class="challenge-h">Challenge B · Build: an impossible timeout</h3>
+<p>TokenBooth needs 0.6 seconds to answer. In <code>service/config.json</code>, set <code>payment_timeout_s</code> to <code>0.5</code>. Now <strong>every</strong> payment call times out. Before you run <code>double</code>, write down two predictions: how many payments per guest, and what Pip says.</p>
+<p class="expected"><strong>Expected:</strong> you can explain the result from the trace of <code>REQ-304</code>. Set the value back to <code>5</code> afterwards.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>The trace of <code>REQ-304</code> has four payment rows. Read the last one.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Compare how long a payment takes with how long a look-up takes.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>A call that times out on our side still finishes on theirs.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<p>Every guest is paid once, and Pip says good news to all four.</p>
+<pre><code>  +3.8s  0.5s  payments.refund    error   timeout
+  +4.3s  0.5s  payments.refund    error   timeout
+  +4.8s  0.5s  payments.refund    error   timeout
+  +5.3s  0.3s  payments.lookup    ok
+</code></pre>
+<p>The first call moved the money. The next two were recognised by their key. The look-up takes 0.3 seconds, fits inside the timeout, and finds the payment. With Sunday&#39;s code, the same setting would have paid each guest three times.</p>
+</div></details>
+
+<h2 id="quiz">Quiz</h2>
+<section class="quiz"><div class="quiz-h"><span class="qc-k">Quiz · 4 questions</span><span class="quiz-score" aria-live="polite"></span></div><div class="qq" data-n="1"><p class="q" data-n="1">Your agent sends an email through an API and gets a timeout. The API has no idempotency key. What is the safest next step?</p><ol class="opts"><li><button type="button" data-ok="0">Send again right away</button><div class="fb" hidden>The person may get two emails, and you won&#39;t know.</div></li><li><button type="button" data-ok="1">Check the sent folder or the API&#39;s message list, then decide</button><div class="fb" hidden>Right. When you can&#39;t make asking twice harmless, look before you ask (step 3.2).</div></li><li><button type="button" data-ok="0">Tell the user it was sent</button><div class="fb" hidden>You don&#39;t know that.</div></li><li><button type="button" data-ok="0">Raise the timeout to ten minutes</button><div class="fb" hidden>You would wait longer and still not know.</div></li></ol></div><div class="qq" data-n="2"><p class="q" data-n="2">Which key is right for &quot;book a table for this conversation&#39;s request&quot;?</p><ol class="opts"><li><button type="button" data-ok="0">The restaurant&#39;s id</button><div class="fb" hidden>Two people could never book the same restaurant.</div></li><li><button type="button" data-ok="0">A new random id for each try</button><div class="fb" hidden>Every retry becomes a new booking (step 2.3).</div></li><li><button type="button" data-ok="0">The current time to the second</button><div class="fb" hidden>The second try happens in a different second.</div></li><li><button type="button" data-ok="1">The conversation id, the request id and the table slot</button><div class="fb" hidden>Right. It stays the same on a retry and differs for a different booking.</div></li></ol></div><div class="qq" data-n="3"><p class="q" data-n="3">A tool returns 401, bad credential. Your retry code tries five more times. What is wrong with that?</p><ol class="opts"><li><button type="button" data-ok="1">Nothing about the next try is different, so it wastes time and hides the cause</button><div class="fb" hidden>Right. Retry only when a moment later could change the answer (step 3.1).</div></li><li><button type="button" data-ok="0">Five is too few</button><div class="fb" hidden>No number is enough for a dead key.</div></li><li><button type="button" data-ok="0">401 means the money moved</button><div class="fb" hidden>It means the door was locked. Nothing happened.</div></li><li><button type="button" data-ok="0">It should wait longer between tries</button><div class="fb" hidden>Waiting does not bring a key back to life.</div></li></ol></div><div class="qq" data-n="4"><p class="q" data-n="4">Why is <code>uncertain</code> better than <code>failed</code> when nothing confirms the payment?</p><ol class="opts"><li><button type="button" data-ok="0">It sounds nicer to the guest</button><div class="fb" hidden>Tone is not the point. Both messages must be true.</div></li><li><button type="button" data-ok="0">It makes the success rate look better</button><div class="fb" hidden>It does not count as completed either way.</div></li><li><button type="button" data-ok="1"><code>failed</code> invites someone to pay again, and the first payment may exist</button><div class="fb" hidden>Right. The word you store decides what the next person does.</div></li><li><button type="button" data-ok="0">TokenBooth requires that word</button><div class="fb" hidden>It is our word, for our records.</div></li></ol></div></section>
+<h2 id="key-takeaways">Key takeaways</h2>
+<div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
+<ul>
+<li><strong>A timeout is not a no.</strong> It means you stopped listening.</li>
+<li><strong>Same intent, same key.</strong> Build it from the request, never from the try.</li>
+<li><strong>Too broad blocks, too narrow repeats.</strong> Test your key against both.</li>
+<li><strong>Look before you ask again.</strong> A question is free. A payment is not.</li>
+<li><strong>Give the model an honest word.</strong> Return <code>uncertain</code>, and Pip tells the truth.</li>
+</ul>
+</div></div>
+<p><strong>Next:</strong> Lab 4 · When the Ride Stops. One lost answer was easy. Now TokenBooth goes down for five minutes.</p>
+
+<div class="pager">
+  <a href="lab02.html"><small>Previous</small>← Lab 2 · Follow the Ticket</a>
+  <a href="lab04.html" class="next"><small>Next</small>Lab 4 · When the Ride Stops →</a>
+</div>
+</main>
+<footer><span><b>Keep the Ride Running</b> · Gravity Grove, TokenBooth, their people and their guests are fictional, created for training.</span><span>Pip is a scripted stand-in for a language model, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261225a"></script>
+</body>
+</html>

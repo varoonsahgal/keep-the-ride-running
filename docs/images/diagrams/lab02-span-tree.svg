@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-label="A trace as a tree of spans over time" font-family="'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif">
+<title>A trace as a tree of spans over time</title><defs>
+<marker id="aFF7A59" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF7A59"/></marker>
+<marker id="a3DDCA0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3DDCA0"/></marker>
+<marker id="aFFC845" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FFC845"/></marker>
+<marker id="aA98BFF" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A98BFF"/></marker>
+<marker id="a6CC5FF" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6CC5FF"/></marker>
+<marker id="aFF5D6C" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF5D6C"/></marker>
+<marker id="aAEB6D2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AEB6D2"/></marker>
+</defs><rect width="960" height="390" rx="22" fill="#10192B"/><circle cx="235" cy="328" r="0.7" fill="#fff" opacity="0.3"/><circle cx="408" cy="95" r="0.7" fill="#fff" opacity="0.12"/><circle cx="196" cy="229" r="0.7" fill="#fff" opacity="0.2"/><circle cx="233" cy="183" r="1" fill="#fff" opacity="0.3"/><circle cx="783" cy="146" r="0.7" fill="#fff" opacity="0.2"/><circle cx="674" cy="230" r="1.4" fill="#fff" opacity="0.2"/><circle cx="319" cy="353" r="0.7" fill="#fff" opacity="0.3"/><circle cx="919" cy="15" r="0.7" fill="#fff" opacity="0.12"/><circle cx="473" cy="24" r="0.7" fill="#fff" opacity="0.2"/><circle cx="205" cy="109" r="1" fill="#fff" opacity="0.2"/><circle cx="635" cy="154" r="1" fill="#fff" opacity="0.2"/><circle cx="883" cy="293" r="0.7" fill="#fff" opacity="0.12"/><circle cx="151" cy="31" r="0.7" fill="#fff" opacity="0.12"/><circle cx="652" cy="200" r="1.4" fill="#fff" opacity="0.3"/><circle cx="276" cy="125" r="1.4" fill="#fff" opacity="0.12"/><circle cx="804" cy="290" r="1" fill="#fff" opacity="0.2"/><circle cx="427" cy="46" r="1" fill="#fff" opacity="0.12"/><circle cx="570" cy="194" r="0.7" fill="#fff" opacity="0.12"/><circle cx="395" cy="281" r="1.4" fill="#fff" opacity="0.3"/><circle cx="10" cy="73" r="1.4" fill="#fff" opacity="0.12"/><circle cx="663" cy="59" r="1.4" fill="#fff" opacity="0.2"/><circle cx="727" cy="279" r="1.4" fill="#fff" opacity="0.12"/><circle cx="950" cy="291" r="0.7" fill="#fff" opacity="0.12"/><circle cx="473" cy="75" r="1.4" fill="#fff" opacity="0.12"/><circle cx="771" cy="337" r="1" fill="#fff" opacity="0.2"/><circle cx="704" cy="178" r="1" fill="#fff" opacity="0.3"/><circle cx="497" cy="271" r="0.7" fill="#fff" opacity="0.2"/><circle cx="598" cy="38" r="1" fill="#fff" opacity="0.3"/><circle cx="269" cy="90" r="1" fill="#fff" opacity="0.3"/><circle cx="404" cy="202" r="0.7" fill="#fff" opacity="0.12"/><circle cx="410" cy="101" r="1" fill="#fff" opacity="0.12"/><circle cx="253" cy="116" r="0.7" fill="#fff" opacity="0.3"/><circle cx="198" cy="236" r="1" fill="#fff" opacity="0.2"/><circle cx="498" cy="135" r="0.7" fill="#fff" opacity="0.2"/><circle cx="186" cy="313" r="1" fill="#fff" opacity="0.3"/><circle cx="267" cy="162" r="1" fill="#fff" opacity="0.3"/><circle cx="621" cy="108" r="1" fill="#fff" opacity="0.12"/><circle cx="480" cy="365" r="1" fill="#fff" opacity="0.2"/><circle cx="671" cy="263" r="1" fill="#fff" opacity="0.2"/><circle cx="925" cy="368" r="1.4" fill="#fff" opacity="0.3"/><circle cx="648" cy="382" r="1.4" fill="#fff" opacity="0.2"/><circle cx="719" cy="210" r="0.7" fill="#fff" opacity="0.12"/><circle cx="660" cy="162" r="1.4" fill="#fff" opacity="0.2"/><circle cx="312" cy="30" r="0.7" fill="#fff" opacity="0.2"/><circle cx="356" cy="277" r="0.7" fill="#fff" opacity="0.3"/><circle cx="748" cy="120" r="0.7" fill="#fff" opacity="0.2"/>
+<text x="40" y="44" font-size="20" fill="#FFC845" text-anchor="start" font-weight="800" >One refund, one trace</text>
+<text x="920" y="44" font-size="15" fill="#AEB6D2" text-anchor="end" font-weight="500" >time →</text>
+<text x="40" y="87" font-size="16" fill="#F4F1E8" text-anchor="start" font-weight="700" >whole request</text>
+<rect x="330" y="68" width="590" height="26" rx="7" fill="#182440" stroke="none" stroke-width="0"/>
+<rect x="330.0" y="68" width="590.0" height="26" rx="7" fill="#A98BFF" stroke="none" stroke-width="0"/>
+<text x="64" y="125" font-size="16" fill="#F4F1E8" text-anchor="start" font-weight="500" >model</text>
+<rect x="330" y="106" width="590" height="26" rx="7" fill="#182440" stroke="none" stroke-width="0"/>
+<rect x="330.0" y="106" width="70.8" height="26" rx="7" fill="#6CC5FF" stroke="none" stroke-width="0"/>
+<path d="M50 98V119H60" fill="none" stroke="#3A4E7C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="163" font-size="16" fill="#F4F1E8" text-anchor="start" font-weight="500" >tool: lookup_order</text>
+<rect x="330" y="144" width="590" height="26" rx="7" fill="#182440" stroke="none" stroke-width="0"/>
+<rect x="400.8" y="144" width="29.5" height="26" rx="7" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<path d="M50 136V157H60" fill="none" stroke="#3A4E7C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="201" font-size="16" fill="#F4F1E8" text-anchor="start" font-weight="500" >model</text>
+<rect x="330" y="182" width="590" height="26" rx="7" fill="#182440" stroke="none" stroke-width="0"/>
+<rect x="430.3" y="182" width="70.8" height="26" rx="7" fill="#6CC5FF" stroke="none" stroke-width="0"/>
+<path d="M50 174V195H60" fill="none" stroke="#3A4E7C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="239" font-size="16" fill="#F4F1E8" text-anchor="start" font-weight="500" >tool: issue_refund</text>
+<rect x="330" y="220" width="590" height="26" rx="7" fill="#182440" stroke="none" stroke-width="0"/>
+<rect x="501.1" y="220" width="348.1" height="26" rx="7" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<path d="M50 212V233H60" fill="none" stroke="#3A4E7C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="88" y="277" font-size="16" fill="#FFB3BA" text-anchor="start" font-weight="500" >refund, try 1: no answer</text>
+<rect x="330" y="258" width="590" height="26" rx="7" fill="#182440" stroke="none" stroke-width="0"/>
+<rect x="501.1" y="258" width="159.3" height="26" rx="7" fill="#FF5D6C" stroke="none" stroke-width="0"/>
+<path d="M74 250V271H84" fill="none" stroke="#3A4E7C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="88" y="315" font-size="16" fill="#F4F1E8" text-anchor="start" font-weight="500" >refund, try 2</text>
+<rect x="330" y="296" width="590" height="26" rx="7" fill="#182440" stroke="none" stroke-width="0"/>
+<rect x="684.0" y="296" width="165.2" height="26" rx="7" fill="#3DDCA0" stroke="none" stroke-width="0"/>
+<path d="M74 288V309H84" fill="none" stroke="#3A4E7C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="353" font-size="16" fill="#F4F1E8" text-anchor="start" font-weight="500" >model</text>
+<rect x="330" y="334" width="590" height="26" rx="7" fill="#182440" stroke="none" stroke-width="0"/>
+<rect x="849.2" y="334" width="70.8" height="26" rx="7" fill="#6CC5FF" stroke="none" stroke-width="0"/>
+<path d="M50 326V347H60" fill="none" stroke="#3A4E7C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

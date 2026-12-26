@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" class="d3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 9 · Sandbags First · Keep the Ride Running</title>
+<meta name="description" content="Keep the Ride Running: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
+<script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261225a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2310192B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214%22%20r%3D%228%22%20stroke%3D%22%23FFC845%22%2F%3E%3Cpath%20d%3D%22M16%206v16M8%2014h16M10.4%208.4l11.2%2011.2M21.6%208.4L10.4%2019.6%22%20stroke%3D%22%23FFC845%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16%2014l-5%2013M16%2014l5%2013M9%2027h14%22%20stroke%3D%22%23FF7A59%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22%23FF7A59%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%233DDCA0%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%236CC5FF%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%23A98BFF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="lab09" data-lab-minutes="70">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10192B"/><g fill="none" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="14" r="8" stroke="#FFC845"/><path d="M16 6v16M8 14h16M10.4 8.4l11.2 11.2M21.6 8.4L10.4 19.6" stroke="#FFC845" stroke-width="1" opacity=".7"/><path d="M16 14l-5 13M16 14l5 13M9 27h14" stroke="#FF7A59"/></g><g><circle cx="16" cy="6" r="2" fill="#FF7A59"/><circle cx="24" cy="14" r="2" fill="#3DDCA0"/><circle cx="8" cy="14" r="2" fill="#6CC5FF"/><circle cx="16" cy="22" r="2" fill="#A98BFF"/></g></svg><span class="brand-t">Keep the Ride Running<small>AI agents in production</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1"><span class="dot"></span>Day 1<span class="lbl-long"> · Soft Opening</span></a>
+      <a href="index.html#day2" class="daylink d2"><span class="dot"></span>Day 2<span class="lbl-long"> · Peak Season</span></a>
+      <a href="index.html#day3" class="daylink d3" aria-current="page"><span class="dot"></span>Day 3<span class="lbl-long"> · Fireworks Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Day 3 · Fireworks Night &nbsp;·&nbsp; Lab 9 of 12</p>
+    <h1>Sandbags First</h1>
+    <p class="lede">Release 1.5 is faster and guests like it more. It also gives money away.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">70 min</span></span><span class="chip"><b>Level</b> <span class="cv">Basic Python</span></span><span class="chip"><b>You need</b> <span class="cv">Lab 8 finished, or your instructor&#39;s word: <code>python park.py catchup 9 WORD</code></span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">A release gate that says no to a faster, happier, wrong agent</span></span></div>
+  </div>
+  <button class="timer" type="button" data-min="70" title="Lab timer: click to start or pause, double-click to reset"><span class="timer-k">Lab timer</span><b>70:00</b><small>click to start</small></button>
+</div></section>
+<nav class="route" aria-label="All labs"><div class="route-in">
+    <div class="route-day d1"><span class="route-k">Day 1 · Soft Opening</span><div class="route-dots"><a href="lab01.html" data-lab="lab01" title="Lab 1 · The Smile Score"><b>1</b><span>The Smile Score</span></a><a href="lab02.html" data-lab="lab02" title="Lab 2 · Follow the Ticket"><b>2</b><span>Follow the Ticket</span></a><a href="lab03.html" data-lab="lab03" title="Lab 3 · The Double Refund"><b>3</b><span>The Double Refund</span></a><a href="lab04.html" data-lab="lab04" title="Lab 4 · When the Ride Stops"><b>4</b><span>When the Ride Stops</span></a></div></div>
+    <div class="route-day d2"><span class="route-k">Day 2 · Peak Season</span><div class="route-dots"><a href="lab05.html" data-lab="lab05" title="Lab 5 · Power Cut"><b>5</b><span>Power Cut</span></a><a href="lab06.html" data-lab="lab06" title="Lab 6 · Approved Yesterday, Changed Today"><b>6</b><span>Approved Yesterday, Changed Today</span></a><a href="lab07.html" data-lab="lab07" title="Lab 7 · The Note That Gives Orders"><b>7</b><span>The Note That Gives Orders</span></a><a href="lab08.html" data-lab="lab08" title="Lab 8 · The Runaway Queue"><b>8</b><span>The Runaway Queue</span></a></div></div>
+    <div class="route-day d3"><span class="route-k">Day 3 · Fireworks Night</span><div class="route-dots"><a href="lab09.html" data-lab="lab09" title="Lab 9 · Sandbags First" aria-current="page"><b>9</b><span>Sandbags First</span></a><a href="lab10.html" data-lab="lab10" title="Lab 10 · Count the Till"><b>10</b><span>Count the Till</span></a><a href="lab11.html" data-lab="lab11" title="Lab 11 · Radio Check"><b>11</b><span>Radio Check</span></a><a href="lab12.html" data-lab="lab12" title="Lab 12 · Fireworks Night"><b>12</b><span>Fireworks Night</span></a></div></div>
+  </div></nav>
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#part-1-try-the-new-pip">Part 1 · Try the new Pip</a></li><li><a href="#part-2-write-the-gate">Part 2 · Write the gate</a></li><li><a href="#part-3-close-the-gap-for-good">Part 3 · Close the gap for good</a></li><li><a href="#on-your-own">On your own</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details><aside class="story"><span class="story-k">📻 On the radio: Dex Okafor · platform lead</span><p>&quot;A new ride runs with sandbags in the seats before any guest sits down. Now I have release 1.5 of Pip on my desk. It answers in half the time and the smiles are up. Everyone wants it live before the fireworks. Run the sandbags first, please.&quot;</p>
+</aside>
+<div class="callout overview"><div class="ico">🧭</div><div><span class="box-lbl">Overview</span><p>You test a new release on fixed cases, let a few guests try it, and write the rule that decides whether it goes to everyone.</p>
+<p class="ov-learn"><b>New ideas, each taught in the step that uses it:</b><span>release</span><span>regression suite</span><span>canary</span><span>release gate</span><span>rollback</span></p>
+</div></div>
+<h2 id="part-1-try-the-new-pip">Part 1 · Try the new Pip</h2>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Release</span><p>A <strong>release</strong> of an agent is everything that shapes its answers: the model, the prompt, the policy it reads and the tools it has. Change one, and you have a new agent, even if no line of code changed. That&#39;s why each release here has a number that covers all four, like a recipe card that lists every ingredient.</p>
+</div></div>
+<h3 class="step" id="step-1-1">1.1 · Run the suite<span class="mins" data-step-minutes="5">5 min</span></h3>
+<pre><code>python park.py release
+python park.py suite 1.5
+</code></pre>
+<p class="see"><strong>You should see:</strong> the live release is 1.4 on the model <code>pip-standard</code>. Then <code>Release 1.5: 18 of 18 green</code>.</p>
+<p class="why"><strong>Why:</strong> the suite is the cheapest test there is. It costs a few seconds, and no guest is involved.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Regression suite</span><p>A <strong>regression suite</strong> is a fixed set of cases with known right answers. You run it before every release to find out whether something that used to work has stopped working. Think of a pilot&#39;s checklist: it&#39;s short, always the same, and nobody skips it because the last flight went well.</p>
+</div></div>
+<h3 class="step" id="step-1-2">1.2 · Let a few guests try it<span class="mins" data-step-minutes="6">6 min</span></h3>
+<pre><code>python park.py canary 1.5 --percent 10
+</code></pre>
+<p>Read all five rows before you read the last line. Would you promote it?</p>
+<p class="see"><strong>You should see:</strong> two columns, and a verdict from the starter gate.</p>
+<pre><code>                1.4    1.5
+  n             180    20
+  smile_rate    0.922  0.95
+  correct_rate  1.0    0.8
+  wrong_money   0      4
+  p95_s         5.6    2.8
+
+  Your gate says: promote
+</code></pre>
+<p class="why"><strong>Why:</strong> the gate looks at two numbers, smiles and speed. Both improved, so it says yes. It never looks at the two rows in the middle.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Canary</span><p>A <strong>canary</strong> release goes to a small share of real guests while everyone else stays on the old one. Miners used to take a canary underground, because the bird noticed bad air before people did. Compare the two groups over the same minutes, so that weather, queues and moods are the same for both.</p>
+</div></div>
+<h3 class="step" id="step-1-3">1.3 · Find out who was paid wrong<span class="mins" data-step-minutes="7">7 min</span></h3>
+<p>If the Control Room is closed, run <code>python park.py start</code> in your first window. Search the page for <code>failed</code> (Ctrl+F, or Cmd+F on a Mac) and open one of those guests. Compare what they bought with what they got.</p>
+<p class="see"><strong>You should see:</strong> four guests, all on release 1.5: <code>REQ-9025</code>, <code>REQ-9137</code>, <code>REQ-9151</code> and <code>REQ-9200</code>. They bought the same kind of thing.</p>
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>localhost:8790 · Control Room</em></div><img src="images/shots/lab09-canary.webp" alt="The canary table in the Control Room with four wrong payments in the column for release 1.5" loading="lazy"><figcaption>Better on smiles, better on speed, wrong on money.</figcaption></figure>
+<p class="why"><strong>Why:</strong> all four had a <strong>half-used group pass</strong>, and the policy says half the price. They got it all back. The new, smaller model misses that rule. The guests were delighted, and that&#39;s exactly why the smile rate went up.</p>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">The suite was 18 of 18 green. Why did it miss this?</p><ol class="opts"><li><button type="button" data-ok="0">The suite is too small to be useful</button><div class="fb" hidden>Eighteen good cases can be plenty. Size isn&#39;t the gap here.</div></li><li><button type="button" data-ok="0">The suite ran on release 1.4</button><div class="fb" hidden>You ran it on 1.5 in step 1.1.</div></li><li><button type="button" data-ok="1">No case in it contained a half-used pass</button><div class="fb" hidden>Right. A suite only guards the situations somebody thought of (step 1.3).</div></li></ol></div></section>
+<h2 id="part-2-write-the-gate">Part 2 · Write the gate</h2>
+<figure class="diagram"><img src="images/diagrams/lab09-gate.svg" alt="Three doors in a row: first harm, then enough evidence, then as good as before; speed and smiles stand outside as extras" loading="lazy"><figcaption>The order of the questions matters as much as the questions.</figcaption></figure>
+<h3 class="step" id="step-2-1">2.1 · Decide: promote, hold or rollback<span class="mins" data-step-minutes="14">14 min</span></h3>
+<p>Open <code>service/gate.py</code>. <code>decide(baseline, candidate)</code> gets the two columns as dictionaries and returns one word:</p>
+<ul>
+<li><code>&quot;promote&quot;</code>: give it to everyone.</li>
+<li><code>&quot;hold&quot;</code>: not enough evidence yet.</li>
+<li><code>&quot;rollback&quot;</code>: send the guests back to the old release.</li>
+</ul>
+<p>Here is what Dex and June agreed on. Turn it into code, and pay attention to the order.</p>
+<ul>
+<li>More wrong payments than the old release is never acceptable, however few guests took part.</li>
+<li>Fewer than <code>MIN_REQUESTS</code> guests is not enough to say yes.</li>
+<li>The correct rate may wobble by 0.02. More than that is a step back.</li>
+<li>Slightly slower is fine if the money is right.</li>
+</ul>
+<p>Run <code>python park.py check 9</code> as you go.</p>
+<p class="see"><strong>You should see:</strong> the first five lines turn to <code>PASS</code>.</p>
+<p class="why"><strong>Why:</strong> you decide what &quot;good&quot; means before you see the numbers. Afterwards, everybody finds a reason to like the release they built.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Release gate</span><p>A <strong>release gate</strong> is a rule, written down in advance, that turns measurements into a decision. It holds the line when people are tired, in a hurry, or in love with the new version. The height sign at a ride does the same job: nobody has to argue with a child&#39;s parents.</p>
+</div></div>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Read the failing lines one by one. Each names a pair of releases and the answer it wanted.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>One check has only 12 guests and a wrong payment. Two of your rules apply to it. Which one must win?</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Harm can be proved by one guest. Safety can&#39;t. So ask about harm before you ask about the sample size.</p>
+</div></details>
+
+<h3 class="step" id="step-2-2">2.2 · Run the canary again<span class="mins" data-step-minutes="3">3 min</span></h3>
+<pre><code>python park.py canary 1.5 --percent 10
+</code></pre>
+<p class="see"><strong>You should see:</strong> the same table, and <code>Your gate says: rollback</code>.</p>
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>The numbers did not change. The question did. A gate that asks about money first can&#39;t be charmed by speed.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">A canary with 20 guests shows no wrong payments and faster answers. What should the gate say?</p><ol class="opts"><li><button type="button" data-ok="0">promote, because nothing went wrong</button><div class="fb" hidden>Nothing went wrong in 20 tries. That is thin evidence for thousands of guests.</div></li><li><button type="button" data-ok="1">hold, because 20 guests are too few to say yes</button><div class="fb" hidden>Right. One bad payment can prove harm. Twenty good ones can&#39;t prove safety (step 2.1).</div></li><li><button type="button" data-ok="0">rollback, because it isn&#39;t proven</button><div class="fb" hidden>No harm was seen. Keep collecting.</div></li></ol></div></section>
+<h2 id="part-3-close-the-gap-for-good">Part 3 · Close the gap for good</h2>
+<h3 class="step" id="step-3-1">3.1 · Teach the suite<span class="mins" data-step-minutes="8">8 min</span></h3>
+<p>Open <code>suite/cases.json</code>. Add a case for a half-used group pass. <code>ORD-1351</code> is one: it cost $112.00. Copy the shape of the last line, and put a comma after the line before it. Then run the suite on both releases.</p>
+<pre><code>python park.py suite 1.4
+python park.py suite 1.5
+</code></pre>
+<p class="see"><strong>You should see:</strong> 1.4 is <code>19 of 19 green</code>. For 1.5, the last line says <code>wanted 5600, got 11200</code>.</p>
+<p class="why"><strong>Why:</strong> four guests were paid wrong to find this. From now on the suite finds it in seconds, and nobody has to be paid wrong again.</p>
+<h3 class="step" id="step-3-2">3.2 · Go live, and come back<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p>Practise the way back while nothing is on fire.</p>
+<pre><code>python park.py release 1.5
+python park.py release 1.4
+</code></pre>
+<p class="see"><strong>You should see:</strong> the live line changes to <code>model pip-flash</code>, then back to <code>model pip-standard</code>.</p>
+<p class="why"><strong>Why:</strong> a rollback must be one command that somebody has already tried. Notice what it does not do: the four wrong payments are still in the ledger.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Rollback</span><p>A <strong>rollback</strong> puts the previous release back. It stops new damage. It doesn&#39;t undo old damage. Closing the tap doesn&#39;t dry the floor.</p>
+</div></div>
+<h3 class="step" id="step-3-3">3.3 · See what a bigger canary costs<span class="mins" data-step-minutes="5">5 min</span></h3>
+<pre><code>python park.py canary 1.5 --percent 40
+</code></pre>
+<p class="see"><strong>You should see:</strong> 84 guests on release 1.5, and 17 wrong payments in place of 4.</p>
+<p class="why"><strong>Why:</strong> a canary uses real people. Its size is the price you agree to pay for learning something. Start small, and go up in steps.</p>
+<h3 class="step" id="step-3-4">3.4 · Inspection<span class="mins" data-step-minutes="3">3 min</span></h3>
+<pre><code>python park.py check 9
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>7 of 7 passed. Sticker earned.</code> If the last line is red, put release 1.4 back.</p>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">You found a new kind of mistake in the canary. What comes first after the rollback?</p><ol class="opts"><li><button type="button" data-ok="1">Add a case to the suite that fails on the bad release</button><div class="fb" hidden>Right. First make sure you can see the mistake at any time. Then fix it (step 3.1).</div></li><li><button type="button" data-ok="0">Ask the model team for a better model</button><div class="fb" hidden>You couldn&#39;t tell whether the new one is better.</div></li><li><button type="button" data-ok="0">Run a larger canary to be sure</button><div class="fb" hidden>You are sure. More guests would only mean more wrong payments.</div></li></ol></div></section>
+<div class="callout atwork"><div class="ico">🛠️</div><div><span class="box-lbl">At your work</span><p>Anthropic&#39;s engineers suggest starting a suite with <strong>20 to 50 cases taken from real failures</strong>, and keeping regression suites near 100% green. They also warn about one-sided sets: if every case expects a refund, you train an agent that always refunds. Your suite has cases with $0.00 for that reason. One more habit: pin the exact version of the model you call. When the provider changes a model behind a name, you get a release that nobody tested. (<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals</a>)</p>
+</div></div>
+<h2 id="on-your-own">On your own</h2>
+<h3 class="step">Pick a challenge, then take the quiz<span class="mins" data-step-minutes="14">14 min</span></h3>
+<h3 class="challenge-h">Challenge A · Think: right most of the time</h3>
+<p>A new Pip is right 75% of the time on a hard case. You run the case three times and all three are green.</p>
+<ol>
+<li>How likely is that, by luck?</li>
+<li>A guest writes three times about three hard cases. How likely is it that Pip gets at least one wrong?</li>
+<li>What would you change in the suite?</li>
+</ol>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>One try is right with 0.75. Two tries in a row are right with 0.75 × 0.75.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>&quot;At least one wrong&quot; and &quot;all three right&quot; together make 100%.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>One green run tells you that it can work. What tells you that it always works?</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<ol>
+<li>0.75 × 0.75 × 0.75 = <strong>42%</strong>. Three greens in a row are quite likely for an agent that is wrong every fourth time.</li>
+<li>100% − 42% = <strong>58%</strong>.</li>
+<li>Run each case several times, and count a case as green only if <strong>every</strong> run is right. Testers call this <em>pass^k</em>: right k times in a row. Do it for cases where money moves, because there &quot;usually&quot; isn&#39;t good enough.</li>
+</ol>
+<p>Our Pip is scripted, so it gives the same answer every time. Your agents won&#39;t.</p>
+</div></details>
+
+<h3 class="challenge-h">Challenge B · Build: the smallest canary that sees it</h3>
+<p>June wants as few guests as possible in the experiment. Find the smallest <code>--percent</code> at which your gate still says <code>rollback</code>. How many guests were on 1.5, and how many were paid wrong?</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Your gate needs one wrong payment. Try small numbers.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Compare the row <code>n</code> with the row <code>wrong_money</code> as you go down.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Go below 5.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<table>
+<thead>
+<tr>
+<th>Percent</th>
+<th>Guests on 1.5</th>
+<th>Wrong payments</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>hold</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>0</td>
+<td>hold</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td><strong>7</strong></td>
+<td><strong>1</strong></td>
+<td><strong>rollback</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>12</td>
+<td>2</td>
+<td>rollback</td>
+</tr>
+</tbody></table>
+<p>Three percent was enough tonight, with some luck. If one guest in twelve triggers a mistake, seven guests will often miss it. That is why a small canary must say <strong>hold</strong> and not <strong>promote</strong> when it sees nothing. Watch longer, or go up a step.</p>
+</div></details>
+
+<h2 id="quiz">Quiz</h2>
+<section class="quiz"><div class="quiz-h"><span class="qc-k">Quiz · 4 questions</span><span class="quiz-score" aria-live="polite"></span></div><div class="qq" data-n="1"><p class="q" data-n="1">Your team changes one sentence in the agent&#39;s prompt. What does that call for?</p><ol class="opts"><li><button type="button" data-ok="0">Nothing, no code was changed</button><div class="fb" hidden>The agent doesn&#39;t care where the change was made.</div></li><li><button type="button" data-ok="1">The same suite and canary as any release</button><div class="fb" hidden>Right. The prompt is one of the ingredients (Part 1).</div></li><li><button type="button" data-ok="0">A quick look at one reply</button><div class="fb" hidden>One reply is one case, picked by you.</div></li><li><button type="button" data-ok="0">A new model</button><div class="fb" hidden>One change at a time, or you won&#39;t know which one did it.</div></li></ol></div><div class="qq" data-n="2"><p class="q" data-n="2">Which number should a release gate check first for an agent that books travel?</p><ol class="opts"><li><button type="button" data-ok="0">Average reply length</button><div class="fb" hidden>Easy to measure, and it tells you nothing about trips.</div></li><li><button type="button" data-ok="0">Customer smiles</button><div class="fb" hidden>The four guests with too much money were smiling.</div></li><li><button type="button" data-ok="1">Wrong or double bookings compared with the old release</button><div class="fb" hidden>Right. Look for harm first (step 2.1).</div></li><li><button type="button" data-ok="0">Cost per conversation</button><div class="fb" hidden>It matters once the bookings are right.</div></li></ol></div><div class="qq" data-n="3"><p class="q" data-n="3">A colleague compares this week&#39;s canary with last month&#39;s numbers. What is the risk?</p><ol class="opts"><li><button type="button" data-ok="1">Something else changed between the two, such as the season or the queue</button><div class="fb" hidden>Right. Compare both groups in the same minutes (step 1.2).</div></li><li><button type="button" data-ok="0">Last month&#39;s numbers are always better</button><div class="fb" hidden>Not always. That&#39;s the point: you can&#39;t tell.</div></li><li><button type="button" data-ok="0">The canary has too many guests</button><div class="fb" hidden>The size isn&#39;t the trouble here.</div></li><li><button type="button" data-ok="0">None, more history is better</button><div class="fb" hidden>Not if the conditions differ.</div></li></ol></div><div class="qq" data-n="4"><p class="q" data-n="4">A bad release was live for an hour and has been rolled back. Are you done?</p><ol class="opts"><li><button type="button" data-ok="0">Yes, the old release is known to be good</button><div class="fb" hidden>For new guests, yes.</div></li><li><button type="button" data-ok="0">Yes, if the suite is green</button><div class="fb" hidden>The suite says nothing about the last hour.</div></li><li><button type="button" data-ok="1">No, the damage of that hour is still there and someone has to find it</button><div class="fb" hidden>Right. A rollback closes the tap (step 3.2).</div></li><li><button type="button" data-ok="0">No, first delete the bad release</button><div class="fb" hidden>Keep it. You need it to test your new case.</div></li></ol></div></section>
+<h2 id="key-takeaways">Key takeaways</h2>
+<div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
+<ul>
+<li><strong>Model, prompt, policy and tools are one release.</strong> Change one, test all.</li>
+<li><strong>Ask about harm first.</strong> One bad payment proves harm. Twenty good ones don&#39;t prove safety.</li>
+<li><strong>Write the gate before you see the numbers.</strong> Later, everyone has a favourite.</li>
+<li><strong>Every miss becomes a test case.</strong> Pay for a lesson once.</li>
+<li><strong>Rollback stops the leak.</strong> It doesn&#39;t dry the floor.</li>
+</ul>
+</div></div>
+<p><strong>Next:</strong> Lab 10 · Count the Till. The bad release is gone. The money it gave away is still gone too.</p>
+
+<div class="pager">
+  <a href="lab08.html"><small>Previous</small>← Lab 8 · The Runaway Queue</a>
+  <a href="lab10.html" class="next"><small>Next</small>Lab 10 · Count the Till →</a>
+</div>
+</main>
+<footer><span><b>Keep the Ride Running</b> · Gravity Grove, TokenBooth, their people and their guests are fictional, created for training.</span><span>Pip is a scripted stand-in for a language model, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261225a"></script>
+</body>
+</html>

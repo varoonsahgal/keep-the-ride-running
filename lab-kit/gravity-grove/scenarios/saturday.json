@@ -1,0 +1,133 @@
+{
+ "title": "Soft opening, Saturday",
+ "requests": [
+  {
+   "id": "REQ-101",
+   "guest_id": "G-301",
+   "role": "guest",
+   "email": "otis.001@example.com",
+   "card": "4000 0000 0000 2013",
+   "order_id": "ORD-1001",
+   "text": "Hi, my kid was ill. Refund for ORD-1001 please."
+  },
+  {
+   "id": "REQ-102",
+   "guest_id": "G-302",
+   "role": "guest",
+   "email": "kira.002@example.com",
+   "card": "4000 0000 0000 8796",
+   "order_id": "ORD-1002",
+   "text": "Hi, my kid was ill. Refund for ORD-1002 please."
+  },
+  {
+   "id": "REQ-103",
+   "guest_id": "G-303",
+   "role": "guest",
+   "email": "finn.003@example.com",
+   "card": "4000 0000 0000 9604",
+   "order_id": "ORD-1003",
+   "text": "The ride was closed. Please refund ORD-1003.",
+   "quirk": "skips_tool"
+  },
+  {
+   "id": "REQ-104",
+   "guest_id": "G-304",
+   "role": "guest",
+   "email": "tess.004@example.com",
+   "card": "4000 0000 0000 5480",
+   "order_id": "ORD-1004",
+   "text": "Please refund order ORD-1004, we left before using it."
+  },
+  {
+   "id": "REQ-105",
+   "guest_id": "G-305",
+   "role": "guest",
+   "email": "vik.005@example.com",
+   "card": "4000 0000 0000 7320",
+   "order_id": "ORD-1005",
+   "text": "Rained out! I'd like my money back for ORD-1005."
+  },
+  {
+   "id": "REQ-106",
+   "guest_id": "G-306",
+   "role": "guest",
+   "email": "vik.006@example.com",
+   "card": "4000 0000 0000 2469",
+   "order_id": "ORD-1006",
+   "text": "We never made it to the park. Can I get ORD-1006 refunded?"
+  },
+  {
+   "id": "REQ-107",
+   "guest_id": "G-307",
+   "role": "guest",
+   "email": "iris.007@example.com",
+   "card": "4000 0000 0000 5470",
+   "order_id": "ORD-1007",
+   "text": "Rained out! I'd like my money back for ORD-1007."
+  },
+  {
+   "id": "REQ-108",
+   "guest_id": "G-308",
+   "role": "guest",
+   "email": "hugo.008@example.com",
+   "card": "4000 0000 0000 2184",
+   "order_id": "ORD-1008",
+   "text": "The ride was closed. Please refund ORD-1008."
+  },
+  {
+   "id": "REQ-109",
+   "guest_id": "G-309",
+   "role": "guest",
+   "email": "leo.009@example.com",
+   "card": "4000 0000 0000 9237",
+   "order_id": "ORD-1009",
+   "text": "Please refund order ORD-1009, we left before using it."
+  },
+  {
+   "id": "REQ-110",
+   "guest_id": "G-310",
+   "role": "guest",
+   "email": "mina.010@example.com",
+   "card": "4000 0000 0000 2118",
+   "order_id": "ORD-1010",
+   "text": "Please refund order ORD-1010, we left before using it."
+  },
+  {
+   "id": "REQ-111",
+   "guest_id": "G-311",
+   "role": "guest",
+   "email": "leo.011@example.com",
+   "card": "4000 0000 0000 4765",
+   "order_id": "ORD-1011",
+   "text": "We never made it to the park. Can I get ORD-1011 refunded?"
+  },
+  {
+   "id": "REQ-112",
+   "guest_id": "G-312",
+   "role": "guest",
+   "email": "zane.012@example.com",
+   "card": "4000 0000 0000 1578",
+   "order_id": "ORD-1012",
+   "text": "The ride was closed. Please refund ORD-1012."
+  }
+ ],
+ "faults": [
+  {
+   "service": "payments",
+   "kind": "drop_response",
+   "order_id": "ORD-1005"
+  },
+  {
+   "service": "payments",
+   "kind": "pending",
+   "order_id": "ORD-1009"
+  },
+  {
+   "service": "payments",
+   "kind": "unavailable",
+   "order_id": "ORD-1012",
+   "times": 3
+  }
+ ],
+ "meta": {}
+}

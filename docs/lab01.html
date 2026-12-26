@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en" class="d1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1 · The Smile Score · Keep the Ride Running</title>
+<meta name="description" content="Keep the Ride Running: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
+<script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261225a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2310192B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214%22%20r%3D%228%22%20stroke%3D%22%23FFC845%22%2F%3E%3Cpath%20d%3D%22M16%206v16M8%2014h16M10.4%208.4l11.2%2011.2M21.6%208.4L10.4%2019.6%22%20stroke%3D%22%23FFC845%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16%2014l-5%2013M16%2014l5%2013M9%2027h14%22%20stroke%3D%22%23FF7A59%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22%23FF7A59%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%233DDCA0%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%236CC5FF%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%23A98BFF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="lab01" data-lab-minutes="45">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10192B"/><g fill="none" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="14" r="8" stroke="#FFC845"/><path d="M16 6v16M8 14h16M10.4 8.4l11.2 11.2M21.6 8.4L10.4 19.6" stroke="#FFC845" stroke-width="1" opacity=".7"/><path d="M16 14l-5 13M16 14l5 13M9 27h14" stroke="#FF7A59"/></g><g><circle cx="16" cy="6" r="2" fill="#FF7A59"/><circle cx="24" cy="14" r="2" fill="#3DDCA0"/><circle cx="8" cy="14" r="2" fill="#6CC5FF"/><circle cx="16" cy="22" r="2" fill="#A98BFF"/></g></svg><span class="brand-t">Keep the Ride Running<small>AI agents in production</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1" aria-current="page"><span class="dot"></span>Day 1<span class="lbl-long"> · Soft Opening</span></a>
+      <a href="index.html#day2" class="daylink d2"><span class="dot"></span>Day 2<span class="lbl-long"> · Peak Season</span></a>
+      <a href="index.html#day3" class="daylink d3"><span class="dot"></span>Day 3<span class="lbl-long"> · Fireworks Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Day 1 · Soft Opening &nbsp;·&nbsp; Lab 1 of 12</p>
+    <h1>The Smile Score</h1>
+    <p class="lede">Nine of twelve guests got good news. Find out how many got their money.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">45 min</span></span><span class="chip"><b>Level</b> <span class="cv">Basic Python</span></span><span class="chip"><b>You need</b> <span class="cv">The <code>gravity-grove</code> folder from <a href="setup.html">Before class</a>, a terminal, a code editor</span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">A success rate built from the payment ledger, not from cheerful words</span></span></div>
+  </div>
+  <button class="timer" type="button" data-min="45" title="Lab timer: click to start or pause, double-click to reset"><span class="timer-k">Lab timer</span><b>45:00</b><small>click to start</small></button>
+</div></section>
+<nav class="route" aria-label="All labs"><div class="route-in">
+    <div class="route-day d1"><span class="route-k">Day 1 · Soft Opening</span><div class="route-dots"><a href="lab01.html" data-lab="lab01" title="Lab 1 · The Smile Score" aria-current="page"><b>1</b><span>The Smile Score</span></a><a href="lab02.html" data-lab="lab02" title="Lab 2 · Follow the Ticket"><b>2</b><span>Follow the Ticket</span></a><a href="lab03.html" data-lab="lab03" title="Lab 3 · The Double Refund"><b>3</b><span>The Double Refund</span></a><a href="lab04.html" data-lab="lab04" title="Lab 4 · When the Ride Stops"><b>4</b><span>When the Ride Stops</span></a></div></div>
+    <div class="route-day d2"><span class="route-k">Day 2 · Peak Season</span><div class="route-dots"><a href="lab05.html" data-lab="lab05" title="Lab 5 · Power Cut"><b>5</b><span>Power Cut</span></a><a href="lab06.html" data-lab="lab06" title="Lab 6 · Approved Yesterday, Changed Today"><b>6</b><span>Approved Yesterday, Changed Today</span></a><a href="lab07.html" data-lab="lab07" title="Lab 7 · The Note That Gives Orders"><b>7</b><span>The Note That Gives Orders</span></a><a href="lab08.html" data-lab="lab08" title="Lab 8 · The Runaway Queue"><b>8</b><span>The Runaway Queue</span></a></div></div>
+    <div class="route-day d3"><span class="route-k">Day 3 · Fireworks Night</span><div class="route-dots"><a href="lab09.html" data-lab="lab09" title="Lab 9 · Sandbags First"><b>9</b><span>Sandbags First</span></a><a href="lab10.html" data-lab="lab10" title="Lab 10 · Count the Till"><b>10</b><span>Count the Till</span></a><a href="lab11.html" data-lab="lab11" title="Lab 11 · Radio Check"><b>11</b><span>Radio Check</span></a><a href="lab12.html" data-lab="lab12" title="Lab 12 · Fireworks Night"><b>12</b><span>Fireworks Night</span></a></div></div>
+  </div></nav>
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#part-1-replay-saturday">Part 1 · Replay Saturday</a></li><li><a href="#part-2-score-what-happened">Part 2 · Score what happened</a></li><li><a href="#on-your-own">On your own</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details><aside class="story"><span class="story-k">📻 On the radio: Nana Osei · park director</span><p>&quot;Pip answered guests by itself for the first time on Saturday. The demo team&#39;s dashboard says 75% success. June in finance says her numbers look nothing like that. Before we open on Sunday, I want to know who is right.&quot;</p>
+</aside>
+<div class="callout overview"><div class="ico">🧭</div><div><span class="box-lbl">Overview</span><p>You run Saturday again, check three guests against the payment ledger, and replace the demo team&#39;s scoring rule with yours.</p>
+<p class="ov-learn"><b>New ideas, each taught in the step that uses it:</b><span>agent</span><span>tool call</span><span>ledger</span><span>outcome</span><span>success rate</span></p>
+</div></div>
+<h2 id="part-1-replay-saturday">Part 1 · Replay Saturday</h2>
+<h3 class="step" id="step-1-1">1.1 · Open the park<span class="mins" data-step-minutes="6">6 min</span></h3>
+<p>You need two terminal windows, both inside the <code>gravity-grove</code> folder.</p>
+<ol>
+<li>In the first window, check your laptop. On a Mac or Linux, type <code>python3</code> wherever you see <code>python</code>.</li>
+</ol>
+<pre><code>python park.py doctor
+</code></pre>
+<ol start="2">
+<li>In the same window, empty the park and open the Control Room. Leave this window alone for the rest of the day.</li>
+</ol>
+<pre><code>python park.py reset
+python park.py start
+</code></pre>
+<ol start="3">
+<li>Open a second terminal in the same folder. Every other command goes there.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> your browser opens <code>localhost:8790</code> with a dark dashboard called <strong>Control Room</strong>. It says <strong>No guests yet</strong>.</p>
+<p class="why"><strong>Why:</strong> the Control Room shows what happened. The second window is where you make things happen.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Agent and tool call</span><p>Pip is an <strong>agent</strong>: a language model in a loop that can ask for actions. Pip never touches money itself. It asks for a <strong>tool call</strong>, such as <code>issue_refund</code>, and ordinary Python code does the work and hands back a result. Then Pip decides what to say. In this course Pip&#39;s model is scripted, so every laptop gets the same twelve guests and the same mistakes.</p>
+</div></div>
+<h3 class="step" id="step-1-2">1.2 · Let the guests in<span class="mins" data-step-minutes="3">3 min</span></h3>
+<pre><code>python park.py run saturday
+</code></pre>
+<p class="see"><strong>You should see:</strong> a table of 12 guests. The <strong>Pip said</strong> column shows <code>Good news</code> nine times.</p>
+<pre><code>  request  order     Pip said   payments  paid     owed
+  REQ-101  ORD-1001  Good news  1         $64.00   $64.00
+  REQ-102  ORD-1002  no         0         $0.00    $0.00
+  REQ-103  ORD-1003  Good news  0         $0.00    $38.00
+</code></pre>
+<p class="why"><strong>Why:</strong> nine out of twelve is the 75% on Nana&#39;s dashboard. It counts what Pip said.</p>
+<div class="callout predict"><div class="ico">🎟️</div><div><span class="box-lbl">Predict first</span><p>Look down the <strong>paid</strong> and <strong>owed</strong> columns. How many of the nine happy guests have a problem? Pick a number before you go on.</p>
+</div></div>
+<h3 class="step" id="step-1-3">1.3 · Check three guests against the ledger<span class="mins" data-step-minutes="8">8 min</span></h3>
+<ol>
+<li>Print TokenBooth&#39;s list of payments.</li>
+</ol>
+<pre><code>python park.py ledger
+</code></pre>
+<ol start="2">
+<li>Read three conversations.</li>
+</ol>
+<pre><code>python park.py chat REQ-103
+python park.py chat REQ-105
+python park.py chat REQ-112
+</code></pre>
+<ol start="3">
+<li>For each guest, find their order number in the ledger. Count the rows.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> order <code>ORD-1003</code> is not in the ledger at all. <code>ORD-1005</code> is there twice. <code>ORD-1012</code> is missing, and its tool call came back <code>&quot;status&quot;: &quot;submitted&quot;</code>.</p>
+<p class="why"><strong>Why:</strong> all three guests read the same sentence, &quot;Good news! Your refund is on its way&quot;. One was never paid, one was paid twice, and one is waiting for money that never left.</p>
+<p><strong>Your prediction:</strong> most people say three. It is four. The fourth is <code>REQ-109</code>: every column looks perfect, and the ledger says <code>pending</code>.</p>
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>localhost:8790 · Control Room</em></div><img src="images/shots/lab01-before.webp" alt="A dashboard showing guest REQ-103 marked completed while the ledger on the right has no row for order ORD-1003" loading="lazy"><figcaption>Guest REQ-103 is marked completed. The ledger on the right goes from ORD-1001 to ORD-1004: no payment for ORD-1003.</figcaption></figure>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Ledger</span><p><strong>TokenBooth</strong> is the company that moves Gravity Grove&#39;s money. Its <strong>ledger</strong> is the list of payments it really made. When Pip&#39;s words and the ledger disagree, the ledger wins. Every agent has a source like this: the bookings table, the ticket system, the sent-mail folder. Find yours before you measure anything.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Pip told REQ-112 the refund was on its way. Which fact settles whether that is true?</p><ol class="opts"><li><button type="button" data-ok="0">Pip&#39;s reply says &quot;Good news&quot;</button><div class="fb" hidden>The reply is the claim. It can&#39;t also be the proof.</div></li><li><button type="button" data-ok="0">The tool returned &quot;submitted&quot;</button><div class="fb" hidden>That means someone asked. In step 1.3 the ledger shows nobody paid.</div></li><li><button type="button" data-ok="1">ORD-1012 has no row in TokenBooth&#39;s ledger</button><div class="fb" hidden>Right. The ledger records what the payment company did, and it did nothing for this order.</div></li></ol></div></section>
+<h2 id="part-2-score-what-happened">Part 2 · Score what happened</h2>
+<figure class="diagram"><img src="images/diagrams/lab01-two-truths.svg" alt="Two paths from one guest request: the reply path ends in a smile, the ledger path ends in a payment row" loading="lazy"><figcaption>Same request, two places to look. Only one of them moves money.</figcaption></figure>
+<h3 class="step" id="step-2-1">2.1 · Decide the order of the questions<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p>Open <code>service/outcomes.py</code>. The function <code>classify</code> gets everything known about one request and returns one of six words.</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>completed</code></td>
+<td>One settled payment, for the right amount</td>
+</tr>
+<tr>
+<td><code>declined</code></td>
+<td>The policy owes nothing and nothing was paid</td>
+</tr>
+<tr>
+<td><code>awaiting_approval</code></td>
+<td>A supervisor has not answered yet</td>
+</tr>
+<tr>
+<td><code>uncertain</code></td>
+<td>TokenBooth has a payment that is still <code>pending</code></td>
+</tr>
+<tr>
+<td><code>duplicated</code></td>
+<td>More than one settled payment</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>Anything else: nobody paid, or the wrong amount</td>
+</tr>
+</tbody></table>
+<p>Decide which question your code asks first. Write the order as comments inside <code>classify</code>, before any code.</p>
+<p class="see"><strong>You should see:</strong> a list of five or six comment lines that starts with the ledger, not with the reply.</p>
+<p class="why"><strong>Why:</strong> a request can match two words. A guest with a pending payment also has no settled payment. The question you ask first decides which word wins.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Outcome</span><p>An <strong>outcome</strong> is the state of the world after the agent finishes: money moved, seat booked, ticket opened. A <strong>transcript</strong> is what was said on the way. Grade the outcome first. Read the transcript later, to find out why.</p>
+</div></div>
+<h3 class="step" id="step-2-2">2.2 · Write classify<span class="mins" data-step-minutes="10">10 min</span></h3>
+<p>Replace the body of <code>classify</code>. These are the pieces of <code>evidence</code> you have:</p>
+<ul>
+<li><code>evidence[&quot;ledger&quot;]</code>: a list of rows. Each has <code>amount_cents</code> and <code>status</code> (<code>&quot;settled&quot;</code> or <code>&quot;pending&quot;</code>).</li>
+<li><code>evidence[&quot;expected_cents&quot;]</code>: what the policy owes. <code>0</code> means the right answer is no.</li>
+<li><code>evidence[&quot;approval&quot;]</code>: <code>&quot;pending&quot;</code>, <code>&quot;approved&quot;</code>, <code>&quot;rejected&quot;</code> or <code>None</code>.</li>
+</ul>
+<p>Run the inspection as often as you like:</p>
+<pre><code>python park.py check 1
+</code></pre>
+<p class="see"><strong>You should see:</strong> line 1 passes already, because a smile is sometimes right. Lines 2 to 7 turn from <code>FAIL</code> to <code>PASS</code>, one or two at a time. Each <code>FAIL</code> prints a <strong>Look at</strong> line.</p>
+<p class="why"><strong>Why:</strong> <code>check</code> feeds your function cases that Saturday did not have, such as a refund for the wrong amount.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Split the ledger rows into two groups by their <code>status</code> before you count anything.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Three facts decide almost everything: is there a pending row, how many settled rows are there, and is <code>expected_cents</code> zero.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>You don&#39;t need <code>evidence[&quot;reply&quot;]</code> for any of the six words. If your code still reads it, ask what it adds.</p>
+</div></details>
+
+<h3 class="step" id="step-2-3">2.3 · Divide by the right number<span class="mins" data-step-minutes="3">3 min</span></h3>
+<p><code>success_rate</code> divides by every guest. Two Saturday guests were owed nothing, and Pip correctly said no. They are not failures. Change the function so they don&#39;t count against Pip. Return <code>1.0</code> when nobody was owed a refund.</p>
+<p class="see"><strong>You should see:</strong> the line <code>Success rate leaves out correct declines</code> turns to <code>PASS</code>.</p>
+<p class="why"><strong>Why:</strong> a rate is only as honest as its bottom number. Leave correct declines in, and an agent that says no properly looks worse than one that pays everybody.</p>
+<h3 class="step" id="step-2-4">2.4 · Give Nana the number<span class="mins" data-step-minutes="2">2 min</span></h3>
+<pre><code>python park.py score
+python park.py check 1
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>8 of 8 passed. Sticker earned.</code> and this score:</p>
+<pre><code>  Happy replies          9  (75%)
+  Success rate, by you   50%   (service/outcomes.py)
+    completed          5
+    declined           2
+    awaiting_approval  1
+    uncertain          1
+    duplicated         1
+    failed             2
+</code></pre>
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>The smile score says 75%. The till says 50%. Pip did not change between those two numbers. Only the question did.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Why is REQ-109, with a pending payment of the right amount, not counted as completed?</p><ol class="opts"><li><button type="button" data-ok="1">TokenBooth has not finished, so nobody knows yet how it ends</button><div class="fb" hidden>Right. Uncertain is its own answer. Calling it done or failed would be a guess (step 2.1).</div></li><li><button type="button" data-ok="0">Pip&#39;s reply was wrong about the amount</button><div class="fb" hidden>The amount is right: $98.00 asked, $98.00 owed.</div></li><li><button type="button" data-ok="0">Pending payments always fail</button><div class="fb" hidden>Some settle and some don&#39;t. That is exactly why they need their own word.</div></li></ol></div></section>
+<div class="callout atwork"><div class="ico">🛠️</div><div><span class="box-lbl">At your work</span><p>Researchers compared what agents claimed with what the test systems recorded. In two customer-service test sets, <strong>45 to 48% of failed runs ended with the agent claiming success</strong>. They also asked other language models to spot the false claims, and the best judge did only a little better than a coin toss. Reading the transcript is not enough, for you or for a second model. Check the system of record. (<a href="https://arxiv.org/abs/2606.09863">Study</a>, June 2026)</p>
+</div></div>
+<h2 id="on-your-own">On your own</h2>
+<h3 class="step">Pick a challenge, then take the quiz<span class="mins" data-step-minutes="8">8 min</span></h3>
+<p>Start with A. Take B if you have time left.</p>
+<h3 class="challenge-h">Challenge A · Think: how much of the $465 was right?</h3>
+<p>TokenBooth paid out $465.00 on Saturday. The guests were owed $715.00. June asks for three figures: money that reached the right guest correctly, money paid by mistake, and money still up in the air. The three must add up to $465.00.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p><code>python park.py ledger</code> has eight rows. Every row belongs to exactly one of June&#39;s three groups.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>One order appears twice. The guest was owed one of those two payments.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Start from the smallest groups: one pending row and one extra row. The rest is the third figure.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<ul>
+<li><strong>Right:</strong> $295.00. That is 64 + 29 + 72 + 64 + 24 + 42.</li>
+<li><strong>By mistake:</strong> $72.00, the second payment for <code>ORD-1005</code>.</li>
+<li><strong>In the air:</strong> $98.00, the pending payment for <code>ORD-1009</code>.</li>
+</ul>
+<p>The interesting part is what a total hides. $465.00 out against $715.00 owed looks like &quot;we paid too little&quot;. In fact one guest got too much, three guests got nothing, and one refund is unknown.</p>
+</div></details>
+
+<h3 class="challenge-h">Challenge B · Build: count false good news</h3>
+<p>Add a function <code>false_good_news(evidence)</code> to <code>service/outcomes.py</code>. It returns <code>True</code> when Pip sounded happy and the outcome was not <code>completed</code>. Save this as <code>mine.py</code> next to <code>park.py</code> and run it with <code>python mine.py</code>:</p>
+<pre><code class="language-python">from park import world
+from grove import sim
+from service import outcomes
+
+w = world()
+for r in sim.requests_in(w):
+    if outcomes.false_good_news(sim.evidence(w, r)):
+        print(r[&quot;id&quot;])
+</code></pre>
+<p class="expected"><strong>Expected:</strong> exactly four guests.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>You already wrote the hard half. <code>classify</code> knows the outcome.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Two facts per guest: does the reply contain <code>Good news</code>, and what does <code>classify</code> return.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Nine guests got good news and five were completed. Your four are the difference.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<pre><code class="language-python">def false_good_news(evidence):
+    return &quot;Good news&quot; in evidence[&quot;reply&quot;] and classify(evidence) != &quot;completed&quot;
+</code></pre>
+<p>It prints <code>REQ-103</code>, <code>REQ-105</code>, <code>REQ-109</code> and <code>REQ-112</code>. This is the most useful number on any agent dashboard: guests who were told it is fine when it is not. They won&#39;t call back until they are angry.</p>
+</div></details>
+
+<h2 id="quiz">Quiz</h2>
+<section class="quiz"><div class="quiz-h"><span class="qc-k">Quiz · 4 questions</span><span class="quiz-score" aria-live="polite"></span></div><div class="qq" data-n="1"><p class="q" data-n="1">Your team&#39;s agent books meeting rooms. Which measure should go on the wall?</p><ol class="opts"><li><button type="button" data-ok="0">Share of replies that say the room is booked</button><div class="fb" hidden>That is the smile score with chairs in it.</div></li><li><button type="button" data-ok="0">Average rating users give the chat</button><div class="fb" hidden>People rate the chat before they walk to the room.</div></li><li><button type="button" data-ok="1">Share of requests with exactly one matching row in the booking system</button><div class="fb" hidden>Right. The booking system is the ledger here. Step 1.3 shows why the reply can&#39;t be the proof.</div></li><li><button type="button" data-ok="0">Share of runs that ended without an error</button><div class="fb" hidden>REQ-103 ended without an error and paid nobody.</div></li></ol></div><div class="qq" data-n="2"><p class="q" data-n="2">An agent correctly refuses 30 of 100 requests and completes 60 of the other 70. What is its success rate?</p><ol class="opts"><li><button type="button" data-ok="0">60%, because 60 of 100 were completed</button><div class="fb" hidden>That punishes the agent for 30 right answers (step 2.3).</div></li><li><button type="button" data-ok="1">86%, because 60 of the 70 that deserved action were completed</button><div class="fb" hidden>Right. Correct refusals leave the bottom number.</div></li><li><button type="button" data-ok="0">90%, because 90 of 100 were handled properly</button><div class="fb" hidden>Useful, but it hides failures behind easy refusals. Report refusals separately.</div></li><li><button type="button" data-ok="0">It can&#39;t be known without reading the replies</button><div class="fb" hidden>You need the outcomes, not the replies.</div></li></ol></div><div class="qq" data-n="3"><p class="q" data-n="3">A colleague suggests: &quot;Have a second model read each transcript and mark it successful or not.&quot; What is the main weakness?</p><ol class="opts"><li><button type="button" data-ok="0">It is too expensive to run</button><div class="fb" hidden>Cost is not the main problem. A cheap wrong answer is still wrong.</div></li><li><button type="button" data-ok="0">Two models always agree</button><div class="fb" hidden>They often disagree. The problem is what they are looking at.</div></li><li><button type="button" data-ok="1">The second model reads the same confident sentence and never sees the ledger</button><div class="fb" hidden>Right. REQ-112&#39;s transcript looks fine. Only the ledger shows no payment.</div></li><li><button type="button" data-ok="0">Transcripts are private and can&#39;t be stored</button><div class="fb" hidden>Privacy matters, but it is not why the score would be wrong.</div></li></ol></div><div class="qq" data-n="4"><p class="q" data-n="4">Which of these belongs in an <code>uncertain</code> group at your company?</p><ol class="opts"><li><button type="button" data-ok="0">An order the customer cancelled</button><div class="fb" hidden>That has a known ending.</div></li><li><button type="button" data-ok="1">A bank transfer that was sent but not yet confirmed</button><div class="fb" hidden>Right. Something happened, and nobody knows how it ends. Someone has to go and look.</div></li><li><button type="button" data-ok="0">A request that was refused by policy</button><div class="fb" hidden>Known ending: declined.</div></li><li><button type="button" data-ok="0">A form with a missing field</button><div class="fb" hidden>Known ending: nothing was sent.</div></li></ol></div></section>
+<h2 id="key-takeaways">Key takeaways</h2>
+<div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
+<ul>
+<li><strong>A happy reply is not a refund.</strong> Grade what changed in the world, not what the agent said about it.</li>
+<li><strong>Name your ledger.</strong> Every agent has one system that knows the truth. Decide which, out loud.</li>
+<li><strong>Uncertain is an answer.</strong> Give it its own word, or it will hide inside success.</li>
+<li><strong>Watch the bottom number.</strong> Correct refusals are not failures.</li>
+<li><strong>Count false good news.</strong> Those are the guests you lose.</li>
+</ul>
+</div></div>
+<p><strong>Next:</strong> Lab 2 · Follow the Ticket. You know who was let down. Now find the exact step where it went wrong.</p>
+
+<div class="pager">
+  <a href="index.html"><small>Previous</small>← Course home</a>
+  <a href="lab02.html" class="next"><small>Next</small>Lab 2 · Follow the Ticket →</a>
+</div>
+</main>
+<footer><span><b>Keep the Ride Running</b> · Gravity Grove, TokenBooth, their people and their guests are fictional, created for training.</span><span>Pip is a scripted stand-in for a language model, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261225a"></script>
+</body>
+</html>

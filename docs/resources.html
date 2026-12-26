@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" class="d0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources · Keep the Ride Running</title>
+<meta name="description" content="Keep the Ride Running: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
+<script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261225a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2310192B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214%22%20r%3D%228%22%20stroke%3D%22%23FFC845%22%2F%3E%3Cpath%20d%3D%22M16%206v16M8%2014h16M10.4%208.4l11.2%2011.2M21.6%208.4L10.4%2019.6%22%20stroke%3D%22%23FFC845%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16%2014l-5%2013M16%2014l5%2013M9%2027h14%22%20stroke%3D%22%23FF7A59%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22%23FF7A59%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%233DDCA0%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%236CC5FF%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%23A98BFF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="resources" data-kind="page">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10192B"/><g fill="none" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="14" r="8" stroke="#FFC845"/><path d="M16 6v16M8 14h16M10.4 8.4l11.2 11.2M21.6 8.4L10.4 19.6" stroke="#FFC845" stroke-width="1" opacity=".7"/><path d="M16 14l-5 13M16 14l5 13M9 27h14" stroke="#FF7A59"/></g><g><circle cx="16" cy="6" r="2" fill="#FF7A59"/><circle cx="24" cy="14" r="2" fill="#3DDCA0"/><circle cx="8" cy="14" r="2" fill="#6CC5FF"/><circle cx="16" cy="22" r="2" fill="#A98BFF"/></g></svg><span class="brand-t">Keep the Ride Running<small>AI agents in production</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1"><span class="dot"></span>Day 1<span class="lbl-long"> · Soft Opening</span></a>
+      <a href="index.html#day2" class="daylink d2"><span class="dot"></span>Day 2<span class="lbl-long"> · Peak Season</span></a>
+      <a href="index.html#day3" class="daylink d3"><span class="dot"></span>Day 3<span class="lbl-long"> · Fireworks Night</span></a>
+      <a href="resources.html" aria-current="page">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Lost and found</p>
+    <h1>Resources</h1>
+    <p class="lede">Things people left behind, sorted and labelled.</p>
+    <div class="mast-meta"><span class="chip"><b>Checked</b> <span class="cv">25 December 2026</span></span><span class="chip"><b>You'll find</b> <span class="cv">Downloads, a glossary, and the sources behind each lab</span></span></div>
+  </div>
+  
+</div></section>
+
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#downloads">Downloads</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#the-sources-behind-the-labs">The sources behind the labs</a></li><li><a href="#take-it-to-your-own-agent">Take it to your own agent</a></li></ol></details><h2 id="downloads">Downloads</h2>
+<ul>
+<li><a href="downloads/gravity-grove.zip">The lab kit</a>. It keeps working after the course, offline and free.</li>
+<li><a href="handout.html">The cheat sheet</a>, made for printing.</li>
+<li><a href="slides/index.html">The slides</a>. Use the arrow keys.</li>
+</ul>
+<h2 id="glossary">Glossary</h2>
+<dl class="glossary">
+<dt>Agent</dt><dd>A language model that can call tools in a loop until it has an answer.</dd>
+<dt>Alert</dt><dd>A message that interrupts a person because they must act now.</dd>
+<dt>Allow-list</dt><dd>A list of what is permitted. Everything else is denied.</dd>
+<dt>Approval gate</dt><dd>A step the agent can't pass without a person's yes.</dd>
+<dt>Backoff</dt><dd>Waiting longer after each failed try.</dd>
+<dt>Canary</dt><dd>A new release for a small share of real users, compared with the old one at the same time.</dd>
+<dt>Circuit breaker</dt><dd>A switch that stops all calls to a failing system for a while.</dd>
+<dt>Containment</dt><dd>Stopping the damage before you understand it.</dd>
+<dt>Deadline</dt><dd>The latest moment for the whole job, all tries and waits included.</dd>
+<dt>Drift</dt><dd>Differences between two records that should agree.</dd>
+<dt>Durable state</dt><dd>What is still there after the program dies.</dd>
+<dt>Expiry</dt><dd>The time after which a permission stops working by itself.</dd>
+<dt>Fingerprint</dt><dd>A short code computed from data. Any change gives a different code.</dd>
+<dt>Idempotency key</dt><dd>A name for one decision. The other side does the work once, however often it hears that name.</dd>
+<dt>Jitter</dt><dd>A random bit of waiting, so that not everybody tries again at the same moment.</dd>
+<dt>Least privilege</dt><dd>Only the access the job needs.</dd>
+<dt>Ledger</dt><dd>The payment company's own list of what it paid.</dd>
+<dt>Load shedding</dt><dd>Turning some work away early so the rest goes well.</dd>
+<dt>Operation</dt><dd>Our own record of one action, with its state.</dd>
+<dt>Outcome</dt><dd>What changed in the real world, as opposed to what was said.</dd>
+<dt>p50, p95</dt><dd>The typical case, and the slow end: 95% are faster.</dd>
+<dt>pass^k</dt><dd>How often an agent is right k times in a row.</dd>
+<dt>Precision, recall</dt><dd>How many alerts were real. How many real problems were caught.</dd>
+<dt>Prompt injection</dt><dd>Text that the agent reads as data and follows as an order.</dd>
+<dt>Reconciliation</dt><dd>Comparing two records of the same events and explaining every difference.</dd>
+<dt>Release</dt><dd>Model, prompt, policy and tools together, under one number.</dd>
+<dt>Regression suite</dt><dd>Fixed cases with known answers, run before every release.</dd>
+<dt>Rollback</dt><dd>Putting the previous release back. It doesn't undo what the bad one did.</dd>
+<dt>Run budget</dt><dd>The most steps, time and money one conversation may use.</dd>
+<dt>Span</dt><dd>One timed step inside a trace.</dd>
+<dt>State machine</dt><dd>A fixed list of states and the allowed moves between them.</dd>
+<dt>Stop switch</dt><dd>One action, outside the model, that turns off one ability.</dd>
+<dt>Trace</dt><dd>The full story of one request, step by step.</dd>
+<dt>Uncertain</dt><dd>We asked and don't know the answer yet. A state of its own.</dd>
+</dl>
+
+<h2 id="the-sources-behind-the-labs">The sources behind the labs</h2>
+<p>The research moves quickly. Papers marked <em>preprint</em> have not been through peer review. Surveys by vendors measure the vendors&#39; own audience.</p>
+<table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>Read this</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><a href="https://arxiv.org/abs/2606.09863">False success in agents</a>, preprint 2026</td>
+<td>How often agents report success when the system says otherwise, and why a second model is a weak judge</td>
+</tr>
+<tr>
+<td>1, 9</td>
+<td><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a></td>
+<td>Outcome or transcript, balanced cases, pass^k</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://github.com/open-telemetry/semantic-conventions-genai">OpenTelemetry conventions for generative AI</a></td>
+<td>Shared names for agent spans. Still in development</td>
+</tr>
+<tr>
+<td>3, 10</td>
+<td><a href="https://docs.stripe.com/api/idempotent_requests">Stripe: idempotent requests</a></td>
+<td>How a real payment company handles keys</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/">MCP tool annotations</a></td>
+<td>A tool can hint that it is safe to repeat. A hint isn&#39;t a guarantee</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter">Timeouts, retries and backoff with jitter</a></td>
+<td>Why retries in several layers multiply</td>
+</tr>
+<tr>
+<td>5, 6</td>
+<td><a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph: interrupts</a></td>
+<td>What runs again after a pause</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://arxiv.org/abs/2609.38983">Approval laundering</a>, draft 2026</td>
+<td>Six ways the action can differ from the approval</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://arxiv.org/abs/2510.09023">The attacker moves second</a>, preprint 2025</td>
+<td>Twelve defences, tested by attackers who adapt</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://ai.meta.com/blog/practical-ai-agent-security/">Agents Rule of Two</a></td>
+<td>A simple test for risky combinations</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/">OWASP Top 10 for agentic applications</a></td>
+<td>A shared vocabulary for your security team</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://docs.langchain.com/oss/python/langgraph/graph-api">LangGraph: recursion limit</a></td>
+<td>One framework&#39;s default number of steps</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://sre.google/workbook/alerting-on-slos/">Alerting on service level objectives</a></td>
+<td>Precision, recall, detection time, and what to do with little traffic</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://arxiv.org/abs/2606.14589">Silent failures in an agent runtime</a>, preprint 2026</td>
+<td>Eight weeks of failures that looked fine</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://sre.google/sre-book/postmortem-culture/">Postmortem culture</a></td>
+<td>How to review an incident without blame</td>
+</tr>
+<tr>
+<td>All</td>
+<td><a href="https://www.langchain.com/2026-state-of-agent-engineering">State of Agent Engineering</a>, vendor survey</td>
+<td>Who has agents in production, and what holds others back</td>
+</tr>
+</tbody></table>
+<h2 id="take-it-to-your-own-agent">Take it to your own agent</h2>
+<p>The course uses plain Python so that you can see every part. At work you will probably use a framework for some of it.</p>
+<table>
+<thead>
+<tr>
+<th>You built</th>
+<th>Look for this in your tools</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>outcomes.py</code></td>
+<td>A check against the system of record, run on real conversations</td>
+</tr>
+<tr>
+<td><code>tracing.py</code></td>
+<td>Tracing with OpenTelemetry support</td>
+</tr>
+<tr>
+<td><code>payments.py</code></td>
+<td>Idempotency keys in the API you call</td>
+</tr>
+<tr>
+<td><code>resilience.py</code></td>
+<td>A retry and circuit breaker library, or your service mesh. Not both</td>
+</tr>
+<tr>
+<td><code>operations.py</code></td>
+<td>Checkpoints or durable workflows, plus your key</td>
+</tr>
+<tr>
+<td><code>approvals.py</code></td>
+<td>Human approval steps that carry the exact arguments</td>
+</tr>
+<tr>
+<td><code>guard.py</code></td>
+<td>Permission checks in the tool layer, using the user&#39;s identity</td>
+</tr>
+<tr>
+<td><code>limits.py</code></td>
+<td>Step, time and spend limits per run</td>
+</tr>
+<tr>
+<td><code>gate.py</code></td>
+<td>Evaluation in your release pipeline, and staged rollout</td>
+</tr>
+<tr>
+<td><code>reconcile.py</code></td>
+<td>A scheduled job. You will probably write this one yourself</td>
+</tr>
+<tr>
+<td><code>alerts.py</code></td>
+<td>Alert rules on outcomes, with a runbook link</td>
+</tr>
+</tbody></table>
+
+
+</main>
+<footer><span><b>Keep the Ride Running</b> · Gravity Grove, TokenBooth, their people and their guests are fictional, created for training.</span><span>Pip is a scripted stand-in for a language model, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261225a"></script>
+</body>
+</html>

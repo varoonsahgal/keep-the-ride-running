@@ -1,0 +1,10 @@
+{
+  "payment_timeout_s": 5,
+  "approval_over_cents": 15000,
+  "approval_valid_s": 28800,
+  "workers": 3,
+  "max_tool_calls": null,
+  "run_deadline_s": null,
+  "max_cost_cents": null,
+  "max_wait_s": null
+}

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" class="d2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 8 · The Runaway Queue · Keep the Ride Running</title>
+<meta name="description" content="Keep the Ride Running: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
+<script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261225a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2310192B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214%22%20r%3D%228%22%20stroke%3D%22%23FFC845%22%2F%3E%3Cpath%20d%3D%22M16%206v16M8%2014h16M10.4%208.4l11.2%2011.2M21.6%208.4L10.4%2019.6%22%20stroke%3D%22%23FFC845%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16%2014l-5%2013M16%2014l5%2013M9%2027h14%22%20stroke%3D%22%23FF7A59%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22%23FF7A59%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%233DDCA0%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%236CC5FF%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%23A98BFF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="lab08" data-lab-minutes="60">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10192B"/><g fill="none" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="14" r="8" stroke="#FFC845"/><path d="M16 6v16M8 14h16M10.4 8.4l11.2 11.2M21.6 8.4L10.4 19.6" stroke="#FFC845" stroke-width="1" opacity=".7"/><path d="M16 14l-5 13M16 14l5 13M9 27h14" stroke="#FF7A59"/></g><g><circle cx="16" cy="6" r="2" fill="#FF7A59"/><circle cx="24" cy="14" r="2" fill="#3DDCA0"/><circle cx="8" cy="14" r="2" fill="#6CC5FF"/><circle cx="16" cy="22" r="2" fill="#A98BFF"/></g></svg><span class="brand-t">Keep the Ride Running<small>AI agents in production</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1"><span class="dot"></span>Day 1<span class="lbl-long"> · Soft Opening</span></a>
+      <a href="index.html#day2" class="daylink d2" aria-current="page"><span class="dot"></span>Day 2<span class="lbl-long"> · Peak Season</span></a>
+      <a href="index.html#day3" class="daylink d3"><span class="dot"></span>Day 3<span class="lbl-long"> · Fireworks Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Day 2 · Peak Season &nbsp;·&nbsp; Lab 8 of 12</p>
+    <h1>The Runaway Queue</h1>
+    <p class="lede">Pip isn&#39;t broken. It is waiting, very politely, for ever.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">60 min</span></span><span class="chip"><b>Level</b> <span class="cv">Basic Python</span></span><span class="chip"><b>You need</b> <span class="cv">Lab 7 finished, or your instructor&#39;s word: <code>python park.py catchup 8 WORD</code></span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">A rush hour where the slowest guests wait 27 seconds, down from 225</span></span></div>
+  </div>
+  <button class="timer" type="button" data-min="60" title="Lab timer: click to start or pause, double-click to reset"><span class="timer-k">Lab timer</span><b>60:00</b><small>click to start</small></button>
+</div></section>
+<nav class="route" aria-label="All labs"><div class="route-in">
+    <div class="route-day d1"><span class="route-k">Day 1 · Soft Opening</span><div class="route-dots"><a href="lab01.html" data-lab="lab01" title="Lab 1 · The Smile Score"><b>1</b><span>The Smile Score</span></a><a href="lab02.html" data-lab="lab02" title="Lab 2 · Follow the Ticket"><b>2</b><span>Follow the Ticket</span></a><a href="lab03.html" data-lab="lab03" title="Lab 3 · The Double Refund"><b>3</b><span>The Double Refund</span></a><a href="lab04.html" data-lab="lab04" title="Lab 4 · When the Ride Stops"><b>4</b><span>When the Ride Stops</span></a></div></div>
+    <div class="route-day d2"><span class="route-k">Day 2 · Peak Season</span><div class="route-dots"><a href="lab05.html" data-lab="lab05" title="Lab 5 · Power Cut"><b>5</b><span>Power Cut</span></a><a href="lab06.html" data-lab="lab06" title="Lab 6 · Approved Yesterday, Changed Today"><b>6</b><span>Approved Yesterday, Changed Today</span></a><a href="lab07.html" data-lab="lab07" title="Lab 7 · The Note That Gives Orders"><b>7</b><span>The Note That Gives Orders</span></a><a href="lab08.html" data-lab="lab08" title="Lab 8 · The Runaway Queue" aria-current="page"><b>8</b><span>The Runaway Queue</span></a></div></div>
+    <div class="route-day d3"><span class="route-k">Day 3 · Fireworks Night</span><div class="route-dots"><a href="lab09.html" data-lab="lab09" title="Lab 9 · Sandbags First"><b>9</b><span>Sandbags First</span></a><a href="lab10.html" data-lab="lab10" title="Lab 10 · Count the Till"><b>10</b><span>Count the Till</span></a><a href="lab11.html" data-lab="lab11" title="Lab 11 · Radio Check"><b>11</b><span>Radio Check</span></a><a href="lab12.html" data-lab="lab12" title="Lab 12 · Fireworks Night"><b>12</b><span>Fireworks Night</span></a></div></div>
+  </div></nav>
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#part-1-feel-the-queue">Part 1 · Feel the queue</a></li><li><a href="#part-2-give-each-conversation-a-budget">Part 2 · Give each conversation a budget</a></li><li><a href="#part-3-mind-the-door">Part 3 · Mind the door</a></li><li><a href="#on-your-own">On your own</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details><aside class="story"><span class="story-k">📻 On the radio: Marisol Vega · guest services supervisor</span><p>&quot;It is Saturday, there is a queue around the fountain, and the ride board is slow. Pip keeps asking it whether Log Jam is open. The board keeps saying <em>checking</em>. So Pip asks again. Meanwhile fifty people who only want a normal refund are standing in the sun.&quot;</p>
+</aside>
+<div class="callout overview"><div class="ico">🧭</div><div><span class="box-lbl">Overview</span><p>You play a rush hour, find out why adding workers makes it worse, and give every conversation a budget.</p>
+<p class="ov-learn"><b>New ideas, each taught in the step that uses it:</b><span>slow end (p95)</span><span>queue</span><span>run budget</span><span>load shedding</span><span>handover</span></p>
+</div></div>
+<h2 id="part-1-feel-the-queue">Part 1 · Feel the queue</h2>
+<h3 class="step" id="step-1-1">1.1 · Open the gates<span class="mins" data-step-minutes="5">5 min</span></h3>
+<pre><code>python park.py rush
+</code></pre>
+<p>Look at the Control Room as well. A chart has appeared, with one bar for each of the 60 guests.</p>
+<p class="see"><strong>You should see:</strong> 56 guests solved. The typical guest took 74.7 seconds, and the slow end is 225.1 seconds.</p>
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>localhost:8790 · Control Room</em></div><img src="images/shots/lab08-before.webp" alt="A bar chart of 60 guests: short green bars at first, then a wall of tall red bars while the ride board is slow" loading="lazy"><figcaption>Each bar is one guest. The shaded part is when the ride board was slow. The bars stay tall long after some guests with no ride question arrive.</figcaption></figure>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · The slow end: p95</span><p>Sort all guests by how long they took. <strong>p50</strong> is the middle one, the typical guest. <strong>p95</strong> is the guest near the end, with 95% faster and 5% slower. Averages hide pain: nine guests at 5 seconds and one at 200 gives an average of 24.5, and nobody waited 24.5. Watch the slow end, because those are the people who complain.</p>
+</div></div>
+<h3 class="step" id="step-1-2">1.2 · Find the guest who holds the line<span class="mins" data-step-minutes="6">6 min</span></h3>
+<pre><code>python park.py chat REQ-814
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>ride_status</code> called over and over, each time with the answer <code>&quot;checking&quot;</code>.</p>
+<p class="why"><strong>Why:</strong> every call works. No error, no timeout, no red span. Pip does what a careful person would do, and never asks whether it is still worth it. After 40 calls the loop gave up with &quot;Sorry, something went wrong.&quot; Four guests ended like this.</p>
+<div class="callout predict"><div class="ico">🎟️</div><div><span class="box-lbl">Predict first</span><p>There are 3 workers, which means 3 conversations at a time. Someone suggests 40. What happens to the slow end, and to the cost?</p>
+</div></div>
+<h3 class="step" id="step-1-3">1.3 · Add workers<span class="mins" data-step-minutes="6">6 min</span></h3>
+<p>In <code>service/config.json</code>, change <code>&quot;workers&quot;: 3</code> to <code>&quot;workers&quot;: 40</code>. Run <code>python park.py rush</code> again. The table shows your last run next to this one.</p>
+<p class="see"><strong>You should see:</strong> the typical guest is now fast, at 5.6 seconds. The slow end is still 212.5 seconds. Tool calls rise from 389 to 532, and the cost from 51.8 to 69.4 cents.</p>
+<p class="why"><strong>Why:</strong> more workers let normal guests walk past the stuck ones. They also let more stuck ones run at once, and each of those costs money until it ends.</p>
+<p>Set <code>workers</code> back to <code>3</code>.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Queue</span><p>A <strong>queue</strong> forms when work arrives faster than it is finished. Think of supermarket tills. One customer who never finishes paying blocks a till. Open more tills, and the others get past, but that customer is still standing there. You need a rule for when to help them somewhere else.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Why did 40 workers not fix the slow end?</p><ol class="opts"><li><button type="button" data-ok="0">The model was too slow to serve 40 conversations</button><div class="fb" hidden>The typical guest got faster, so the model kept up.</div></li><li><button type="button" data-ok="1">The stuck conversations themselves still take minutes, however many workers there are</button><div class="fb" hidden>Right. More workers help the others get past. They don&#39;t make a stuck conversation end (step 1.3).</div></li><li><button type="button" data-ok="0">The ride board refused 40 connections</button><div class="fb" hidden>It answered every time: &quot;checking&quot;.</div></li></ol></div></section>
+<h2 id="part-2-give-each-conversation-a-budget">Part 2 · Give each conversation a budget</h2>
+<figure class="diagram"><img src="images/diagrams/lab08-queue.svg" alt="Three workers shown twice: without a budget long red bars block each worker, with a budget the bars are cut short and normal guests get through" loading="lazy"><figcaption>A sketch of the same rush. A stuck guest costs the guest, and everybody behind them.</figcaption></figure>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Run budget</span><p>A <strong>run budget</strong> is the most a single conversation may use: tool calls, seconds, money. The code checks it before every step. An ordinary program ends by itself. An agent chooses its next step, so it can always choose one more. Someone else has to hold the purse.</p>
+</div></div>
+<h3 class="step" id="step-2-1">2.1 · Check the budget<span class="mins" data-step-minutes="12">12 min</span></h3>
+<p>Open <code>service/limits.py</code>. <code>Budget.check(run)</code> is called before every step. Return a short reason to stop, or <code>None</code> to carry on. <code>run</code> has <code>tool_calls</code> and <code>cost_cents</code> so far. <code>self.started</code> is when the conversation began.</p>
+<p>The three limits come from <code>self.ctx.config</code>:</p>
+<ul>
+<li><code>max_tool_calls</code></li>
+<li><code>run_deadline_s</code></li>
+<li><code>max_cost_cents</code></li>
+</ul>
+<p>A limit of <code>None</code> means no limit.</p>
+<p class="see"><strong>You should see:</strong> <code>Each limit works on its own</code> turns to <code>PASS</code> in <code>python park.py check 8</code>. The other red lines stay red, because every limit is still switched off.</p>
+<p class="why"><strong>Why:</strong> three limits catch three kinds of trouble: a loop, a slow system, and an expensive model.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>When a budget runs out, <code>service/desk.py</code> opens a ticket with your reason in it. Write it for the person who reads that ticket.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Think about the moment the limit is reached. With a limit of 3 and 3 calls made, may there be a fourth?</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Three <code>if</code> lines, each with two parts: the limit is set, and it has been reached.</p>
+</div></details>
+
+<h3 class="step" id="step-2-2">2.2 · Choose the numbers<span class="mins" data-step-minutes="10">10 min</span></h3>
+<p>Now set the three limits in <code>service/config.json</code>. Replace each <code>null</code> with a number. Three facts to start from:</p>
+<ul>
+<li>A normal refund makes 3 tool calls and takes 5.6 seconds. A guest who also asks about a ride makes 4.</li>
+<li>The budget is checked before <strong>every</strong> step. The final reply to the guest is a step too.</li>
+<li>The whole night cost 51.8 cents for 60 guests, a little under 1 cent each.</li>
+</ul>
+<p>Run <code>python park.py rush</code> after each change. Aim for at least 45 guests solved and a slow end under 60 seconds.</p>
+<p class="see"><strong>You should see:</strong> with good numbers, about 46 guests solved, 14 handed to a person, and a slow end under 30 seconds.</p>
+<p class="why"><strong>Why:</strong> too loose, and one guest blocks the line. Too tight, and Pip gives up on people it could have helped. With a limit of 3 calls, 36 guests were paid and then told that a person would take over. That person might pay them again.</p>
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>localhost:8790 · Control Room</em></div><img src="images/shots/lab08-after.webp" alt="The same chart after the fix: all bars are short, fourteen of them yellow" loading="lazy"><figcaption>Yellow means handed to a person. Look at the scale on the left: 60 seconds, not 271.</figcaption></figure>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">You set max_tool_calls to 2 and the slow end drops to 5.7 seconds. Is that a good result?</p><ol class="opts"><li><button type="button" data-ok="0">Yes, it is the fastest night so far</button><div class="fb" hidden>Look at the solved column.</div></li><li><button type="button" data-ok="1">No. Pip was stopped before it could pay anyone</button><div class="fb" hidden>Right. All 60 guests went to a person. A speed number means nothing without the number of guests solved (step 2.2).</div></li><li><button type="button" data-ok="0">Yes, because it is also the cheapest</button><div class="fb" hidden>It costs 12 cents to help nobody.</div></li></ol></div></section>
+<h2 id="part-3-mind-the-door">Part 3 · Mind the door</h2>
+<h3 class="step" id="step-3-1">3.1 · Decide who still gets in<span class="mins" data-step-minutes="6">6 min</span></h3>
+<p>A guest who has already waited too long is better off with a person now than with Pip later. <code>admit(ctx, waited_s)</code> returns <code>True</code> to let the guest in, or <code>False</code> to hand them over at once. Use <code>max_wait_s</code> from the config, where <code>None</code> means everyone gets in.</p>
+<p>Set <code>max_wait_s</code> to <code>30</code>. For this test use 7 tool calls, 25 seconds and 1.0 cent, so that your numbers match ours. To see the door work, set <code>workers</code> to <code>1</code> and run <code>rush</code>. Then set it back to <code>3</code>.</p>
+<p class="see"><strong>You should see:</strong> with one worker, 26 guests are handed over in place of 14, and the slow end stays under a minute.</p>
+<p class="why"><strong>Why:</strong> with too few workers, some guests can&#39;t be served in time. The door makes that choice early and openly, so nobody finds out after ten minutes.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Load shedding and handover</span><p><strong>Load shedding</strong> means turning some work away early so the rest can be done well. A ride operator closes the line at 5:45 so that everyone already in it gets to ride. A <strong>handover</strong> is what makes it decent: the guest goes to a person who already has the details, not to a dead end.</p>
+</div></div>
+<h3 class="step" id="step-3-2">3.2 · Inspection<span class="mins" data-step-minutes="4">4 min</span></h3>
+<pre><code>python park.py rush
+python park.py check 8
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>5 of 5 passed. Sticker earned.</code>, and a table close to this one.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Solved</td>
+<td>56</td>
+<td>46</td>
+</tr>
+<tr>
+<td>Handed to a person</td>
+<td>0</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Typical time</td>
+<td>74.7 s</td>
+<td>5.6 s</td>
+</tr>
+<tr>
+<td>Slow end (p95)</td>
+<td>225.1 s</td>
+<td>27.0 s</td>
+</tr>
+<tr>
+<td>Model cost</td>
+<td>51.8 cents</td>
+<td>31.8 cents</td>
+</tr>
+</tbody></table>
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>You solved ten fewer guests with Pip, and that made the night better. Ten of those fourteen used to wait minutes for an answer, and four never got one. Now all of them reach a person in under half a minute.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Marisol asks why &quot;solved&quot; went down from 56 to 46. What do you tell her?</p><ol class="opts"><li><button type="button" data-ok="0">&quot;It is a small price for lower costs&quot;</button><div class="fb" hidden>The savings are 20 cents. That is not the reason.</div></li><li><button type="button" data-ok="0">&quot;The ride board was broken, so it doesn&#39;t count&quot;</button><div class="fb" hidden>It counts for the guests who asked.</div></li><li><button type="button" data-ok="1">&quot;Those ten used to get an answer after minutes, while everyone behind them waited. Now a person takes them right away&quot;</button><div class="fb" hidden>Right. Say who gained, who lost, and by how much.</div></li></ol></div></section>
+<div class="callout atwork"><div class="ico">🛠️</div><div><span class="box-lbl">At your work</span><p>Look up the default limits of the framework you use. LangGraph stops a run after a set number of steps, and since version 1.1.4 that default is <strong>10,007</strong>. It protects the framework from an endless loop. It doesn&#39;t protect your guests or your bill, because a run can cost a lot long before step 10,007. Set your own limit for steps, for time and for spend, and put all three in the first version. (<a href="https://docs.langchain.com/oss/python/langgraph/graph-api">LangGraph docs</a>)</p>
+</div></div>
+<h2 id="on-your-own">On your own</h2>
+<h3 class="step">Pick a challenge, then take the quiz<span class="mins" data-step-minutes="11">11 min</span></h3>
+<h3 class="challenge-h">Challenge A · Think: how many workers are enough?</h3>
+<p>Sixty guests arrive in 10 minutes, one every 10 seconds. A normal conversation takes 5.6 seconds. How many workers are busy on average? Now suppose one guest in four gets stuck for 27 seconds. How many then? Is 3 enough?</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>You need two numbers: how often a guest arrives and how long a worker stays busy with each.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>If a guest arrives every 10 seconds and each takes 5 seconds, one worker is busy half of the time.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Busy workers = seconds per guest ÷ seconds between guests. For the second question, work out the average seconds per guest first.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<ul>
+<li>Normal night: 5.6 ÷ 10 = <strong>0.56</strong> workers busy.</li>
+<li>With stuck guests: (3 × 5.6 + 27) ÷ 4 = 10.95 seconds per guest. That gives <strong>1.1</strong> workers busy.</li>
+</ul>
+<p>Three workers are plenty, once a conversation can&#39;t last longer than 27 seconds. Before the budget, a stuck guest held a worker for minutes, and no number of workers was safe. This little formula is called <strong>Little&#39;s law</strong>. Use it before you buy more capacity.</p>
+</div></details>
+
+<h3 class="challenge-h">Challenge B · Build: the same help for less</h3>
+<p>Keep the number of solved guests at 46. Find settings that bring the cost under <strong>30 cents</strong> and the slow end under <strong>20 seconds</strong>, with <code>check 8</code> still green.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Look at <code>REQ-814</code> again. How many of its calls to the ride board were useful?</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Compare the normal guest&#39;s 3 calls with your limit. How much room do you leave?</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Change one limit by one or two steps, and stop as soon as &quot;solved&quot; drops.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<p><code>&quot;max_tool_calls&quot;: 5</code> does it: 46 solved, slow end 18.0 seconds, 28.7 cents. A deadline of 15 seconds gives the same result by another road.</p>
+<p>Going to 4 is one step too far: only 36 are solved. Guests with a ride question make four calls, so the budget cuts them off before the reply. Ten of them had already been paid. The best limit sits just above what a good conversation needs. You can only find it by measuring good conversations, so measure those first.</p>
+</div></details>
+
+<h2 id="quiz">Quiz</h2>
+<section class="quiz"><div class="quiz-h"><span class="qc-k">Quiz · 4 questions</span><span class="quiz-score" aria-live="polite"></span></div><div class="qq" data-n="1"><p class="q" data-n="1">An agent&#39;s average response time is 6 seconds, and users complain that it hangs. What do you look at next?</p><ol class="opts"><li><button type="button" data-ok="0">The average of the last hour</button><div class="fb" hidden>It is the average that hides the problem.</div></li><li><button type="button" data-ok="1">p95 and p99, then the trace of one slow request</button><div class="fb" hidden>Right. Find the slow end, then find out what one of them was doing (Part 1).</div></li><li><button type="button" data-ok="0">The number of workers</button><div class="fb" hidden>You would be buying a cure before the diagnosis.</div></li><li><button type="button" data-ok="0">The users&#39; internet connections</button><div class="fb" hidden>Possible, and unlikely to be your first finding.</div></li></ol></div><div class="qq" data-n="2"><p class="q" data-n="2">A tool answers &quot;still working, ask again later&quot;. How should the agent handle it?</p><ol class="opts"><li><button type="button" data-ok="0">Ask again until it finishes</button><div class="fb" hidden>That is what REQ-814 did.</div></li><li><button type="button" data-ok="0">Never use slow tools</button><div class="fb" hidden>Some work is slow. That is fine.</div></li><li><button type="button" data-ok="1">Ask a limited number of times, then hand over or finish later</button><div class="fb" hidden>Right. The limit belongs in code, because the model will always find one more reason to ask (step 2.1).</div></li><li><button type="button" data-ok="0">Tell the user it failed</button><div class="fb" hidden>It did not fail. It is not finished.</div></li></ol></div><div class="qq" data-n="3"><p class="q" data-n="3">Which set of limits protects you best?</p><ol class="opts"><li><button type="button" data-ok="0">One very high limit on cost</button><div class="fb" hidden>A cheap loop can run for hours below it.</div></li><li><button type="button" data-ok="0">A line in the prompt: &quot;don&#39;t use too many tools&quot;</button><div class="fb" hidden>Requests to the model are not limits.</div></li><li><button type="button" data-ok="1">A limit on steps, one on time and one on cost, checked in code</button><div class="fb" hidden>Right. Each catches a kind of trouble that the others miss (step 2.1).</div></li><li><button type="button" data-ok="0">A limit on the number of guests per day</button><div class="fb" hidden>That stops good work along with the bad.</div></li></ol></div><div class="qq" data-n="4"><p class="q" data-n="4">When is it right to turn a guest away at the door?</p><ol class="opts"><li><button type="button" data-ok="1">When they would wait longer for the agent than for a person</button><div class="fb" hidden>Right. Early and with a handover (step 3.1).</div></li><li><button type="button" data-ok="0">When their question looks difficult</button><div class="fb" hidden>You can&#39;t tell before they start.</div></li><li><button type="button" data-ok="0">Never, because every guest deserves an answer</button><div class="fb" hidden>They get one, from a person, sooner.</div></li><li><button type="button" data-ok="0">When the agent makes mistakes</button><div class="fb" hidden>Then stop the agent, not the guest.</div></li></ol></div></section>
+<h2 id="key-takeaways">Key takeaways</h2>
+<div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
+<ul>
+<li><strong>An agent can always choose one more step.</strong> Code has to hold the purse.</li>
+<li><strong>Watch the slow end.</strong> Averages hide the people who suffer.</li>
+<li><strong>More workers don&#39;t fix a stuck one.</strong> Decide when a conversation has to end.</li>
+<li><strong>Limit steps, time and money.</strong> Set each just above what a good conversation needs.</li>
+<li><strong>Hand over early and with the details.</strong> Giving up well is a feature.</li>
+</ul>
+</div></div>
+<p><strong>Next:</strong> that is Day 2. Tomorrow starts with Lab 9 · Sandbags First, where a faster, happier Pip is about to go live.</p>
+
+<div class="pager">
+  <a href="lab07.html"><small>Previous</small>← Lab 7 · The Note That Gives Orders</a>
+  <a href="lab09.html" class="next"><small>Next</small>Lab 9 · Sandbags First →</a>
+</div>
+</main>
+<footer><span><b>Keep the Ride Running</b> · Gravity Grove, TokenBooth, their people and their guests are fictional, created for training.</span><span>Pip is a scripted stand-in for a language model, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261225a"></script>
+</body>
+</html>

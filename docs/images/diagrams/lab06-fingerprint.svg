@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-label="An approval is tied to the exact refund by a fingerprint" font-family="'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif">
+<title>An approval is tied to the exact refund by a fingerprint</title><defs>
+<marker id="aFF7A59" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF7A59"/></marker>
+<marker id="a3DDCA0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3DDCA0"/></marker>
+<marker id="aFFC845" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FFC845"/></marker>
+<marker id="aA98BFF" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A98BFF"/></marker>
+<marker id="a6CC5FF" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6CC5FF"/></marker>
+<marker id="aFF5D6C" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF5D6C"/></marker>
+<marker id="aAEB6D2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AEB6D2"/></marker>
+</defs><rect width="960" height="420" rx="22" fill="#10192B"/><circle cx="535" cy="382" r="1.4" fill="#fff" opacity="0.3"/><circle cx="374" cy="24" r="0.7" fill="#fff" opacity="0.12"/><circle cx="445" cy="344" r="1.4" fill="#fff" opacity="0.3"/><circle cx="475" cy="13" r="1.4" fill="#fff" opacity="0.2"/><circle cx="239" cy="361" r="0.7" fill="#fff" opacity="0.3"/><circle cx="158" cy="181" r="1.4" fill="#fff" opacity="0.12"/><circle cx="198" cy="31" r="1.4" fill="#fff" opacity="0.3"/><circle cx="637" cy="313" r="0.7" fill="#fff" opacity="0.12"/><circle cx="182" cy="303" r="0.7" fill="#fff" opacity="0.3"/><circle cx="460" cy="114" r="1.4" fill="#fff" opacity="0.2"/><circle cx="768" cy="389" r="1" fill="#fff" opacity="0.12"/><circle cx="397" cy="264" r="0.7" fill="#fff" opacity="0.2"/><circle cx="665" cy="237" r="1.4" fill="#fff" opacity="0.3"/><circle cx="947" cy="79" r="1" fill="#fff" opacity="0.12"/><circle cx="473" cy="380" r="0.7" fill="#fff" opacity="0.12"/><circle cx="83" cy="11" r="1" fill="#fff" opacity="0.2"/><circle cx="315" cy="157" r="1" fill="#fff" opacity="0.2"/><circle cx="841" cy="139" r="0.7" fill="#fff" opacity="0.3"/><circle cx="112" cy="178" r="0.7" fill="#fff" opacity="0.3"/><circle cx="429" cy="210" r="0.7" fill="#fff" opacity="0.12"/><circle cx="151" cy="338" r="1.4" fill="#fff" opacity="0.3"/><circle cx="822" cy="175" r="0.7" fill="#fff" opacity="0.2"/><circle cx="92" cy="391" r="1" fill="#fff" opacity="0.3"/><circle cx="518" cy="104" r="1.4" fill="#fff" opacity="0.12"/><circle cx="870" cy="150" r="0.7" fill="#fff" opacity="0.3"/><circle cx="224" cy="252" r="1" fill="#fff" opacity="0.12"/><circle cx="610" cy="302" r="0.7" fill="#fff" opacity="0.2"/><circle cx="363" cy="52" r="0.7" fill="#fff" opacity="0.2"/><circle cx="282" cy="366" r="1" fill="#fff" opacity="0.12"/><circle cx="662" cy="45" r="1.4" fill="#fff" opacity="0.3"/><circle cx="907" cy="67" r="0.7" fill="#fff" opacity="0.3"/><circle cx="601" cy="32" r="1.4" fill="#fff" opacity="0.2"/><circle cx="606" cy="295" r="1" fill="#fff" opacity="0.3"/><circle cx="335" cy="46" r="1.4" fill="#fff" opacity="0.3"/><circle cx="268" cy="295" r="1" fill="#fff" opacity="0.12"/><circle cx="567" cy="27" r="1" fill="#fff" opacity="0.3"/><circle cx="887" cy="286" r="0.7" fill="#fff" opacity="0.2"/><circle cx="780" cy="76" r="1" fill="#fff" opacity="0.12"/><circle cx="888" cy="366" r="1.4" fill="#fff" opacity="0.2"/><circle cx="84" cy="208" r="1.4" fill="#fff" opacity="0.12"/><circle cx="261" cy="133" r="0.7" fill="#fff" opacity="0.2"/><circle cx="354" cy="250" r="1" fill="#fff" opacity="0.3"/><circle cx="297" cy="79" r="0.7" fill="#fff" opacity="0.2"/><circle cx="783" cy="150" r="1" fill="#fff" opacity="0.2"/><circle cx="535" cy="70" r="1" fill="#fff" opacity="0.2"/><circle cx="602" cy="152" r="1" fill="#fff" opacity="0.2"/>
+<rect x="40" y="82" width="260" height="220" rx="10" fill="#F4F1E8" stroke="#3DDCA0" stroke-width="4"/>
+<text x="62" y="118" font-size="15" fill="#5E6178" text-anchor="start" font-weight="800" >WHAT MARISOL SAW</text>
+<text x="62" y="152" font-size="15" fill="#5E6178" text-anchor="start" font-weight="500" >amount</text>
+<text x="278" y="152" font-size="17" fill="#10192B" text-anchor="end" font-weight="800" font-family="'JetBrains Mono',Menlo,Consolas,monospace" >$180.00</text>
+<text x="62" y="180" font-size="15" fill="#5E6178" text-anchor="start" font-weight="500" >and ...</text>
+<text x="278" y="180" font-size="17" fill="#10192B" text-anchor="end" font-weight="800" font-family="'JetBrains Mono',Menlo,Consolas,monospace" >?</text>
+<text x="62" y="208" font-size="15" fill="#5E6178" text-anchor="start" font-weight="500" >and ...</text>
+<text x="278" y="208" font-size="17" fill="#10192B" text-anchor="end" font-weight="800" font-family="'JetBrains Mono',Menlo,Consolas,monospace" >?</text>
+<text x="62" y="236" font-size="15" fill="#5E6178" text-anchor="start" font-weight="500" >and ...</text>
+<text x="278" y="236" font-size="17" fill="#10192B" text-anchor="end" font-weight="800" font-family="'JetBrains Mono',Menlo,Consolas,monospace" >?</text>
+<rect x="62" y="252" width="216" height="34" rx="8" fill="#10192B" stroke="none" stroke-width="0"/>
+<text x="170" y="275" font-size="17" fill="#3DDCA0" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono',Menlo,Consolas,monospace" >9f3a 61c2</text>
+<rect x="660" y="82" width="260" height="220" rx="10" fill="#F4F1E8" stroke="#FF5D6C" stroke-width="4"/>
+<text x="682" y="118" font-size="15" fill="#5E6178" text-anchor="start" font-weight="800" >WHAT IS THERE NOW</text>
+<text x="682" y="152" font-size="15" fill="#5E6178" text-anchor="start" font-weight="500" >amount</text>
+<text x="898" y="152" font-size="17" fill="#C4182B" text-anchor="end" font-weight="800" font-family="'JetBrains Mono',Menlo,Consolas,monospace" >$240.00</text>
+<text x="682" y="180" font-size="15" fill="#5E6178" text-anchor="start" font-weight="500" >and ...</text>
+<text x="898" y="180" font-size="17" fill="#10192B" text-anchor="end" font-weight="800" font-family="'JetBrains Mono',Menlo,Consolas,monospace" >?</text>
+<text x="682" y="208" font-size="15" fill="#5E6178" text-anchor="start" font-weight="500" >and ...</text>
+<text x="898" y="208" font-size="17" fill="#10192B" text-anchor="end" font-weight="800" font-family="'JetBrains Mono',Menlo,Consolas,monospace" >?</text>
+<text x="682" y="236" font-size="15" fill="#5E6178" text-anchor="start" font-weight="500" >and ...</text>
+<text x="898" y="236" font-size="17" fill="#10192B" text-anchor="end" font-weight="800" font-family="'JetBrains Mono',Menlo,Consolas,monospace" >?</text>
+<rect x="682" y="252" width="216" height="34" rx="8" fill="#10192B" stroke="none" stroke-width="0"/>
+<text x="790" y="275" font-size="17" fill="#FF5D6C" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono',Menlo,Consolas,monospace" >c71e 08bd</text>
+<path d="M308 268L400 268" fill="none" stroke="#3DDCA0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a3DDCA0)"/>
+<path d="M652 268L560 268" fill="none" stroke="#FF5D6C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aFF5D6C)"/>
+<circle cx="480" cy="250" r="62" fill="#1C2A47" stroke="#FFC845" stroke-width="3"/>
+<text x="480" y="246" font-size="18" fill="#FFC845" text-anchor="middle" font-weight="800" >same</text>
+<text x="480" y="268" font-size="18" fill="#FFC845" text-anchor="middle" font-weight="800" >code?</text>
+<text x="480" y="122" font-size="17" fill="#F4F1E8" text-anchor="middle" font-weight="700" >Compared just before paying</text>
+<text x="480" y="146" font-size="14" fill="#AEB6D2" text-anchor="middle" font-weight="500" >in code, not by the model</text>
+<path d="M480 316L480 344" fill="none" stroke="#FF5D6C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aFF5D6C)"/>
+<text x="480" y="374" font-size="21" fill="#FF9AA4" text-anchor="middle" font-weight="800" >No. Ask Marisol again.</text>
+<text x="480" y="50" font-size="21" fill="#F4F1E8" text-anchor="middle" font-weight="800" >A yes belongs to one exact refund</text>
+</svg>

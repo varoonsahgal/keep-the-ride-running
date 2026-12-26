@@ -1,0 +1,41 @@
+{
+ "title": "Power cut at 09:00",
+ "requests": [
+  {
+   "id": "REQ-501",
+   "guest_id": "G-363",
+   "role": "guest",
+   "email": "noor.063@example.com",
+   "card": "4000 0000 0000 2498",
+   "order_id": "ORD-1063",
+   "text": "Hi, my kid was ill. Refund for ORD-1063 please.",
+   "quirk": "changes_mind"
+  },
+  {
+   "id": "REQ-502",
+   "guest_id": "G-364",
+   "role": "guest",
+   "email": "wren.064@example.com",
+   "card": "4000 0000 0000 1044",
+   "order_id": "ORD-1064",
+   "text": "Rained out! I'd like my money back for ORD-1064."
+  },
+  {
+   "id": "REQ-503",
+   "guest_id": "G-365",
+   "role": "guest",
+   "email": "pia.065@example.com",
+   "card": "4000 0000 0000 8152",
+   "order_id": "ORD-1065",
+   "text": "We never made it to the park. Can I get ORD-1065 refunded?"
+  }
+ ],
+ "faults": [
+  {
+   "service": "payments",
+   "kind": "power_cut",
+   "order_id": "ORD-1063"
+  }
+ ],
+ "meta": {}
+}

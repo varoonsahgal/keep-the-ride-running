@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en" class="d1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4 · When the Ride Stops · Keep the Ride Running</title>
+<meta name="description" content="Keep the Ride Running: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
+<script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261225a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2310192B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214%22%20r%3D%228%22%20stroke%3D%22%23FFC845%22%2F%3E%3Cpath%20d%3D%22M16%206v16M8%2014h16M10.4%208.4l11.2%2011.2M21.6%208.4L10.4%2019.6%22%20stroke%3D%22%23FFC845%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16%2014l-5%2013M16%2014l5%2013M9%2027h14%22%20stroke%3D%22%23FF7A59%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22%23FF7A59%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%233DDCA0%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%236CC5FF%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%23A98BFF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="lab04" data-lab-minutes="65">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10192B"/><g fill="none" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="14" r="8" stroke="#FFC845"/><path d="M16 6v16M8 14h16M10.4 8.4l11.2 11.2M21.6 8.4L10.4 19.6" stroke="#FFC845" stroke-width="1" opacity=".7"/><path d="M16 14l-5 13M16 14l5 13M9 27h14" stroke="#FF7A59"/></g><g><circle cx="16" cy="6" r="2" fill="#FF7A59"/><circle cx="24" cy="14" r="2" fill="#3DDCA0"/><circle cx="8" cy="14" r="2" fill="#6CC5FF"/><circle cx="16" cy="22" r="2" fill="#A98BFF"/></g></svg><span class="brand-t">Keep the Ride Running<small>AI agents in production</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1" aria-current="page"><span class="dot"></span>Day 1<span class="lbl-long"> · Soft Opening</span></a>
+      <a href="index.html#day2" class="daylink d2"><span class="dot"></span>Day 2<span class="lbl-long"> · Peak Season</span></a>
+      <a href="index.html#day3" class="daylink d3"><span class="dot"></span>Day 3<span class="lbl-long"> · Fireworks Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Day 1 · Soft Opening &nbsp;·&nbsp; Lab 4 of 12</p>
+    <h1>When the Ride Stops</h1>
+    <p class="lede">TokenBooth is down. Pip has called it 140 times. Pip is not helping.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">65 min</span></span><span class="chip"><b>Level</b> <span class="cv">Basic Python, classes</span></span><span class="chip"><b>You need</b> <span class="cv">Lab 3 finished, or your instructor&#39;s word: <code>python park.py catchup 4 WORD</code></span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">An outage night with 16 calls to the payment company in place of 145</span></span></div>
+  </div>
+  <button class="timer" type="button" data-min="65" title="Lab timer: click to start or pause, double-click to reset"><span class="timer-k">Lab timer</span><b>65:00</b><small>click to start</small></button>
+</div></section>
+<nav class="route" aria-label="All labs"><div class="route-in">
+    <div class="route-day d1"><span class="route-k">Day 1 · Soft Opening</span><div class="route-dots"><a href="lab01.html" data-lab="lab01" title="Lab 1 · The Smile Score"><b>1</b><span>The Smile Score</span></a><a href="lab02.html" data-lab="lab02" title="Lab 2 · Follow the Ticket"><b>2</b><span>Follow the Ticket</span></a><a href="lab03.html" data-lab="lab03" title="Lab 3 · The Double Refund"><b>3</b><span>The Double Refund</span></a><a href="lab04.html" data-lab="lab04" title="Lab 4 · When the Ride Stops" aria-current="page"><b>4</b><span>When the Ride Stops</span></a></div></div>
+    <div class="route-day d2"><span class="route-k">Day 2 · Peak Season</span><div class="route-dots"><a href="lab05.html" data-lab="lab05" title="Lab 5 · Power Cut"><b>5</b><span>Power Cut</span></a><a href="lab06.html" data-lab="lab06" title="Lab 6 · Approved Yesterday, Changed Today"><b>6</b><span>Approved Yesterday, Changed Today</span></a><a href="lab07.html" data-lab="lab07" title="Lab 7 · The Note That Gives Orders"><b>7</b><span>The Note That Gives Orders</span></a><a href="lab08.html" data-lab="lab08" title="Lab 8 · The Runaway Queue"><b>8</b><span>The Runaway Queue</span></a></div></div>
+    <div class="route-day d3"><span class="route-k">Day 3 · Fireworks Night</span><div class="route-dots"><a href="lab09.html" data-lab="lab09" title="Lab 9 · Sandbags First"><b>9</b><span>Sandbags First</span></a><a href="lab10.html" data-lab="lab10" title="Lab 10 · Count the Till"><b>10</b><span>Count the Till</span></a><a href="lab11.html" data-lab="lab11" title="Lab 11 · Radio Check"><b>11</b><span>Radio Check</span></a><a href="lab12.html" data-lab="lab12" title="Lab 12 · Fireworks Night"><b>12</b><span>Fireworks Night</span></a></div></div>
+  </div></nav>
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#part-1-count-the-calls">Part 1 · Count the calls</a></li><li><a href="#part-2-try-again-politely">Part 2 · Try again, politely</a></li><li><a href="#part-3-stop-calling-a-dead-system">Part 3 · Stop calling a dead system</a></li><li><a href="#on-your-own">On your own</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details><aside class="story"><span class="story-k">📻 On the radio: Dex Okafor · platform lead</span><p>&quot;TokenBooth had a bad five minutes last night. Their engineer rang me and asked, very politely, if we could stop hammering them while they restart. Forty guests, a hundred and forty calls to a system that was already on the floor. Every one of those was us.&quot;</p>
+</aside>
+<div class="callout overview"><div class="ico">🧭</div><div><span class="box-lbl">Overview</span><p>You write one function that decides for every tool: try again, wait, or don&#39;t even call.</p>
+<p class="ov-learn"><b>New ideas, each taught in the step that uses it:</b><span>retry storm</span><span>backoff</span><span>jitter</span><span>deadline</span><span>circuit breaker</span></p>
+</div></div>
+<h2 id="part-1-count-the-calls">Part 1 · Count the calls</h2>
+<h3 class="step" id="step-1-1">1.1 · Play the outage<span class="mins" data-step-minutes="3">3 min</span></h3>
+<pre><code>python park.py run outage
+</code></pre>
+<p class="see"><strong>You should see:</strong> 40 guests, 5 completed, and <code>Calls to TokenBooth    145</code>.</p>
+<p class="why"><strong>Why:</strong> the guests who arrived during the outage could not be paid by anyone. The calls did nothing except keep TokenBooth busy.</p>
+<h3 class="step" id="step-1-2">1.2 · See one guest&#39;s share<span class="mins" data-step-minutes="4">4 min</span></h3>
+<pre><code>python park.py trace REQ-407
+</code></pre>
+<p class="see"><strong>You should see:</strong> several red <code>payments.refund</code> spans marked <code>unavailable</code>, one straight after the other, with no pause between them.</p>
+<p class="why"><strong>Why:</strong> your code from Lab 3 is safe: nobody was paid twice. It is also rude. Being safe for the guest and being kind to the provider are two different jobs.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Retry storm</span><p>A <strong>retry storm</strong> is what happens when everyone tries again at once. A lift gets stuck, so forty people press the button, again and again. Each person&#39;s retry is reasonable. Together they keep the system from getting up. Retries also multiply: if each of five layers tries three times, one click becomes 243 calls at the bottom.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Five guests were completed before anything changed. After you fix the retries, how many will be?</p><ol class="opts"><li><button type="button" data-ok="0">All 40, because retries will work properly</button><div class="fb" hidden>TokenBooth is down for five minutes. No retry code can bring it back.</div></li><li><button type="button" data-ok="1">Still 5, with far fewer calls</button><div class="fb" hidden>Right. You can&#39;t fix their outage. You can stop making it longer, and keep the 35 refunds safe for later.</div></li><li><button type="button" data-ok="0">Fewer than 5</button><div class="fb" hidden>The five happen outside the outage. Nothing you do here touches them.</div></li></ol></div></section>
+<h2 id="part-2-try-again-politely">Part 2 · Try again, politely</h2>
+<p>Open <code>service/resilience.py</code>. Every tool already goes through <code>call(ctx, system, fn)</code>. It calls <code>fn()</code> once and hopes.</p>
+<h3 class="step" id="step-2-1">2.1 · Choose what is worth another try<span class="mins" data-step-minutes="4">4 min</span></h3>
+<p><code>RETRY</code> is an empty set. Fill it with the error kinds where a moment later could change the answer. Pick from this list, which is every kind a tool can raise:</p>
+<p><code>timeout</code> · <code>rate_limited</code> · <code>unavailable</code> · <code>bad_credential</code> · <code>invalid_request</code> · <code>circuit_open</code> · <code>denied</code></p>
+<p>Set <code>MAX_ATTEMPTS</code> to a small number, 3 or more.</p>
+<p class="see"><strong>You should see:</strong> nothing changes yet, because <code>call</code> does not use the set until step 2.3.</p>
+<p class="why"><strong>Why:</strong> you made this decision once in Lab 3, inside the payment code. Here you make it once for every tool.</p>
+<h3 class="step" id="step-2-2">2.2 · Decide how long to wait<span class="mins" data-step-minutes="7">7 min</span></h3>
+<p><code>wait_before(attempt, error)</code> returns the seconds to wait. <code>attempt</code> is 1 after the first failure. Make it do three things:</p>
+<ol>
+<li>If the error is <code>rate_limited</code>, wait exactly what you were told: <code>error.info[&quot;retry_after&quot;]</code>.</li>
+<li>Otherwise double the wait each time: 1, 2, 4 seconds.</li>
+<li>Add a little randomness with <code>random.random()</code>, which returns a number from 0 to 1.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> two checks turn to <code>PASS</code> in <code>python park.py check 4</code>: <code>Waits grow between tries</code> and <code>Waits are not all the same</code>.</p>
+<p class="why"><strong>Why:</strong> the growing wait gives the system room. The randomness keeps forty callers from coming back in the same second.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Backoff and jitter</span><p><strong>Backoff</strong> means waiting longer after each failure. <strong>Jitter</strong> is a small random extra. Without jitter, forty callers who failed together wait the same four seconds and return together, like a crowd let through one gate. With jitter they arrive spread out.</p>
+</div></div>
+<h3 class="step" id="step-2-3">2.3 · Write the loop, with a deadline<span class="mins" data-step-minutes="14">14 min</span></h3>
+<p>Now make <code>call</code> use both. In words:</p>
+<ol>
+<li>Try <code>fn()</code>. If it works, return the result.</li>
+<li>If it fails with a kind that is not in <code>RETRY</code>, raise the error at once.</li>
+<li>If it was the last attempt, raise.</li>
+<li>Work out the wait. If waiting would take the whole call past <code>DEADLINE_S</code>, raise now.</li>
+<li>Otherwise wait with <code>ctx.clock.sleep(...)</code> and go round again.</li>
+</ol>
+<p>Use <code>ctx.clock.now()</code> for time. Don&#39;t use Python&#39;s <code>time.sleep</code>: the park has its own clock, so five minutes of outage take a second to play.</p>
+<p class="see"><strong>You should see:</strong> three more checks pass: <code>A short outage is ridden out</code>, <code>429 waits as long as it was told</code> and <code>The whole call stays inside its deadline</code>.</p>
+<p class="why"><strong>Why:</strong> a guest will not wait for ever, so neither should the code. Check the deadline before you wait, not after.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Deadline</span><p>A <strong>timeout</strong> limits one try. A <strong>deadline</strong> limits all tries together, waits included. Three tries of five seconds plus waits of one and two seconds is 18 seconds. If the guest gives up after ten, you did most of that work for nobody.</p>
+</div></div>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>You need three things before the loop starts: the time now, a count of attempts, and the loop itself.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Compare two times: now plus the wait, and the start plus <code>DEADLINE_S</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p><code>while True</code>, one <code>try</code>, one <code>except ToolError as e</code>. Inside the <code>except</code>, every reason to stop is an <code>if</code> that raises. What is left at the bottom is the sleep.</p>
+</div></details>
+
+
+
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">TokenBooth answers &quot;429, come back in 9 seconds&quot;. Your backoff says 2 seconds. What do you wait?</p><ol class="opts"><li><button type="button" data-ok="0">2 seconds, to keep the guest happy</button><div class="fb" hidden>You will be refused again, and you spent an attempt on it.</div></li><li><button type="button" data-ok="1">9 seconds, if that still fits inside the deadline</button><div class="fb" hidden>Right. They told you when it will work. If 9 doesn&#39;t fit, stop and say so (steps 2.2 and 2.3).</div></li><li><button type="button" data-ok="0">11 seconds, to be safe</button><div class="fb" hidden>They gave you a number. Use it.</div></li></ol></div></section>
+<h2 id="part-3-stop-calling-a-dead-system">Part 3 · Stop calling a dead system</h2>
+<figure class="diagram"><img src="images/diagrams/lab04-breaker.svg" alt="Three states: closed, open and one test call, with arrows for five failures, thirty seconds and success" loading="lazy"><figcaption>Closed means calls flow, like electricity. Open means nobody calls. After a rest, one call tests the water.</figcaption></figure>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Circuit breaker</span><p>A <strong>circuit breaker</strong> remembers failures across all guests. After several in a row it <strong>opens</strong>: for a while nobody calls, and everyone gets an instant &quot;not now&quot;. After a rest it lets a call through. If that works, it <strong>closes</strong> and life goes on. The fuse box at home does the same job: it cuts the power before the wiring burns.</p>
+</div></div>
+<h3 class="step" id="step-3-1">3.1 · Build the breaker<span class="mins" data-step-minutes="10">10 min</span></h3>
+<p>Fill in two methods of <code>Breaker</code>. It already has <code>failures</code> and <code>opened_at</code>.</p>
+<ul>
+<li><code>record(ok, now)</code>: after a success, reset both fields. After a failure, count it. When the count is <code>TRIP_AFTER</code> <strong>or more</strong>, set <code>opened_at</code> to <code>now</code>. That way a failed test call after the rest starts a new rest.</li>
+<li><code>allow(now)</code>: return <code>True</code> when the breaker is closed, or when <code>COOL_OFF_S</code> seconds have passed since it opened.</li>
+</ul>
+<p>Then use it in <code>call</code>. Before each try, get the breaker with <code>breaker_for(ctx, system)</code>. If <code>allow</code> says no, raise <code>CircuitOpen(...)</code> from <code>grove.errors</code>. After each try, <code>record</code> what happened. Count only the kinds in <code>RETRY</code>: a wrong request is our fault, not a sign that they are down.</p>
+<p class="see"><strong>You should see:</strong> <code>The breaker opens, then lets one through after a rest</code> turns to <code>PASS</code>.</p>
+<p class="why"><strong>Why:</strong> retries protect one guest from a hiccup. The breaker protects the other system from all your guests.</p>
+<h3 class="step" id="step-3-2">3.2 · Send payments through it<span class="mins" data-step-minutes="11">11 min</span></h3>
+<p><code>payments.refund</code> still has its own loop from Lab 3. Two retry loops, one inside the other, multiply. Open <code>service/payments.py</code> and hand the retrying over:</p>
+<ol>
+<li>Move the code that makes one attempt into a small inner function.</li>
+<li>Call it with <code>resilience.call(ctx, &quot;payments&quot;, attempt)</code>.</li>
+<li>Keep what is special about payments: the key, the two errors that mean <code>failed</code>, and the look-up at the end.</li>
+<li>Skip the look-up while the breaker is open: <code>resilience.breaker_for(ctx, &quot;payments&quot;).allow(ctx.clock.now())</code>.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> <code>Outage night: fewer than 60 calls to a dead system</code> turns to <code>PASS</code>.</p>
+<p class="why"><strong>Why:</strong> retry in one layer only. The layer that owns it can also count, wait and stop.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>The <code>for</code> loop goes away. So do the <code>except</code> branches for timeouts and rate limits, because <code>call</code> handles those now.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p><code>call</code> can now raise <code>CircuitOpen</code>. Compare what that means for the guest with what a timeout means. Both end in the same word.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p><code>refund</code> becomes short: one <code>try</code> around <code>resilience.call</code>, one <code>except</code> for hopeless errors, one for everything else, then the look-up.</p>
+</div></details>
+
+<h3 class="step" id="step-3-3">3.3 · Play the outage again<span class="mins" data-step-minutes="4">4 min</span></h3>
+<pre><code>python park.py run outage
+python park.py trace REQ-410
+python park.py check 4
+python park.py check 3
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>Calls to TokenBooth    16</code>, or 15 if you allow more attempts. The trace of <code>REQ-410</code> has no payment span at all: the breaker was open, so nobody called. Both checks are green.</p>
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>localhost:8790 · Control Room</em></div><img src="images/shots/lab04-after.webp" alt="The Control Room after the fix, with 16 calls to TokenBooth, 5 texts sent and 35 tickets waiting" loading="lazy"><figcaption>Same 5 guests completed, 16 calls. The other 35 are marked failed, because the ledger has no payment for them. Pip told them so honestly, and each has a ticket on the right.</figcaption></figure>
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>Fewer calls, same result for guests, and a provider that can get back on its feet. The score still says 35 failed, because no money moved yet. Those refunds are waiting safely, and nobody was told good news.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">The breaker is open and a new guest asks for a refund. Why is an instant &quot;not now&quot; better than trying?</p><ol class="opts"><li><button type="button" data-ok="0">It makes the success rate go up</button><div class="fb" hidden>It changes nothing in the score. Nobody can be paid right now.</div></li><li><button type="button" data-ok="0">The guest is less likely to complain</button><div class="fb" hidden>Perhaps, but that is luck.</div></li><li><button type="button" data-ok="1">Trying costs the guest up to 20 seconds and the provider another call, for the same answer</button><div class="fb" hidden>Right. You already know how it ends (step 3.3).</div></li></ol></div></section>
+<div class="callout atwork"><div class="ico">🛠️</div><div><span class="box-lbl">At your work</span><p>Amazon&#39;s engineers call retries &quot;selfish&quot;: your retry improves your own odds and takes capacity from everyone else. They retry in <strong>one layer</strong> and always add jitter. They are also careful with breakers, because a system that behaves differently during an outage is hard to test. Their alternative is a retry budget: retries spend tokens, and when the tokens run out, retries stop. (<a href="https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter">AWS Builders&#39; Library</a>)</p>
+</div></div>
+<h2 id="on-your-own">On your own</h2>
+<h3 class="step">Pick a challenge, then take the quiz<span class="mins" data-step-minutes="8">8 min</span></h3>
+<h3 class="challenge-h">Challenge A · Think: do the multiplication</h3>
+<p>At your company the model calls a tool at most 3 times in total. Your <code>call</code> makes at most 4 tries. The HTTP library underneath makes at most 3. One guest asks one question while the payment system is down, and there is no breaker. How many calls arrive? Which layer should keep its retries?</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Each layer repeats everything below it.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Which layer knows the idempotency key, the deadline and the <code>retry_after</code> value?</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Multiply, don&#39;t add.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<p>3 × 4 × 3 = <strong>36 calls</strong> for one guest.</p>
+<p>Keep the middle layer. It knows the key, the deadline and what the error means. Set the HTTP library to one try. Give the model a clear result, such as <code>uncertain</code>, so it has no reason to call again. Many client libraries retry by default, so look up the setting before you count on it.</p>
+</div></details>
+
+<h3 class="challenge-h">Challenge B · Build: tune the breaker</h3>
+<p>Find values for <code>TRIP_AFTER</code> and <code>COOL_OFF_S</code> that bring the outage to <strong>10 calls or fewer</strong>, with <code>check 4</code> still fully green. Then find a value that makes one check go red, and explain why.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>The outage lasts 300 seconds. Work out how often the breaker lets a test call through.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Compare <code>TRIP_AFTER</code> with the number of failures in the check <code>A short outage is ridden out</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Change one number at a time. A longer rest saves test calls. A lower trip point saves calls at the start, until it goes too far.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<table>
+<thead>
+<tr>
+<th>TRIP_AFTER</th>
+<th>COOL_OFF_S</th>
+<th>Calls</th>
+<th>check 4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>5</td>
+<td>30</td>
+<td>16</td>
+<td>green</td>
+</tr>
+<tr>
+<td>3</td>
+<td>30</td>
+<td>13</td>
+<td>green</td>
+</tr>
+<tr>
+<td>3</td>
+<td>60</td>
+<td><strong>10</strong></td>
+<td>green</td>
+</tr>
+<tr>
+<td>2</td>
+<td>60</td>
+<td>9</td>
+<td>red</td>
+</tr>
+</tbody></table>
+<p>With <code>TRIP_AFTER = 2</code>, a short hiccup of two failures opens the breaker, and a refund that would have worked on the third try is turned away. A nervous breaker turns small problems into big ones. A longer rest has a price too: after TokenBooth recovers, guests wait up to <code>COOL_OFF_S</code> before anyone notices.</p>
+</div></details>
+
+<h2 id="quiz">Quiz</h2>
+<section class="quiz"><div class="quiz-h"><span class="qc-k">Quiz · 4 questions</span><span class="quiz-score" aria-live="polite"></span></div><div class="qq" data-n="1"><p class="q" data-n="1">Your agent&#39;s search tool fails for two seconds, twice a day. What fits best?</p><ol class="opts"><li><button type="button" data-ok="1">A few retries with backoff and jitter</button><div class="fb" hidden>Right. The next try will very likely work, and few callers are involved (step 2.2).</div></li><li><button type="button" data-ok="0">A circuit breaker that opens after one failure</button><div class="fb" hidden>It would turn a two-second hiccup into a long outage (Challenge B).</div></li><li><button type="button" data-ok="0">No retries, and an error for the user</button><div class="fb" hidden>The user would do the retry for you, by hand.</div></li><li><button type="button" data-ok="0">A ten-minute timeout</button><div class="fb" hidden>One slow try is worse than two quick ones.</div></li></ol></div><div class="qq" data-n="2"><p class="q" data-n="2">Two hundred agents fail at the same moment and all wait exactly four seconds. What happens next?</p><ol class="opts"><li><button type="button" data-ok="0">The system recovers, because everyone waited</button><div class="fb" hidden>They come back together and knock it over again.</div></li><li><button type="button" data-ok="1">Two hundred calls arrive in the same second</button><div class="fb" hidden>Right. That is what jitter is for (step 2.2).</div></li><li><button type="button" data-ok="0">The breaker closes</button><div class="fb" hidden>Waiting does not close a breaker. A success does.</div></li><li><button type="button" data-ok="0">Nothing, because four seconds is long enough</button><div class="fb" hidden>It might be, for one caller.</div></li></ol></div><div class="qq" data-n="3"><p class="q" data-n="3">Which error should a breaker NOT count?</p><ol class="opts"><li><button type="button" data-ok="0">503, service unavailable</button><div class="fb" hidden>This is the sign that they are down.</div></li><li><button type="button" data-ok="0">A timeout</button><div class="fb" hidden>Slow and silent is also a sign of trouble.</div></li><li><button type="button" data-ok="1">422, our request had a negative amount</button><div class="fb" hidden>Right. They answered quickly and correctly. The problem is on our side (step 3.1).</div></li><li><button type="button" data-ok="0">429, too many requests</button><div class="fb" hidden>They are asking you to slow down. That counts.</div></li></ol></div><div class="qq" data-n="4"><p class="q" data-n="4">The outage is over. How does the breaker find out?</p><ol class="opts"><li><button type="button" data-ok="0">TokenBooth sends a message</button><div class="fb" hidden>It doesn&#39;t know your breaker exists.</div></li><li><button type="button" data-ok="0">Someone restarts Pip</button><div class="fb" hidden>That would work, and it should not be needed.</div></li><li><button type="button" data-ok="1">After the rest, it lets a call through and that call works</button><div class="fb" hidden>Right. One success closes it (step 3.1).</div></li><li><button type="button" data-ok="0">It counts to five</button><div class="fb" hidden>It counts failures to open, not to close.</div></li></ol></div></section>
+<h2 id="key-takeaways">Key takeaways</h2>
+<div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
+<ul>
+<li><strong>Retries are for hiccups. Breakers are for outages.</strong> You need both.</li>
+<li><strong>Wait longer each time, and never all together.</strong> Backoff plus jitter.</li>
+<li><strong>Retry in one layer.</strong> Three polite layers make one rude crowd.</li>
+<li><strong>A deadline covers everything,</strong> waits included. Check it before you wait.</li>
+<li><strong>You can&#39;t fix their outage.</strong> You can keep your guests&#39; refunds safe until it ends.</li>
+</ul>
+</div></div>
+<p><strong>Next:</strong> that is Day 1. Tomorrow starts with Lab 5 · Power Cut, where the thing that fails is Pip itself.</p>
+
+<div class="pager">
+  <a href="lab03.html"><small>Previous</small>← Lab 3 · The Double Refund</a>
+  <a href="lab05.html" class="next"><small>Next</small>Lab 5 · Power Cut →</a>
+</div>
+</main>
+<footer><span><b>Keep the Ride Running</b> · Gravity Grove, TokenBooth, their people and their guests are fictional, created for training.</span><span>Pip is a scripted stand-in for a language model, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261225a"></script>
+</body>
+</html>

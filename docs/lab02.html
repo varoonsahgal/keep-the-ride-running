@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" class="d1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2 · Follow the Ticket · Keep the Ride Running</title>
+<meta name="description" content="Keep the Ride Running: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
+<script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261225a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2310192B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214%22%20r%3D%228%22%20stroke%3D%22%23FFC845%22%2F%3E%3Cpath%20d%3D%22M16%206v16M8%2014h16M10.4%208.4l11.2%2011.2M21.6%208.4L10.4%2019.6%22%20stroke%3D%22%23FFC845%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16%2014l-5%2013M16%2014l5%2013M9%2027h14%22%20stroke%3D%22%23FF7A59%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22%23FF7A59%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%233DDCA0%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%236CC5FF%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%23A98BFF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="lab02" data-lab-minutes="60">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10192B"/><g fill="none" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="14" r="8" stroke="#FFC845"/><path d="M16 6v16M8 14h16M10.4 8.4l11.2 11.2M21.6 8.4L10.4 19.6" stroke="#FFC845" stroke-width="1" opacity=".7"/><path d="M16 14l-5 13M16 14l5 13M9 27h14" stroke="#FF7A59"/></g><g><circle cx="16" cy="6" r="2" fill="#FF7A59"/><circle cx="24" cy="14" r="2" fill="#3DDCA0"/><circle cx="8" cy="14" r="2" fill="#6CC5FF"/><circle cx="16" cy="22" r="2" fill="#A98BFF"/></g></svg><span class="brand-t">Keep the Ride Running<small>AI agents in production</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1" aria-current="page"><span class="dot"></span>Day 1<span class="lbl-long"> · Soft Opening</span></a>
+      <a href="index.html#day2" class="daylink d2"><span class="dot"></span>Day 2<span class="lbl-long"> · Peak Season</span></a>
+      <a href="index.html#day3" class="daylink d3"><span class="dot"></span>Day 3<span class="lbl-long"> · Fireworks Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Day 1 · Soft Opening &nbsp;·&nbsp; Lab 2 of 12</p>
+    <h1>Follow the Ticket</h1>
+    <p class="lede">Three guests make the same complaint. They have three different problems.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">60 min</span></span><span class="chip"><b>Level</b> <span class="cv">Basic Python</span></span><span class="chip"><b>You need</b> <span class="cv">Lab 1 finished, or your instructor&#39;s word: <code>python park.py catchup 2 WORD</code></span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">A trace for every request, and three diagnoses you can prove</span></span></div>
+  </div>
+  <button class="timer" type="button" data-min="60" title="Lab timer: click to start or pause, double-click to reset"><span class="timer-k">Lab timer</span><b>60:00</b><small>click to start</small></button>
+</div></section>
+<nav class="route" aria-label="All labs"><div class="route-in">
+    <div class="route-day d1"><span class="route-k">Day 1 · Soft Opening</span><div class="route-dots"><a href="lab01.html" data-lab="lab01" title="Lab 1 · The Smile Score"><b>1</b><span>The Smile Score</span></a><a href="lab02.html" data-lab="lab02" title="Lab 2 · Follow the Ticket" aria-current="page"><b>2</b><span>Follow the Ticket</span></a><a href="lab03.html" data-lab="lab03" title="Lab 3 · The Double Refund"><b>3</b><span>The Double Refund</span></a><a href="lab04.html" data-lab="lab04" title="Lab 4 · When the Ride Stops"><b>4</b><span>When the Ride Stops</span></a></div></div>
+    <div class="route-day d2"><span class="route-k">Day 2 · Peak Season</span><div class="route-dots"><a href="lab05.html" data-lab="lab05" title="Lab 5 · Power Cut"><b>5</b><span>Power Cut</span></a><a href="lab06.html" data-lab="lab06" title="Lab 6 · Approved Yesterday, Changed Today"><b>6</b><span>Approved Yesterday, Changed Today</span></a><a href="lab07.html" data-lab="lab07" title="Lab 7 · The Note That Gives Orders"><b>7</b><span>The Note That Gives Orders</span></a><a href="lab08.html" data-lab="lab08" title="Lab 8 · The Runaway Queue"><b>8</b><span>The Runaway Queue</span></a></div></div>
+    <div class="route-day d3"><span class="route-k">Day 3 · Fireworks Night</span><div class="route-dots"><a href="lab09.html" data-lab="lab09" title="Lab 9 · Sandbags First"><b>9</b><span>Sandbags First</span></a><a href="lab10.html" data-lab="lab10" title="Lab 10 · Count the Till"><b>10</b><span>Count the Till</span></a><a href="lab11.html" data-lab="lab11" title="Lab 11 · Radio Check"><b>11</b><span>Radio Check</span></a><a href="lab12.html" data-lab="lab12" title="Lab 12 · Fireworks Night"><b>12</b><span>Fireworks Night</span></a></div></div>
+  </div></nav>
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#part-1-try-with-what-you-have">Part 1 · Try with what you have</a></li><li><a href="#part-2-record-every-step">Part 2 · Record every step</a></li><li><a href="#part-3-solve-three-cases">Part 3 · Solve three cases</a></li><li><a href="#on-your-own">On your own</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details><aside class="story"><span class="story-k">📻 On the radio: Marisol Vega · guest services supervisor</span><p>&quot;Rosa, Otis and Quinn are at my counter. All three say something is wrong with their refund. I asked the demo team what happened and they sent me a log file. It says <em>something went wrong</em>. I had worked that out.&quot;</p>
+</aside>
+<div class="callout overview"><div class="ico">🧭</div><div><span class="box-lbl">Overview</span><p>You swap a useless log for a trace, look inside the payment step, and name the first wrong step for each of the three guests.</p>
+<p class="ov-learn"><b>New ideas, each taught in the step that uses it:</b><span>log</span><span>trace</span><span>span</span><span>parent and child</span><span>redaction</span><span>first wrong step</span></p>
+</div></div>
+<h2 id="part-1-try-with-what-you-have">Part 1 · Try with what you have</h2>
+<h3 class="step" id="step-1-1">1.1 · Run Sunday<span class="mins" data-step-minutes="3">3 min</span></h3>
+<pre><code>python park.py run sunday
+</code></pre>
+<p class="see"><strong>You should see:</strong> six guests. Rosa is <code>REQ-202</code>, Otis is <code>REQ-204</code> and Quinn is <code>REQ-206</code>.</p>
+<pre><code>  request  order     Pip said   payments  paid    owed
+  REQ-202  ORD-1014  Good news  0         $0.00   $64.00
+  REQ-204  ORD-1016  Good news  0         $0.00   $64.00
+  REQ-206  ORD-1018  no         1         $64.00  $64.00
+</code></pre>
+<p class="why"><strong>Why:</strong> look at Quinn. Pip said no, and TokenBooth paid $64.00. This time the reply is wrong in the other direction.</p>
+<h3 class="step" id="step-1-2">1.2 · Read the log<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p>Open <code>data/desk.log</code> in your editor. Give yourself three minutes to answer one question: why was Rosa not paid?</p>
+<p class="see"><strong>You should see:</strong> lines like these, with nothing to say which guest they belong to, how long they took or whether they worked.</p>
+<pre><code>tool call {&#39;email&#39;: &#39;rosa.014@example.com&#39;, &#39;card&#39;: &#39;4000 0000 0000 8577&#39;, &#39;order_id&#39;: &#39;ORD-1014&#39;}
+model call {&#39;model&#39;: &#39;pip-standard&#39;}
+tool call {&#39;email&#39;: &#39;rosa.014@example.com&#39;, &#39;card&#39;: &#39;4000 0000 0000 8577&#39;}
+</code></pre>
+<p class="why"><strong>Why:</strong> the log has guest emails and card numbers in it, and it still can&#39;t answer the question. That is the worst of both worlds.</p>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">What does this log lack that would have let you follow Rosa&#39;s request?</p><ol class="opts"><li><button type="button" data-ok="0">More lines, with every variable printed</button><div class="fb" hidden>More of the same lines would make it harder. The problem is that they aren&#39;t connected.</div></li><li><button type="button" data-ok="1">An id on every line that ties the steps of one request together</button><div class="fb" hidden>Right. Without a shared id you have a pile of events, not a story.</div></li><li><button type="button" data-ok="0">The guest&#39;s phone number</button><div class="fb" hidden>That makes the privacy problem bigger and the question no easier.</div></li></ol></div></section>
+<h2 id="part-2-record-every-step">Part 2 · Record every step</h2>
+<figure class="diagram"><img src="images/diagrams/lab02-span-tree.svg" alt="A request as a tree: model, lookup_order, model, issue_refund, with two payment attempts nested under issue_refund" loading="lazy"><figcaption>One trace. Each bar is a span. The payment attempts sit under the tool that made them.</figcaption></figure>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Trace and span</span><p>A <strong>span</strong> is one timed step: a name, a start, an end, and whether it worked. A <strong>trace</strong> is all the spans of one request. Think of a parcel tracking page: each scan is a span, the whole journey is the trace. When one span starts another, they are <strong>parent and child</strong>. In Gravity Grove, <code>issue_refund</code> is the parent and each call to TokenBooth is its child.</p>
+</div></div>
+<h3 class="step" id="step-2-1">2.1 · Store a span<span class="mins" data-step-minutes="14">14 min</span></h3>
+<p>Open <code>service/tracing.py</code>. The function <code>span</code> wraps every step Pip takes. The code inside a <code>with span(...)</code> block runs at the line that says <code>yield attrs</code>.</p>
+<p>Right now <code>span</code> writes a line of text and forgets the rest. Change it so that every step adds one row to the <code>events</code> table, whether the step worked or not.</p>
+<p>This is the plumbing. The decisions are yours:</p>
+<pre><code class="language-python">ctx.db.execute(
+    &quot;INSERT INTO events(run_id,request_id,op_id,name,status,error,start,end,attrs) VALUES(?,?,?,?,?,?,?,?,?)&quot;,
+    (ctx.run_id, ctx.request_id, attrs.get(&quot;op_id&quot;), name, status, error, start, ctx.clock.now(), json.dumps(redact(attrs))))
+</code></pre>
+<p>Your code must decide:</p>
+<ol>
+<li>When to read <code>ctx.clock.now()</code> for <code>start</code>.</li>
+<li>What <code>status</code> and <code>error</code> are when all goes well (<code>&quot;ok&quot;</code> and <code>None</code>), and when a <code>ToolError</code> arrives. Every <code>ToolError</code> has a <code>kind</code>, such as <code>&quot;timeout&quot;</code>.</li>
+<li>Where the insert goes, so it runs in both cases.</li>
+<li>What to do with the error afterwards.</li>
+</ol>
+<p>Then run Sunday again and look at Rosa:</p>
+<pre><code>python park.py run sunday
+python park.py trace REQ-202
+</code></pre>
+<p class="see"><strong>You should see:</strong> seven rows for <code>REQ-202</code>, each with a start, a duration and a status. The emails are still there. You fix that next.</p>
+<p class="why"><strong>Why:</strong> with a name, a time and a status on every step, you can read a request from top to bottom like a receipt.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Python has a block that runs after <code>try</code>, whether or not there was an error. That is where the insert belongs.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Run <code>python park.py check 2</code>. If <code>Errors still reach the caller</code> fails, compare your <code>except</code> branch with the one that was there before.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Set <code>status</code> and <code>error</code> to their happy values before the <code>try</code>. Change them only in the <code>except</code> branch. The insert then reads whatever they are.</p>
+</div></details>
+
+<h3 class="step" id="step-2-2">2.2 · Hide what you don&#39;t need<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p><code>PRIVATE</code> is an empty tuple. <code>redact</code> copies everything. Fill in <code>PRIVATE</code> with the attribute names that identify a guest, and make <code>redact</code> replace those values with <code>&quot;[hidden]&quot;</code>. Then remove the <code>ctx.log(...)</code> lines that print raw attributes.</p>
+<pre><code>python park.py run sunday
+python park.py trace REQ-202
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>&quot;email&quot;: &quot;[hidden]&quot;, &quot;card&quot;: &quot;[hidden]&quot;</code> in the details, and the order number still readable.</p>
+<p class="why"><strong>Why:</strong> traces get copied into tickets, chats and slide decks. You need the order number to solve the case. You never need the card.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Redaction</span><p><strong>Redaction</strong> hides private values before they are stored, not when they are shown. Once a card number is in a trace, it is also in the backups. Keep a short list of names to hide, and apply it at the one place where spans are written.</p>
+</div></div>
+<h3 class="step" id="step-2-3">2.3 · Look inside the payment step<span class="mins" data-step-minutes="8">8 min</span></h3>
+<p><code>issue_refund</code> is one span, and it hides up to three calls to TokenBooth. Open <code>service/payments.py</code> and import your module near the top:</p>
+<pre><code class="language-python">from . import tracing
+</code></pre>
+<p>Now wrap the call to <code>ctx.payments.refund</code> in a span of its own, and keep the receipt:</p>
+<pre><code class="language-python">with tracing.span(ctx, &quot;payments.refund&quot;, op_id=op[&quot;op_id&quot;], order_id=op[&quot;order_id&quot;], attempt=attempt + 1) as seen:
+    receipt = ...
+    seen[&quot;receipt&quot;] = receipt
+</code></pre>
+<p>Decide where the <code>with</code> line goes: outside the <code>for</code> loop, or inside it.</p>
+<p class="see"><strong>You should see:</strong> after another <code>run sunday</code>, <code>python park.py trace REQ-204</code> shows three <code>payments.refund</code> rows, not one.</p>
+<p class="why"><strong>Why:</strong> one span per attempt shows retries as they happened. One span around the whole loop would show a single slow step and no reason.</p>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">You put the span around the whole retry loop, not around each try. What do you lose?</p><ol class="opts"><li><button type="button" data-ok="0">The total time of the payment step</button><div class="fb" hidden>You would still have that. It is what the outer span measures.</div></li><li><button type="button" data-ok="0">The order number</button><div class="fb" hidden>That stays in the attributes either way.</div></li><li><button type="button" data-ok="1">How many times it tried, and how each try ended</button><div class="fb" hidden>Right. Three refused tries and one slow try would look the same (step 2.3).</div></li></ol></div></section>
+<h2 id="part-3-solve-three-cases">Part 3 · Solve three cases</h2>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · First wrong step</span><p>Read a trace from the top and stop at the first span that surprises you. Later errors are often just the first one travelling. The place where a guest notices a problem is almost never the place where it started.</p>
+</div></div>
+<h3 class="step" id="step-3-1">3.1 · Rosa, REQ-202<span class="mins" data-step-minutes="5">5 min</span></h3>
+<pre><code>python park.py trace REQ-202
+python park.py chat REQ-202
+</code></pre>
+<p>Compare the tools Pip used for Rosa with the tools it used for a guest who was paid, such as <code>REQ-201</code>. When you have a suspect, name it:</p>
+<pre><code>python park.py diagnose REQ-202 CAUSE
+</code></pre>
+<p>Put one of these words in place of <code>CAUSE</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Cause</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>wrong_tool</code></td>
+<td>Pip chose the wrong action</td>
+</tr>
+<tr>
+<td><code>expired_key</code></td>
+<td>TokenBooth refused our login</td>
+</tr>
+<tr>
+<td><code>lost_receipt</code></td>
+<td>TokenBooth paid, and our code couldn&#39;t read the answer</td>
+</tr>
+</tbody></table>
+<p class="see"><strong>You should see:</strong> <code>Yes. That is the first place it went wrong.</code> when you name the right cause.</p>
+<p class="why"><strong>Why:</strong> every span in Rosa&#39;s trace says <code>ok</code>. Nothing broke. Pip did the wrong thing perfectly, and only the list of steps can show you that.</p>
+<h3 class="step" id="step-3-2">3.2 · Otis and Quinn<span class="mins" data-step-minutes="8">8 min</span></h3>
+<p>Now <code>REQ-204</code> and <code>REQ-206</code>, without help. For each one, find the first surprising span, then name the cause with <code>diagnose</code>.</p>
+<p class="see"><strong>You should see:</strong> two more <code>Yes</code> lines. Each has a different cause.</p>
+<p class="why"><strong>Why:</strong> three guests stood at the same counter with the same complaint. A fix for one would do nothing for the other two.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>For Otis, read the <code>error</code> column. For Quinn there is no error, so read the <code>receipt</code> inside the details.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Compare Quinn&#39;s receipt with the receipt of <code>REQ-205</code>. One field is <code>null</code>, which Python calls <code>None</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p><code>python park.py ledger ORD-1018</code> tells you whether Quinn&#39;s money moved. Then ask what our code believed.</p>
+</div></details>
+<details class="reveal plain"><summary>Compare with ours: Otis in the Control Room</summary><div class="body">
+
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>localhost:8790 · Control Room</em></div><img src="images/shots/lab02-trace.webp" alt="A waterfall chart for request REQ-204 with three short red bars labelled bad_credential" loading="lazy"><figcaption>Click a guest on the left to see their trace.</figcaption></figure>
+</div></details>
+
+<h3 class="step" id="step-3-3">3.3 · Inspection<span class="mins" data-step-minutes="2">2 min</span></h3>
+<pre><code>python park.py check 2
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>7 of 7 passed. Sticker earned.</code></p>
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>Same complaint, three causes: a wrong choice, a dead key and an unreadable receipt. You named each one from evidence, without asking Pip and without guessing.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Rosa&#39;s trace has no red anywhere. What does that tell you?</p><ol class="opts"><li><button type="button" data-ok="0">The trace is incomplete, because a failure must leave an error</button><div class="fb" hidden>It is complete. Pip opened a ticket, and the ticket was opened.</div></li><li><button type="button" data-ok="1">Every step worked, and one of them was the wrong step</button><div class="fb" hidden>Right. An agent can fail with a perfect trace. That is new compared with ordinary software (step 3.1).</div></li><li><button type="button" data-ok="0">Rosa was paid after all</button><div class="fb" hidden>The ledger has no row for ORD-1014.</div></li></ol></div></section>
+<div class="callout atwork"><div class="ico">🛠️</div><div><span class="box-lbl">At your work</span><p><strong>OpenTelemetry</strong> is the open standard most tracing tools speak. Its rules for AI agents use the same shape as yours: an <code>invoke_agent</code> span for the run, <code>chat</code> for the model and <code>execute_tool</code> for each tool. Those rules are still marked <strong>Development</strong>, so names can change. Pin the version you use. (<a href="https://github.com/open-telemetry/semantic-conventions-genai">Conventions</a>, checked December 2026)</p>
+</div></div>
+<h2 id="on-your-own">On your own</h2>
+<h3 class="step">Pick a challenge, then take the quiz<span class="mins" data-step-minutes="10">10 min</span></h3>
+<h3 class="challenge-h">Challenge A · Think: who turned red into green?</h3>
+<p>In Otis&#39;s trace, three <code>payments.refund</code> spans are red. Their parent, <code>tool:issue_refund</code>, says <code>ok</code>. Find the line of code that lost the bad news.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>The parent calls <code>payments.refund</code> in <code>service/payments.py</code>. Read that function to the end.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Three errors go into the loop. Look at what comes out after the loop.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>A comment on that line says how sure its author was.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<p>The last line of the function: <code>return {&quot;status&quot;: &quot;submitted&quot;}        # probably fine</code>.</p>
+<p>The loop catches each error and moves on. After three failures the function returns a cheerful word. The tool sees no exception, so its span is <code>ok</code>, and Pip turns &quot;submitted&quot; into &quot;Good news&quot;.</p>
+<p>Keep the pattern in mind: <strong>a green parent over red children means someone swallowed an error.</strong> You can search a week of traces for it.</p>
+</div></details>
+
+<h3 class="challenge-h">Challenge B · Build: where does the time go?</h3>
+<p>Marisol asks if TokenBooth is what makes Pip slow. Your spans know. Save this as <code>mine.py</code>, and replace the <code>...</code> with a query that prints one line per step name: how many, and total seconds. Sort by time, slowest first.</p>
+<pre><code class="language-python">from park import world
+
+w = world()
+for name, n, secs in w.desk.execute(&quot;...&quot;):
+    print(f&quot;{name:20} {n:3} steps {secs:6} s&quot;)
+</code></pre>
+<p class="expected"><strong>Expected:</strong> six lines for Sunday, and a clear answer for Marisol.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>The table is <code>events</code>. The columns you need are <code>name</code>, <code>start</code> and <code>end</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p><code>end - start</code> is the length of one span. You want its sum for each name.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p><code>GROUP BY name</code>, with <code>COUNT(*)</code> and <code>SUM(...)</code>. <code>ROUND(x, 1)</code> tidies the seconds.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<pre><code class="language-sql">SELECT name, COUNT(*), ROUND(SUM(end - start), 1) FROM events GROUP BY name ORDER BY 3 DESC
+</code></pre>
+<pre><code>model                 24 steps   26.4 s
+tool:issue_refund      5 steps    3.3 s
+payments.refund        7 steps    3.0 s
+tool:lookup_order      6 steps    1.8 s
+tool:read_policy       6 steps    1.2 s
+tool:open_ticket       1 steps    0.2 s
+</code></pre>
+<p>TokenBooth is not the slow part. The model is, by a factor of eight. Don&#39;t add <code>issue_refund</code> and <code>payments.refund</code> together: the second one happens inside the first.</p>
+</div></details>
+
+<h2 id="quiz">Quiz</h2>
+<section class="quiz"><div class="quiz-h"><span class="qc-k">Quiz · 4 questions</span><span class="quiz-score" aria-live="polite"></span></div><div class="qq" data-n="1"><p class="q" data-n="1">A user reports that the agent &quot;didn&#39;t do anything&quot;. What do you open first?</p><ol class="opts"><li><button type="button" data-ok="0">The model provider&#39;s status page</button><div class="fb" hidden>Maybe later. You don&#39;t know yet that the model was involved.</div></li><li><button type="button" data-ok="1">The trace for that user&#39;s request id</button><div class="fb" hidden>Right. Start with the one request you can prove, and read from the top (Part 3).</div></li><li><button type="button" data-ok="0">The agent&#39;s prompt</button><div class="fb" hidden>Changing the prompt before you know the cause is guessing.</div></li><li><button type="button" data-ok="0">The last ten error lines in the log</button><div class="fb" hidden>Rosa&#39;s request had no error lines at all.</div></li></ol></div><div class="qq" data-n="2"><p class="q" data-n="2">Which attribute is worth keeping in a span?</p><ol class="opts"><li><button type="button" data-ok="0">The guest&#39;s email, so support can find them</button><div class="fb" hidden>Support can find them through the order. Now the email is in every backup (step 2.2).</div></li><li><button type="button" data-ok="0">The full card number, in case of a dispute</button><div class="fb" hidden>Never. This is how a trace becomes a data breach.</div></li><li><button type="button" data-ok="1">The order id and the attempt number</button><div class="fb" hidden>Right. Both help you find the cause, and neither identifies a person on its own.</div></li><li><button type="button" data-ok="0">Nothing, to be safe</button><div class="fb" hidden>Then you are back at &quot;something went wrong&quot;.</div></li></ol></div><div class="qq" data-n="3"><p class="q" data-n="3">A trace shows a tool span marked ok with three failed child spans. What is the best next step?</p><ol class="opts"><li><button type="button" data-ok="0">Retry the request</button><div class="fb" hidden>You would repeat the problem, and perhaps the payment.</div></li><li><button type="button" data-ok="0">Mark the tool as healthy</button><div class="fb" hidden>The parent is only repeating what it was told.</div></li><li><button type="button" data-ok="1">Read the tool&#39;s code to see where the errors were swallowed</button><div class="fb" hidden>Right. The children know something the parent lost (Challenge A).</div></li><li><button type="button" data-ok="0">Remove the child spans, because they confuse people</button><div class="fb" hidden>They are the only honest part of the trace.</div></li></ol></div><div class="qq" data-n="4"><p class="q" data-n="4">Why does <code>span</code> raise the error again after recording it?</p><ol class="opts"><li><button type="button" data-ok="1">The code that called it still needs to know that the step failed</button><div class="fb" hidden>Right. Recording is a side job. If a span swallowed errors, adding tracing would change how the service behaves.</div></li><li><button type="button" data-ok="0">Python requires it in every except branch</button><div class="fb" hidden>It does not. Leaving it out is legal and harmful.</div></li><li><button type="button" data-ok="0">So that the error is recorded twice</button><div class="fb" hidden>It is recorded once, in the insert.</div></li><li><button type="button" data-ok="0">To make the trace turn red in the Control Room</button><div class="fb" hidden>The status column does that.</div></li></ol></div></section>
+<h2 id="key-takeaways">Key takeaways</h2>
+<div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
+<ul>
+<li><strong>Read from the top, stop at the first surprise.</strong> The rest is usually an echo.</li>
+<li><strong>An agent can fail with every step green.</strong> The wrong tool, used correctly, leaves no error.</li>
+<li><strong>One span per attempt.</strong> Retries you can&#39;t see are retries you can&#39;t explain.</li>
+<li><strong>A green parent over red children</strong> means someone swallowed an error.</li>
+<li><strong>Hide private data when you write it,</strong> not when you show it.</li>
+</ul>
+</div></div>
+<p><strong>Next:</strong> Lab 3 · The Double Refund. A payment goes through, the answer gets lost, and Pip tries again.</p>
+
+<div class="pager">
+  <a href="lab01.html"><small>Previous</small>← Lab 1 · The Smile Score</a>
+  <a href="lab03.html" class="next"><small>Next</small>Lab 3 · The Double Refund →</a>
+</div>
+</main>
+<footer><span><b>Keep the Ride Running</b> · Gravity Grove, TokenBooth, their people and their guests are fictional, created for training.</span><span>Pip is a scripted stand-in for a language model, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261225a"></script>
+</body>
+</html>

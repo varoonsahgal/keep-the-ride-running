@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" class="d0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before class · Keep the Ride Running</title>
+<meta name="description" content="Keep the Ride Running: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
+<script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261225a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2310192B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214%22%20r%3D%228%22%20stroke%3D%22%23FFC845%22%2F%3E%3Cpath%20d%3D%22M16%206v16M8%2014h16M10.4%208.4l11.2%2011.2M21.6%208.4L10.4%2019.6%22%20stroke%3D%22%23FFC845%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16%2014l-5%2013M16%2014l5%2013M9%2027h14%22%20stroke%3D%22%23FF7A59%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22%23FF7A59%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%233DDCA0%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%236CC5FF%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%23A98BFF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="setup" data-kind="page">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10192B"/><g fill="none" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="14" r="8" stroke="#FFC845"/><path d="M16 6v16M8 14h16M10.4 8.4l11.2 11.2M21.6 8.4L10.4 19.6" stroke="#FFC845" stroke-width="1" opacity=".7"/><path d="M16 14l-5 13M16 14l5 13M9 27h14" stroke="#FF7A59"/></g><g><circle cx="16" cy="6" r="2" fill="#FF7A59"/><circle cx="24" cy="14" r="2" fill="#3DDCA0"/><circle cx="8" cy="14" r="2" fill="#6CC5FF"/><circle cx="16" cy="22" r="2" fill="#A98BFF"/></g></svg><span class="brand-t">Keep the Ride Running<small>AI agents in production</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1"><span class="dot"></span>Day 1<span class="lbl-long"> · Soft Opening</span></a>
+      <a href="index.html#day2" class="daylink d2"><span class="dot"></span>Day 2<span class="lbl-long"> · Peak Season</span></a>
+      <a href="index.html#day3" class="daylink d3"><span class="dot"></span>Day 3<span class="lbl-long"> · Fireworks Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Staff entrance</p>
+    <h1>Before class</h1>
+    <p class="lede">Ten minutes this week, so that nobody is stuck at the gate at 09:05.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">10 min</span></span><span class="chip"><b>You need</b> <span class="cv">The laptop or VM you will use in class</span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">The word Ready on your screen</span></span></div>
+  </div>
+  
+</div></section>
+
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#four-steps">Four steps</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li><li><a href="#what-you-should-know-already">What you should know already</a></li><li><a href="#words-you-will-use-every-hour">Words you will use every hour</a></li></ol></details><p>You need Python 3.9 or newer, a browser and any code editor. There is nothing else to install: no packages, no cloud account, no model key. After the download, the labs work without internet.</p>
+<h2 id="four-steps">Four steps</h2>
+<h3 class="step" id="step-1">1 · Check Python<span class="mins" data-step-minutes="2">2 min</span></h3>
+<p>Open a terminal. On Windows that&#39;s <strong>PowerShell</strong>. On a Mac it&#39;s <strong>Terminal</strong>.</p>
+<pre><code>python --version
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>Python 3.9</code> or a higher number.</p>
+<p>If the command isn&#39;t found, or the number starts with 2, try <code>python3 --version</code>. If that one works, type <code>python3</code> wherever a lab says <code>python</code>. If neither works, install Python from <a href="https://www.python.org/downloads/">python.org</a>. On Windows, tick <strong>Add python.exe to PATH</strong> in the first window of the installer.</p>
+<h3 class="step" id="step-2">2 · Get the lab kit<span class="mins" data-step-minutes="3">3 min</span></h3>
+<ol>
+<li>Download <a href="downloads/gravity-grove.zip">gravity-grove.zip</a>.</li>
+<li>Unzip it into a folder you can find again, such as your home folder. On Windows, right-click the file and choose <strong>Extract All</strong>. Don&#39;t work inside the zip.</li>
+<li>In the terminal, go into the folder:</li>
+</ol>
+<pre><code>cd gravity-grove
+</code></pre>
+<p class="see"><strong>You should see:</strong> the file <code>park.py</code> when you type <code>dir</code> (Windows) or <code>ls</code> (Mac, Linux).</p>
+<p class="why"><strong>Why:</strong> every command in the course starts with <code>python park.py</code>, and it only works in this folder.</p>
+<h3 class="step" id="step-3">3 · Ask the doctor<span class="mins" data-step-minutes="2">2 min</span></h3>
+<pre><code>python park.py doctor
+</code></pre>
+<p class="see"><strong>You should see:</strong> four lines with <code>ok</code>, then <code>Ready.</code></p>
+<h3 class="step" id="step-4">4 · Open the Control Room<span class="mins" data-step-minutes="3">3 min</span></h3>
+<pre><code>python park.py start
+</code></pre>
+<p>Leave this terminal open. Open a <strong>second</strong> terminal in the same folder and type:</p>
+<pre><code>python park.py run saturday
+</code></pre>
+<p class="see"><strong>You should see:</strong> a dashboard in your browser at <code>http://localhost:8790</code>, and guests appearing in it.</p>
+<p>To stop the Control Room, press <kbd>Ctrl</kbd> + <kbd>C</kbd> in the first terminal.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>python</code> is not recognized</td>
+<td>Try <code>python3</code>, or <code>py</code> on Windows. If none works, install Python</td>
+</tr>
+<tr>
+<td>Can&#39;t open file <code>park.py</code></td>
+<td>You&#39;re in the wrong folder. <code>cd</code> into <code>gravity-grove</code>. Some unzip tools make a folder inside a folder</td>
+</tr>
+<tr>
+<td>Address already in use</td>
+<td>Another program uses the port. <code>python park.py start --port 8791</code>, then open <code>http://localhost:8791</code></td>
+</tr>
+<tr>
+<td>The page doesn&#39;t open by itself</td>
+<td>Type <code>http://localhost:8790</code> into your browser</td>
+</tr>
+<tr>
+<td>Anything else</td>
+<td>Send your instructor a screenshot of <code>python park.py doctor</code> before class</td>
+</tr>
+</tbody></table>
+<div class="callout tip"><div class="ico">💡</div><div><span class="box-lbl">Tip</span><p>Two windows side by side work best: this site in one, your editor and terminal in the other. The Control Room refreshes by itself.</p>
+</div></div>
+<h2 id="what-you-should-know-already">What you should know already</h2>
+<ul>
+<li><strong>Basic Python:</strong> functions, dictionaries, lists, <code>if</code>, <code>for</code>, <code>raise</code>. No frameworks.</li>
+<li><strong>A little SQL</strong> for Lab 5: <code>INSERT</code>, <code>SELECT</code>, <code>UPDATE</code>. The lab gives you the unusual parts.</li>
+<li><strong>What an agent is:</strong> a language model that can call tools in a loop until it has an answer.</li>
+</ul>
+<p>You don&#39;t need machine learning, and you don&#39;t need to have run anything in production before.</p>
+<h2 id="words-you-will-use-every-hour">Words you will use every hour</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>python park.py run saturday</code></td>
+<td>Plays a scene from a clean start</td>
+</tr>
+<tr>
+<td><code>python park.py check 1</code></td>
+<td>Inspects your work for Lab 1</td>
+</tr>
+<tr>
+<td><code>python park.py reset</code></td>
+<td>Empties the park. Your code and stickers stay</td>
+</tr>
+<tr>
+<td><code>python park.py help</code></td>
+<td>Lists everything</td>
+</tr>
+</tbody></table>
+<p><strong>Next:</strong> <a href="lab01.html">Lab 1 · The Smile Score</a>, together, on the first morning.</p>
+
+
+</main>
+<footer><span><b>Keep the Ride Running</b> · Gravity Grove, TokenBooth, their people and their guests are fictional, created for training.</span><span>Pip is a scripted stand-in for a language model, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261225a"></script>
+</body>
+</html>

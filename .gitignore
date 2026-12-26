@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+__pycache__/
+solutions/
+instructor-src/
+docs/instructor-*
+outline*.md
+plan.md
+brief/
+data/
+.venv/
+# these hold pieces of the solutions
+tools/verify_kit.py
+tools/verify_gameday.py
+*.mine
+evidence/

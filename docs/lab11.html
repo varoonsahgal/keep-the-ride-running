@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" class="d3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 11 · Radio Check · Keep the Ride Running</title>
+<meta name="description" content="Keep the Ride Running: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
+<script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261225a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2310192B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214%22%20r%3D%228%22%20stroke%3D%22%23FFC845%22%2F%3E%3Cpath%20d%3D%22M16%206v16M8%2014h16M10.4%208.4l11.2%2011.2M21.6%208.4L10.4%2019.6%22%20stroke%3D%22%23FFC845%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16%2014l-5%2013M16%2014l5%2013M9%2027h14%22%20stroke%3D%22%23FF7A59%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22%23FF7A59%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%233DDCA0%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%236CC5FF%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%23A98BFF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="lab11" data-lab-minutes="45">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10192B"/><g fill="none" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="14" r="8" stroke="#FFC845"/><path d="M16 6v16M8 14h16M10.4 8.4l11.2 11.2M21.6 8.4L10.4 19.6" stroke="#FFC845" stroke-width="1" opacity=".7"/><path d="M16 14l-5 13M16 14l5 13M9 27h14" stroke="#FF7A59"/></g><g><circle cx="16" cy="6" r="2" fill="#FF7A59"/><circle cx="24" cy="14" r="2" fill="#3DDCA0"/><circle cx="8" cy="14" r="2" fill="#6CC5FF"/><circle cx="16" cy="22" r="2" fill="#A98BFF"/></g></svg><span class="brand-t">Keep the Ride Running<small>AI agents in production</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1"><span class="dot"></span>Day 1<span class="lbl-long"> · Soft Opening</span></a>
+      <a href="index.html#day2" class="daylink d2"><span class="dot"></span>Day 2<span class="lbl-long"> · Peak Season</span></a>
+      <a href="index.html#day3" class="daylink d3" aria-current="page"><span class="dot"></span>Day 3<span class="lbl-long"> · Fireworks Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Day 3 · Fireworks Night &nbsp;·&nbsp; Lab 11 of 12</p>
+    <h1>Radio Check</h1>
+    <p class="lede">The radio crackles all night. So when it matters, nobody listens.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">45 min</span></span><span class="chip"><b>Level</b> <span class="cv">Basic Python</span></span><span class="chip"><b>You need</b> <span class="cv">Lab 10 finished, or your instructor&#39;s word: <code>python park.py catchup 11 WORD</code></span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">Two alerts that catch real trouble and sleep through a busy night</span></span></div>
+  </div>
+  <button class="timer" type="button" data-min="45" title="Lab timer: click to start or pause, double-click to reset"><span class="timer-k">Lab timer</span><b>45:00</b><small>click to start</small></button>
+</div></section>
+<nav class="route" aria-label="All labs"><div class="route-in">
+    <div class="route-day d1"><span class="route-k">Day 1 · Soft Opening</span><div class="route-dots"><a href="lab01.html" data-lab="lab01" title="Lab 1 · The Smile Score"><b>1</b><span>The Smile Score</span></a><a href="lab02.html" data-lab="lab02" title="Lab 2 · Follow the Ticket"><b>2</b><span>Follow the Ticket</span></a><a href="lab03.html" data-lab="lab03" title="Lab 3 · The Double Refund"><b>3</b><span>The Double Refund</span></a><a href="lab04.html" data-lab="lab04" title="Lab 4 · When the Ride Stops"><b>4</b><span>When the Ride Stops</span></a></div></div>
+    <div class="route-day d2"><span class="route-k">Day 2 · Peak Season</span><div class="route-dots"><a href="lab05.html" data-lab="lab05" title="Lab 5 · Power Cut"><b>5</b><span>Power Cut</span></a><a href="lab06.html" data-lab="lab06" title="Lab 6 · Approved Yesterday, Changed Today"><b>6</b><span>Approved Yesterday, Changed Today</span></a><a href="lab07.html" data-lab="lab07" title="Lab 7 · The Note That Gives Orders"><b>7</b><span>The Note That Gives Orders</span></a><a href="lab08.html" data-lab="lab08" title="Lab 8 · The Runaway Queue"><b>8</b><span>The Runaway Queue</span></a></div></div>
+    <div class="route-day d3"><span class="route-k">Day 3 · Fireworks Night</span><div class="route-dots"><a href="lab09.html" data-lab="lab09" title="Lab 9 · Sandbags First"><b>9</b><span>Sandbags First</span></a><a href="lab10.html" data-lab="lab10" title="Lab 10 · Count the Till"><b>10</b><span>Count the Till</span></a><a href="lab11.html" data-lab="lab11" title="Lab 11 · Radio Check" aria-current="page"><b>11</b><span>Radio Check</span></a><a href="lab12.html" data-lab="lab12" title="Lab 12 · Fireworks Night"><b>12</b><span>Fireworks Night</span></a></div></div>
+  </div></nav>
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#part-1-listen-to-the-noise">Part 1 · Listen to the noise</a></li><li><a href="#part-2-teach-the-rules-patience">Part 2 · Teach the rules patience</a></li><li><a href="#on-your-own">On your own</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details><aside class="story"><span class="story-k">📻 On the radio: Dex Okafor · platform lead</span><p>&quot;Last night my radio said BUSY PARK. I know the park is busy. I am standing in it. So I turned the radio off. Forty minutes later the refunds stopped working, and I heard about it from a man in a flamingo hat.&quot;</p>
+</aside>
+<div class="callout overview"><div class="ico">🧭</div><div><span class="box-lbl">Overview</span><p>You read four recorded nights, decide what deserves to wake somebody, and write two alert rules that get all four right.</p>
+<p class="ov-learn"><b>New ideas, each taught in the step that uses it:</b><span>alert or dashboard</span><span>signal</span><span>streak</span><span>first action</span></p>
+</div></div>
+<h2 id="part-1-listen-to-the-noise">Part 1 · Listen to the noise</h2>
+<h3 class="step" id="step-1-1">1.1 · Play the alerts<span class="mins" data-step-minutes="3">3 min</span></h3>
+<pre><code>python park.py alerts
+</code></pre>
+<p class="see"><strong>You should see:</strong> the only rule, <strong>Busy park</strong>, pages on the busy night at minute 31. It stays silent on the outage night and on the leak night.</p>
+<p class="why"><strong>Why:</strong> the rule watches how many guests there are. A busy night is a good night. The rule wakes people for success and sleeps through failure.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Alert or dashboard</span><p>An <strong>alert</strong> interrupts a person now. A <strong>dashboard</strong> waits until someone looks. Two questions sort them: does somebody have to act within minutes, and do they know what to do? Two times yes makes an alert. Everything else is a dashboard. A smoke alarm wakes you. The electricity meter doesn&#39;t.</p>
+</div></div>
+<h3 class="step" id="step-1-2">1.2 · Read the nights<span class="mins" data-step-minutes="8">8 min</span></h3>
+<pre><code>python park.py nightlog quiet --start 98
+python park.py nightlog outage --start 46 --count 10
+python park.py nightlog leak --start 36 --count 24
+</code></pre>
+<p>For each night, write down one column and the minute in which it starts to look bad. One of the three only looks like trouble.</p>
+<p class="see"><strong>You should see:</strong> three tables. Decide first, then compare.</p>
+<details class="reveal plain"><summary>Compare with ours</summary><div class="body">
+
+<ul>
+<li><strong>quiet:</strong> from minute 100 the completion rate is 0.5, with 2 guests a minute.</li>
+<li><strong>outage:</strong> at minute 50 the completion rate falls from 0.98 to 0.33.</li>
+<li><strong>leak:</strong> the completion rate looks healthy all night. One other column climbs, a step at a time.</li>
+</ul>
+<figure class="diagram"><img src="images/diagrams/lab11-four-nights.svg" alt="Four small charts of the completion rate over two hours with the unconfirmed refunds below; only the outage and the leak night show real trouble" loading="lazy"><figcaption>The same four nights as lines. The dip at the end of the quiet night is one guest out of two.</figcaption></figure>
+</div></details>
+
+<p class="why"><strong>Why:</strong> one guest out of two is 50%. So is fifty out of a hundred. A rate without a count can&#39;t tell you which.</p>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Why does the leak night look healthy if you watch the completion rate?</p><ol class="opts"><li><button type="button" data-ok="0">The leak is too small to matter</button><div class="fb" hidden>By minute 57 there are six guests whose money nobody can confirm.</div></li><li><button type="button" data-ok="1">Pip answers those guests politely, and the refunds pile up as unconfirmed behind it</button><div class="fb" hidden>Right. Every single reply is fine. The pile is the signal (step 1.2).</div></li><li><button type="button" data-ok="0">The log is missing some minutes</button><div class="fb" hidden>All minutes are there.</div></li></ol></div></section>
+<h2 id="part-2-teach-the-rules-patience">Part 2 · Teach the rules patience</h2>
+<h3 class="step" id="step-2-1">2.1 · Wait for a streak<span class="mins" data-step-minutes="10">10 min</span></h3>
+<p>Open <code>service/alerts.py</code>. A rule already has the fields <code>for_minutes</code> and <code>min_requests</code>, and <code>first_fire</code> ignores both. Change it:</p>
+<ul>
+<li>Page only when the rule has been broken for <code>for_minutes</code> minutes <strong>in a row</strong>.</li>
+<li>Skip a minute with fewer than <code>min_requests</code> guests. It proves nothing, good or bad.</li>
+</ul>
+<p>Return the minute in which the streak becomes long enough.</p>
+<p class="see"><strong>You should see:</strong> <code>python park.py alerts</code> prints the same table as before, because the only rule asks for a streak of 1.</p>
+<p class="why"><strong>Why:</strong> patience costs a few minutes and buys trust. On the quiet night there&#39;s a dip at minutes 44 and 45 that heals before anyone could reach a laptop.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Signal and streak</span><p>A <strong>signal</strong> is the number a rule watches. Choose one that a guest would feel. A <strong>streak</strong> is how long it must stay bad. A shorter streak means faster news and more false alarms. Every alert is a trade between those two, and you choose where to stand.</p>
+</div></div>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p><code>broken(rule, minute)</code> already answers the question for one minute. You need something that remembers the minutes before.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>There are three kinds of minute: broken, fine, and too quiet to judge. What does each one do to your counter?</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>A fine minute sets the counter back to zero. A minute without evidence leaves it alone.</p>
+</div></details>
+
+<h3 class="step" id="step-2-2">2.2 · Write two rules<span class="mins" data-step-minutes="10">10 min</span></h3>
+<p>Replace <strong>Busy park</strong> with two rules of your own:</p>
+<ul>
+<li>one that catches the outage within 10 minutes and ignores the end of the quiet night</li>
+<li>one that catches the leak within 20 minutes</li>
+</ul>
+<p>Each rule needs a <code>first_action</code>: a command that exists, such as <code>python park.py switch issue_refund off</code>. Ask what you would want to read at three in the morning.</p>
+<p class="see"><strong>You should see:</strong> numbers in two columns only, <code>outage</code> and <code>leak</code>. The columns <code>quiet</code> and <code>busy</code> show a dash for both rules.</p>
+<p class="why"><strong>Why:</strong> two rules, each about harm to a guest. Together they cover the night that is loud and the night that is silent.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · First action</span><p>A <strong>first action</strong> is the one thing to do when the alert rings, written into the alert itself. &quot;Error rate high&quot; gives you a puzzle. &quot;Refunds are failing. Switch them off with this command&quot; gives you a start. If you can&#39;t write a first action, you probably have a dashboard and not an alert.</p>
+</div></div>
+<h3 class="step" id="step-2-3">2.3 · Inspection<span class="mins" data-step-minutes="3">3 min</span></h3>
+<pre><code>python park.py check 11
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>5 of 5 passed. Sticker earned.</code></p>
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>Four nights, two pages, both real. The radio is worth listening to again.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Your outage rule pages at minute 54. The trouble began at minute 50. Is that too slow?</p><ol class="opts"><li><button type="button" data-ok="0">Yes, it should page in the first bad minute</button><div class="fb" hidden>Then it would also page for the two-minute dip on the quiet night.</div></li><li><button type="button" data-ok="1">It depends on what four minutes cost, and here they buy a page you can trust</button><div class="fb" hidden>Right. Speed and trust are a trade. Choose it on purpose (step 2.1).</div></li><li><button type="button" data-ok="0">No, slower is always better</button><div class="fb" hidden>On the leak night, slower means more guests without an answer.</div></li></ol></div></section>
+<div class="callout atwork"><div class="ico">🛠️</div><div><span class="box-lbl">At your work</span><p>A 2026 paper followed one team&#39;s agent for eight weeks and counted <strong>22 silent failures</strong>. People looking at what the user saw caught about <strong>70%</strong> of them, and some lived for weeks before anyone noticed. The author calls the typical case <em>fail-plausible</em>: the output looks fine and is wrong. So keep your two alerts, and also have a person read a few real conversations every day. (<a href="https://arxiv.org/abs/2606.14589">Paper</a>)</p>
+</div></div>
+<h2 id="on-your-own">On your own</h2>
+<h3 class="step">Pick a challenge, then take the quiz<span class="mins" data-step-minutes="11">11 min</span></h3>
+<h3 class="challenge-h">Challenge A · Think: three alerts for an interview</h3>
+<p>Last month, three teams each had 5 real incidents.</p>
+<ul>
+<li>Team Red got 50 pages. All 5 incidents were among them.</li>
+<li>Team Blue got 4 pages, all real. One incident was found by a guest.</li>
+<li>Team Green got 5 pages, all real, each about two hours after the start.</li>
+</ul>
+<p>Which team would you like to join, and what would you fix first in each?</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Ask three questions of each team. How many pages were real? How many incidents were caught? How fast?</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Red catches everything, and so does Green. What does each of them pay for it?</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Think about the 46th page of the month, at four in the morning.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<table>
+<thead>
+<tr>
+<th>Team</th>
+<th>Pages that were real</th>
+<th>Incidents caught</th>
+<th>Speed</th>
+<th>Fix first</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Red</td>
+<td>5 of 50 = 10%</td>
+<td>5 of 5</td>
+<td>fast?</td>
+<td>Delete or merge rules. People have stopped listening.</td>
+</tr>
+<tr>
+<td>Blue</td>
+<td>4 of 4 = 100%</td>
+<td>4 of 5</td>
+<td>fast?</td>
+<td>Add one rule for the kind they missed.</td>
+</tr>
+<tr>
+<td>Green</td>
+<td>5 of 5 = 100%</td>
+<td>5 of 5</td>
+<td>2 hours</td>
+<td>Shorten the streak. They have room for a false alarm.</td>
+</tr>
+</tbody></table>
+<p>Blue is in the best shape: one rule away from good. The first two columns are called <strong>precision</strong> and <strong>recall</strong>, and the third is <strong>detection time</strong>. Judge an alert by all three. Anyone can win one of them by giving up the others.</p>
+</div></details>
+
+<h3 class="challenge-h">Challenge B · Build: catch the leak sooner</h3>
+<p>The solution that most people find pages for the leak at about minute 53. Catch it <strong>before minute 50</strong> and keep <code>check 11</code> at 5 of 5.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Read the leak night again from minute 42, and look at what <code>uncertain_open</code> does on the quiet night.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>You have two knobs: <code>value</code> and <code>for_minutes</code>. What is the highest number on a healthy night?</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>A healthy night never goes above 1.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<table>
+<thead>
+<tr>
+<th>Rule for <code>uncertain_open</code></th>
+<th>Leak found at</th>
+<th>Healthy nights</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>more than 3 for 3 minutes</td>
+<td>53</td>
+<td>silent</td>
+</tr>
+<tr>
+<td>more than 2 for 2 minutes</td>
+<td>49</td>
+<td>silent</td>
+</tr>
+<tr>
+<td>more than 1 for 3 minutes</td>
+<td>47</td>
+<td>silent</td>
+</tr>
+<tr>
+<td>more than 1 for 1 minute</td>
+<td>45</td>
+<td>silent</td>
+</tr>
+<tr>
+<td>more than 0 for 1 minute</td>
+<td>too early</td>
+<td><strong>pages on both</strong></td>
+</tr>
+</tbody></table>
+<p>More than 1 for 3 minutes is a good place to stop. The last rule that works, 1 minute, sits right at the edge of what a healthy night does. Four recorded nights are not a year of nights. Leave some room.</p>
+</div></details>
+
+<h2 id="quiz">Quiz</h2>
+<section class="quiz"><div class="quiz-h"><span class="qc-k">Quiz · 4 questions</span><span class="quiz-score" aria-live="polite"></span></div><div class="qq" data-n="1"><p class="q" data-n="1">Which of these deserves to wake someone at night?</p><ol class="opts"><li><button type="button" data-ok="0">CPU of the server is at 85%</button><div class="fb" hidden>Guests don&#39;t feel CPU. Put it on a dashboard.</div></li><li><button type="button" data-ok="0">2,000 conversations today, a new record</button><div class="fb" hidden>Good news can wait until breakfast.</div></li><li><button type="button" data-ok="1">Less than half of the bookings of the last ten minutes were confirmed</button><div class="fb" hidden>Right. Guests are hurt now, and someone can act (Part 1).</div></li><li><button type="button" data-ok="0">The model provider announced a new version</button><div class="fb" hidden>Read it with your coffee.</div></li></ol></div><div class="qq" data-n="2"><p class="q" data-n="2">An alert fires every night and nobody acts on it. What do you do?</p><ol class="opts"><li><button type="button" data-ok="0">Send it to more people</button><div class="fb" hidden>More people will ignore it together.</div></li><li><button type="button" data-ok="0">Leave it, one day it may be real</button><div class="fb" hidden>On that day nobody will look.</div></li><li><button type="button" data-ok="1">Change it or delete it</button><div class="fb" hidden>Right. Each false alarm teaches people not to listen.</div></li><li><button type="button" data-ok="0">Make it louder</button><div class="fb" hidden>Loud and useless is still useless.</div></li></ol></div><div class="qq" data-n="3"><p class="q" data-n="3">Between 3 and 4 in the morning you have two users. One conversation fails. Should you page?</p><ol class="opts"><li><button type="button" data-ok="1">No, one out of two is not evidence. Skip quiet minutes, or judge over a longer time</button><div class="fb" hidden>Right. Look at the count next to the rate (step 2.1).</div></li><li><button type="button" data-ok="0">Yes, 50% is a disaster</button><div class="fb" hidden>It is one person.</div></li><li><button type="button" data-ok="0">Yes, but only on weekdays</button><div class="fb" hidden>The day doesn&#39;t change the arithmetic.</div></li><li><button type="button" data-ok="0">No, never alert at night</button><div class="fb" hidden>A real outage at night is still an outage.</div></li></ol></div><div class="qq" data-n="4"><p class="q" data-n="4">What must every alert contain?</p><ol class="opts"><li><button type="button" data-ok="0">A graph</button><div class="fb" hidden>Nice to have.</div></li><li><button type="button" data-ok="0">The name of the person who wrote it</button><div class="fb" hidden>They may be on holiday.</div></li><li><button type="button" data-ok="0">The word CRITICAL</button><div class="fb" hidden>Then everything is critical.</div></li><li><button type="button" data-ok="1">What is wrong for the user, and the first thing to do</button><div class="fb" hidden>Right. A page should start an action, not a search (step 2.2).</div></li></ol></div></section>
+<h2 id="key-takeaways">Key takeaways</h2>
+<div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
+<ul>
+<li><strong>Alert on harm, not on activity.</strong> Busy is good news.</li>
+<li><strong>A rate needs a count.</strong> One out of two is not an outage.</li>
+<li><strong>Patience buys trust.</strong> Wait for a streak, and people keep listening.</li>
+<li><strong>Watch what piles up.</strong> Quiet failures show in the pile, not in the replies.</li>
+<li><strong>Every page starts with an action.</strong> No first action, no alert.</li>
+</ul>
+</div></div>
+<p><strong>Next:</strong> Lab 12 · Fireworks Night. The park is full, the sky is dark, and your radio just crackled.</p>
+
+<div class="pager">
+  <a href="lab10.html"><small>Previous</small>← Lab 10 · Count the Till</a>
+  <a href="lab12.html" class="next"><small>Next</small>Lab 12 · Fireworks Night →</a>
+</div>
+</main>
+<footer><span><b>Keep the Ride Running</b> · Gravity Grove, TokenBooth, their people and their guests are fictional, created for training.</span><span>Pip is a scripted stand-in for a language model, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261225a"></script>
+</body>
+</html>

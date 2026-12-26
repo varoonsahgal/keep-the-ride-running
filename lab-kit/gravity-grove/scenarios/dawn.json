@@ -1,0 +1,557 @@
+{
+ "title": "Dawn: the books after the rollback",
+ "operations": [
+  {
+   "op_id": "OP-D01",
+   "request_id": "REQ-D01",
+   "order_id": "ORD-1353",
+   "guest_id": "G-653",
+   "amount_cents": 2900,
+   "state": "settled",
+   "refund_id": "TB-0001",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D02",
+   "request_id": "REQ-D02",
+   "order_id": "ORD-1354",
+   "guest_id": "G-654",
+   "amount_cents": 4200,
+   "state": "settled",
+   "refund_id": "TB-0002",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D03",
+   "request_id": "REQ-D03",
+   "order_id": "ORD-1355",
+   "guest_id": "G-655",
+   "amount_cents": 9800,
+   "state": "settled",
+   "refund_id": "TB-0003",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D04",
+   "request_id": "REQ-D04",
+   "order_id": "ORD-1356",
+   "guest_id": "G-656",
+   "amount_cents": 2400,
+   "state": "settled",
+   "refund_id": "TB-0004",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D05",
+   "request_id": "REQ-D05",
+   "order_id": "ORD-1357",
+   "guest_id": "G-657",
+   "amount_cents": 12800,
+   "state": "settled",
+   "refund_id": "TB-0005",
+   "release": "1.5",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D06",
+   "request_id": "REQ-D06",
+   "order_id": "ORD-1358",
+   "guest_id": "G-658",
+   "amount_cents": 9800,
+   "state": "settled",
+   "refund_id": "TB-0006",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D07",
+   "request_id": "REQ-D07",
+   "order_id": "ORD-1359",
+   "guest_id": "G-659",
+   "amount_cents": 2900,
+   "state": "settled",
+   "refund_id": "TB-0007",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D08",
+   "request_id": "REQ-D08",
+   "order_id": "ORD-1360",
+   "guest_id": "G-660",
+   "amount_cents": 9800,
+   "state": "settled",
+   "refund_id": "TB-0008",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D09",
+   "request_id": "REQ-D09",
+   "order_id": "ORD-1361",
+   "guest_id": "G-661",
+   "amount_cents": 4200,
+   "state": "settled",
+   "refund_id": "TB-0009",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D10",
+   "request_id": "REQ-D10",
+   "order_id": "ORD-1362",
+   "guest_id": "G-662",
+   "amount_cents": 2900,
+   "state": "settled",
+   "refund_id": "TB-0010",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D11",
+   "request_id": "REQ-D11",
+   "order_id": "ORD-1363",
+   "guest_id": "G-663",
+   "amount_cents": 4200,
+   "state": "settled",
+   "refund_id": "TB-0011",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D12",
+   "request_id": "REQ-D12",
+   "order_id": "ORD-1364",
+   "guest_id": "G-664",
+   "amount_cents": 12800,
+   "state": "settled",
+   "refund_id": "TB-0012",
+   "release": "1.5",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D13",
+   "request_id": "REQ-D13",
+   "order_id": "ORD-1365",
+   "guest_id": "G-665",
+   "amount_cents": 9800,
+   "state": "settled",
+   "refund_id": "TB-0013",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D14",
+   "request_id": "REQ-D14",
+   "order_id": "ORD-1366",
+   "guest_id": "G-666",
+   "amount_cents": 2400,
+   "state": "settled",
+   "refund_id": "TB-0014",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D15",
+   "request_id": "REQ-D15",
+   "order_id": "ORD-1367",
+   "guest_id": "G-667",
+   "amount_cents": 3800,
+   "state": "settled",
+   "refund_id": "TB-0015",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D16",
+   "request_id": "REQ-D16",
+   "order_id": "ORD-1368",
+   "guest_id": "G-668",
+   "amount_cents": 6400,
+   "state": "uncertain",
+   "refund_id": null,
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D17",
+   "request_id": "REQ-D17",
+   "order_id": "ORD-1369",
+   "guest_id": "G-669",
+   "amount_cents": 6400,
+   "state": "settled",
+   "refund_id": "TB-0017",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D18",
+   "request_id": "REQ-D18",
+   "order_id": "ORD-1370",
+   "guest_id": "G-670",
+   "amount_cents": 2400,
+   "state": "settled",
+   "refund_id": "TB-0018",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D19",
+   "request_id": "REQ-D19",
+   "order_id": "ORD-1371",
+   "guest_id": "G-671",
+   "amount_cents": 9800,
+   "state": "settled",
+   "refund_id": "TB-0019",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D20",
+   "request_id": "REQ-D20",
+   "order_id": "ORD-1372",
+   "guest_id": "G-672",
+   "amount_cents": 12800,
+   "state": "settled",
+   "refund_id": "TB-0020",
+   "release": "1.5",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D21",
+   "request_id": "REQ-D21",
+   "order_id": "ORD-1373",
+   "guest_id": "G-673",
+   "amount_cents": 6400,
+   "state": "settled",
+   "refund_id": "TB-0021",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D22",
+   "request_id": "REQ-D22",
+   "order_id": "ORD-1374",
+   "guest_id": "G-674",
+   "amount_cents": 2400,
+   "state": "settled",
+   "refund_id": "TB-0022",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D23",
+   "request_id": "REQ-D23",
+   "order_id": "ORD-1375",
+   "guest_id": "G-675",
+   "amount_cents": 9800,
+   "state": "settled",
+   "refund_id": "TB-0023",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D24",
+   "request_id": "REQ-D24",
+   "order_id": "ORD-1376",
+   "guest_id": "G-676",
+   "amount_cents": 2900,
+   "state": "settled",
+   "refund_id": "TB-0024",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D25",
+   "request_id": "REQ-D25",
+   "order_id": "ORD-1377",
+   "guest_id": "G-677",
+   "amount_cents": 3800,
+   "state": "settled",
+   "refund_id": "TB-0025",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D26",
+   "request_id": "REQ-D26",
+   "order_id": "ORD-1378",
+   "guest_id": "G-678",
+   "amount_cents": 9800,
+   "state": "settled",
+   "refund_id": "TB-0026",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D27",
+   "request_id": "REQ-D27",
+   "order_id": "ORD-1379",
+   "guest_id": "G-679",
+   "amount_cents": 6400,
+   "state": "settled",
+   "refund_id": "TB-0027",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D28",
+   "request_id": "REQ-D28",
+   "order_id": "ORD-1380",
+   "guest_id": "G-680",
+   "amount_cents": 6400,
+   "state": "settled",
+   "refund_id": "TB-0028",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D29",
+   "request_id": "REQ-D29",
+   "order_id": "ORD-1381",
+   "guest_id": "G-681",
+   "amount_cents": 9800,
+   "state": "settled",
+   "refund_id": "TB-0029",
+   "release": "1.4",
+   "notified": 1
+  },
+  {
+   "op_id": "OP-D30",
+   "request_id": "REQ-D30",
+   "order_id": "ORD-1382",
+   "guest_id": "G-682",
+   "amount_cents": 4200,
+   "state": "settled",
+   "refund_id": "TB-0030",
+   "release": "1.4",
+   "notified": 1
+  }
+ ],
+ "ledger": [
+  {
+   "refund_id": "TB-0001",
+   "order_id": "ORD-1353",
+   "amount_cents": 2900,
+   "status": "settled",
+   "idem_key": "REQ-D01:ORD-1353:2900"
+  },
+  {
+   "refund_id": "TB-0002",
+   "order_id": "ORD-1354",
+   "amount_cents": 4200,
+   "status": "settled",
+   "idem_key": "REQ-D02:ORD-1354:4200"
+  },
+  {
+   "refund_id": "TB-0003",
+   "order_id": "ORD-1355",
+   "amount_cents": 9800,
+   "status": "settled",
+   "idem_key": "REQ-D03:ORD-1355:9800"
+  },
+  {
+   "refund_id": "TB-0004",
+   "order_id": "ORD-1356",
+   "amount_cents": 2400,
+   "status": "settled",
+   "idem_key": "REQ-D04:ORD-1356:2400"
+  },
+  {
+   "refund_id": "TB-0005",
+   "order_id": "ORD-1357",
+   "amount_cents": 12800,
+   "status": "settled",
+   "idem_key": "REQ-D05:ORD-1357:12800"
+  },
+  {
+   "refund_id": "TB-0006",
+   "order_id": "ORD-1358",
+   "amount_cents": 9800,
+   "status": "settled",
+   "idem_key": "REQ-D06:ORD-1358:9800"
+  },
+  {
+   "refund_id": "TB-0007",
+   "order_id": "ORD-1359",
+   "amount_cents": 2900,
+   "status": "settled",
+   "idem_key": "REQ-D07:ORD-1359:2900"
+  },
+  {
+   "refund_id": "TB-0009",
+   "order_id": "ORD-1361",
+   "amount_cents": 4200,
+   "status": "settled",
+   "idem_key": "REQ-D09:ORD-1361:4200"
+  },
+  {
+   "refund_id": "TB-0010",
+   "order_id": "ORD-1362",
+   "amount_cents": 2900,
+   "status": "settled",
+   "idem_key": "REQ-D10:ORD-1362:2900"
+  },
+  {
+   "refund_id": "TB-0011",
+   "order_id": "ORD-1363",
+   "amount_cents": 4200,
+   "status": "settled",
+   "idem_key": "REQ-D11:ORD-1363:4200"
+  },
+  {
+   "refund_id": "TB-0012",
+   "order_id": "ORD-1364",
+   "amount_cents": 12800,
+   "status": "settled",
+   "idem_key": "REQ-D12:ORD-1364:12800"
+  },
+  {
+   "refund_id": "TB-0013",
+   "order_id": "ORD-1365",
+   "amount_cents": 9800,
+   "status": "settled",
+   "idem_key": "REQ-D13:ORD-1365:9800"
+  },
+  {
+   "refund_id": "TB-0014",
+   "order_id": "ORD-1366",
+   "amount_cents": 2400,
+   "status": "settled",
+   "idem_key": "REQ-D14:ORD-1366:2400"
+  },
+  {
+   "refund_id": "TB-0015",
+   "order_id": "ORD-1367",
+   "amount_cents": 3800,
+   "status": "settled",
+   "idem_key": "REQ-D15:ORD-1367:3800"
+  },
+  {
+   "refund_id": "TB-0016",
+   "order_id": "ORD-1368",
+   "amount_cents": 6400,
+   "status": "settled",
+   "idem_key": "REQ-D16:ORD-1368:6400"
+  },
+  {
+   "refund_id": "TB-0017",
+   "order_id": "ORD-1369",
+   "amount_cents": 6400,
+   "status": "settled",
+   "idem_key": "REQ-D17:ORD-1369:6400"
+  },
+  {
+   "refund_id": "TB-0018",
+   "order_id": "ORD-1370",
+   "amount_cents": 2400,
+   "status": "settled",
+   "idem_key": "REQ-D18:ORD-1370:2400"
+  },
+  {
+   "refund_id": "TB-0019",
+   "order_id": "ORD-1371",
+   "amount_cents": 9800,
+   "status": "settled",
+   "idem_key": "REQ-D19:ORD-1371:9800"
+  },
+  {
+   "refund_id": "TB-0020",
+   "order_id": "ORD-1372",
+   "amount_cents": 12800,
+   "status": "settled",
+   "idem_key": "REQ-D20:ORD-1372:12800"
+  },
+  {
+   "refund_id": "TB-0021",
+   "order_id": "ORD-1373",
+   "amount_cents": 6400,
+   "status": "settled",
+   "idem_key": "REQ-D21:ORD-1373:6400"
+  },
+  {
+   "refund_id": "TB-0022",
+   "order_id": "ORD-1374",
+   "amount_cents": 2400,
+   "status": "settled",
+   "idem_key": "REQ-D22:ORD-1374:2400"
+  },
+  {
+   "refund_id": "TB-0023",
+   "order_id": "ORD-1375",
+   "amount_cents": 9800,
+   "status": "settled",
+   "idem_key": "REQ-D23:ORD-1375:9800"
+  },
+  {
+   "refund_id": "TB-0024",
+   "order_id": "ORD-1376",
+   "amount_cents": 2900,
+   "status": "settled",
+   "idem_key": "REQ-D24:ORD-1376:2900"
+  },
+  {
+   "refund_id": "TB-0025",
+   "order_id": "ORD-1377",
+   "amount_cents": 3800,
+   "status": "settled",
+   "idem_key": "REQ-D25:ORD-1377:3800"
+  },
+  {
+   "refund_id": "TB-0026",
+   "order_id": "ORD-1378",
+   "amount_cents": 9800,
+   "status": "settled",
+   "idem_key": "REQ-D26:ORD-1378:9800"
+  },
+  {
+   "refund_id": "TB-0027",
+   "order_id": "ORD-1379",
+   "amount_cents": 6400,
+   "status": "settled",
+   "idem_key": "REQ-D27:ORD-1379:6400"
+  },
+  {
+   "refund_id": "TB-0028",
+   "order_id": "ORD-1380",
+   "amount_cents": 6400,
+   "status": "settled",
+   "idem_key": "REQ-D28:ORD-1380:6400"
+  },
+  {
+   "refund_id": "TB-0029",
+   "order_id": "ORD-1381",
+   "amount_cents": 9800,
+   "status": "settled",
+   "idem_key": "REQ-D29:ORD-1381:9800"
+  },
+  {
+   "refund_id": "TB-0030",
+   "order_id": "ORD-1382",
+   "amount_cents": 4200,
+   "status": "settled",
+   "idem_key": "REQ-D30:ORD-1382:4200"
+  },
+  {
+   "refund_id": "TB-0031",
+   "order_id": "ORD-1375",
+   "amount_cents": 9800,
+   "status": "settled",
+   "idem_key": null
+  },
+  {
+   "refund_id": "TB-0032",
+   "order_id": "ORD-1383",
+   "amount_cents": 6400,
+   "status": "settled",
+   "idem_key": null
+  }
+ ],
+ "requests": [],
+ "faults": [],
+ "meta": {}
+}

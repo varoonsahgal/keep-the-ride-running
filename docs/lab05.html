@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" class="d2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 5 · Power Cut · Keep the Ride Running</title>
+<meta name="description" content="Keep the Ride Running: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
+<script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261225a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2310192B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214%22%20r%3D%228%22%20stroke%3D%22%23FFC845%22%2F%3E%3Cpath%20d%3D%22M16%206v16M8%2014h16M10.4%208.4l11.2%2011.2M21.6%208.4L10.4%2019.6%22%20stroke%3D%22%23FFC845%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16%2014l-5%2013M16%2014l5%2013M9%2027h14%22%20stroke%3D%22%23FF7A59%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22%23FF7A59%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%233DDCA0%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%236CC5FF%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%23A98BFF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="lab05" data-lab-minutes="70">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10192B"/><g fill="none" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="14" r="8" stroke="#FFC845"/><path d="M16 6v16M8 14h16M10.4 8.4l11.2 11.2M21.6 8.4L10.4 19.6" stroke="#FFC845" stroke-width="1" opacity=".7"/><path d="M16 14l-5 13M16 14l5 13M9 27h14" stroke="#FF7A59"/></g><g><circle cx="16" cy="6" r="2" fill="#FF7A59"/><circle cx="24" cy="14" r="2" fill="#3DDCA0"/><circle cx="8" cy="14" r="2" fill="#6CC5FF"/><circle cx="16" cy="22" r="2" fill="#A98BFF"/></g></svg><span class="brand-t">Keep the Ride Running<small>AI agents in production</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1"><span class="dot"></span>Day 1<span class="lbl-long"> · Soft Opening</span></a>
+      <a href="index.html#day2" class="daylink d2" aria-current="page"><span class="dot"></span>Day 2<span class="lbl-long"> · Peak Season</span></a>
+      <a href="index.html#day3" class="daylink d3"><span class="dot"></span>Day 3<span class="lbl-long"> · Fireworks Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Day 2 · Peak Season &nbsp;·&nbsp; Lab 5 of 12</p>
+    <h1>Power Cut</h1>
+    <p class="lede">Pip dies halfway through a refund. When it wakes up, it remembers nothing.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">70 min</span></span><span class="chip"><b>Level</b> <span class="cv">Basic Python, a little SQL</span></span><span class="chip"><b>You need</b> <span class="cv">Lab 4 finished, or your instructor&#39;s word: <code>python park.py catchup 5 WORD</code></span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">A service you can kill halfway through a refund and restart safely</span></span></div>
+  </div>
+  <button class="timer" type="button" data-min="70" title="Lab timer: click to start or pause, double-click to reset"><span class="timer-k">Lab timer</span><b>70:00</b><small>click to start</small></button>
+</div></section>
+<nav class="route" aria-label="All labs"><div class="route-in">
+    <div class="route-day d1"><span class="route-k">Day 1 · Soft Opening</span><div class="route-dots"><a href="lab01.html" data-lab="lab01" title="Lab 1 · The Smile Score"><b>1</b><span>The Smile Score</span></a><a href="lab02.html" data-lab="lab02" title="Lab 2 · Follow the Ticket"><b>2</b><span>Follow the Ticket</span></a><a href="lab03.html" data-lab="lab03" title="Lab 3 · The Double Refund"><b>3</b><span>The Double Refund</span></a><a href="lab04.html" data-lab="lab04" title="Lab 4 · When the Ride Stops"><b>4</b><span>When the Ride Stops</span></a></div></div>
+    <div class="route-day d2"><span class="route-k">Day 2 · Peak Season</span><div class="route-dots"><a href="lab05.html" data-lab="lab05" title="Lab 5 · Power Cut" aria-current="page"><b>5</b><span>Power Cut</span></a><a href="lab06.html" data-lab="lab06" title="Lab 6 · Approved Yesterday, Changed Today"><b>6</b><span>Approved Yesterday, Changed Today</span></a><a href="lab07.html" data-lab="lab07" title="Lab 7 · The Note That Gives Orders"><b>7</b><span>The Note That Gives Orders</span></a><a href="lab08.html" data-lab="lab08" title="Lab 8 · The Runaway Queue"><b>8</b><span>The Runaway Queue</span></a></div></div>
+    <div class="route-day d3"><span class="route-k">Day 3 · Fireworks Night</span><div class="route-dots"><a href="lab09.html" data-lab="lab09" title="Lab 9 · Sandbags First"><b>9</b><span>Sandbags First</span></a><a href="lab10.html" data-lab="lab10" title="Lab 10 · Count the Till"><b>10</b><span>Count the Till</span></a><a href="lab11.html" data-lab="lab11" title="Lab 11 · Radio Check"><b>11</b><span>Radio Check</span></a><a href="lab12.html" data-lab="lab12" title="Lab 12 · Fireworks Night"><b>12</b><span>Fireworks Night</span></a></div></div>
+  </div></nav>
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#part-1-pull-the-plug">Part 1 · Pull the plug</a></li><li><a href="#part-2-write-it-down-first">Part 2 · Write it down first</a></li><li><a href="#part-3-pick-up-where-you-left-off">Part 3 · Pick up where you left off</a></li><li><a href="#on-your-own">On your own</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details><aside class="story"><span class="story-k">📻 On the radio: Dex Okafor · platform lead</span><p>&quot;Peak season, nine o&#39;clock, and someone plugged a popcorn machine into the wrong socket. The desk went dark for a second. When it came back, Pip picked up the same guest and paid her again. A different amount this time. I would like to stop being afraid of popcorn.&quot;</p>
+</aside>
+<div class="callout overview"><div class="ico">🧭</div><div><span class="box-lbl">Overview</span><p>You kill Pip at the worst moment, watch it pay twice, and move its memory from the process to the database.</p>
+<p class="ov-learn"><b>New ideas, each taught in the step that uses it:</b><span>process memory</span><span>durable state</span><span>write-ahead record</span><span>state machine</span><span>resume</span></p>
+</div></div>
+<h2 id="part-1-pull-the-plug">Part 1 · Pull the plug</h2>
+<h3 class="step" id="step-1-1">1.1 · Cut the power<span class="mins" data-step-minutes="4">4 min</span></h3>
+<p>New day: in your first window, run <code>python park.py start</code> again and leave it open. Use the second window for everything else.</p>
+<pre><code>python park.py run powercut
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>*** POWER CUT: the desk process just died ***</code>, and no table of guests.</p>
+<p class="why"><strong>Why:</strong> this is a real crash. Pip runs in its own process, and that process was killed just after TokenBooth took the money and before Pip heard back.</p>
+<h3 class="step" id="step-1-2">1.2 · Look at what survived<span class="mins" data-step-minutes="5">5 min</span></h3>
+<pre><code>python park.py ledger
+python park.py ops
+</code></pre>
+<p class="see"><strong>You should see:</strong> one payment of $64.00 for <code>ORD-1063</code> in the ledger. The operations list is empty.</p>
+<p class="why"><strong>Why:</strong> TokenBooth knows about the refund. We don&#39;t. Everything Pip knew was in its memory, and that memory is gone.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Process memory and durable state</span><p><strong>Process memory</strong> is the variables of a running program. It disappears when the program stops. <strong>Durable state</strong> is written somewhere that outlives the program, such as a database. A waiter who keeps orders in their head is quick, until they go home sick. A waiter who writes them down can be replaced mid-shift.</p>
+</div></div>
+<div class="callout predict"><div class="ico">🎟️</div><div><span class="box-lbl">Predict first</span><p>You are about to restart Pip. You added an idempotency key on Day 1. Will the guest be paid twice? Decide, and say why.</p>
+</div></div>
+<h3 class="step" id="step-1-3">1.3 · Turn it back on<span class="mins" data-step-minutes="6">6 min</span></h3>
+<pre><code>python park.py work
+python park.py ledger ORD-1063
+python park.py chat REQ-501
+</code></pre>
+<p class="see"><strong>You should see:</strong> two payments for the same guest, with different amounts and different keys.</p>
+<pre><code>  TB-0001  ORD-1063  $64.00  settled  REQ-501:ORD-1063:6400
+  TB-0002  ORD-1063  $48.00  settled  REQ-501:ORD-1063:4800
+</code></pre>
+<p><strong>Only one payment?</strong> Then your key leaves the amount out, and TokenBooth returned the first receipt. Read the chat: Pip promises $48.00, and the ledger says $64.00. The cause is the same.</p>
+<p class="why"><strong>Why:</strong> Pip read the message again and asked the model again. This time the model chose $48.00. A new amount made a new key, and a new key is a new refund.</p>
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>localhost:8790 · Control Room</em></div><img src="images/shots/lab05-before.webp" alt="The Control Room showing two ledger rows for order ORD-1063, 64 dollars and 48 dollars" loading="lazy"><figcaption>$112 paid, $64 owed. The box called Our operations is empty: nothing was written down.</figcaption></figure>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">The idempotency key was there. Why did it not help?</p><ol class="opts"><li><button type="button" data-ok="0">TokenBooth forgot the key during the power cut</button><div class="fb" hidden>TokenBooth was never down. Its ledger has both keys.</div></li><li><button type="button" data-ok="0">The key was random</button><div class="fb" hidden>It was built from the request, the order and the amount, as it should be.</div></li><li><button type="button" data-ok="1">The model was asked again, gave a different amount, and that made a different key</button><div class="fb" hidden>Right. A key protects one decision. After the restart there were two decisions (step 1.3).</div></li></ol></div></section>
+<h2 id="part-2-write-it-down-first">Part 2 · Write it down first</h2>
+<figure class="diagram"><img src="images/diagrams/lab05-write-first.svg" alt="A timeline with four crash points: before the record, after the record, after the payment and after the text message" loading="lazy"><figcaption>Four moments to lose power. After a restart, the record is all you have.</figcaption></figure>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Operation, and writing ahead</span><p>An <strong>operation</strong> is our own record of one refund: which request, which order, how much, and how far it got. <strong>Writing ahead</strong> means you store the intention before you act on it. A surgeon marks the right knee before the operation, not after. If you only write after paying, a crash in between leaves money moved and no trace on our side.</p>
+</div></div>
+<h3 class="step" id="step-2-1">2.1 · Store the operation<span class="mins" data-step-minutes="14">14 min</span></h3>
+<p>Open <code>service/operations.py</code>. <code>begin</code> builds a dictionary and keeps it in <code>ctx.memory</code>. Change it to use the <code>operations</code> table.</p>
+<p>Here is the pattern, on a table that doesn&#39;t exist:</p>
+<pre><code class="language-python">ctx.db.execute(&quot;INSERT INTO rides(name, seats) VALUES(?, ?)&quot;, (&quot;Comet&quot;, 24))
+row = ctx.db.execute(&quot;SELECT * FROM rides WHERE name = ?&quot;, (&quot;Comet&quot;,)).fetchone()
+</code></pre>
+<p>The columns of <code>operations</code> are <code>op_id</code>, <code>request_id</code>, <code>order_id</code>, <code>guest_id</code>, <code>amount_cents</code>, <code>state</code>, <code>refund_id</code>, <code>release</code>, <code>notified</code>, <code>created</code> and <code>updated</code>. The database allows only <strong>one row per request and order</strong>.</p>
+<p>That last fact is your tool. <code>begin</code> must:</p>
+<ol>
+<li>Insert a row with state <code>proposed</code>. If a row for this request and order already exists, leave it alone. SQLite has words for that: <code>INSERT OR IGNORE INTO ...</code>.</li>
+<li>Read back the row for this request and order, and return it as a dictionary: <code>dict(row)</code>.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> two checks turn to <code>PASS</code> in <code>python park.py check 5</code>: <code>The record exists before the money moves</code> and <code>Asking twice returns the first operation, first amount</code>.</p>
+<p class="why"><strong>Why:</strong> the second time Pip asks, it gets the first answer back. The model may change its mind. The record does not.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>The dictionary that <code>begin</code> builds today holds almost every value your <code>INSERT</code> needs. <code>ctx.clock.now()</code> gives you <code>created</code> and <code>updated</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>After the insert there may be an older row with a different amount. Compare what you return: the values you were given, or the values in the table.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p><code>SELECT</code> by <code>request_id</code> and <code>order_id</code>. Don&#39;t select by the <code>op_id</code> you just made up: if the insert was ignored, that id is not in the table.</p>
+</div></details>
+
+<h3 class="step" id="step-2-2">2.2 · Move it through its states<span class="mins" data-step-minutes="8">8 min</span></h3>
+<p><code>advance(ctx, op, state, **fields)</code> changes a dictionary. Make it update the table and return the fresh row. <code>fields</code> may contain <code>refund_id</code> and <code>notified</code>. Leave a column alone when its field is not given. <code>COALESCE(?, refund_id)</code> does that: it takes the first value that isn&#39;t empty.</p>
+<p class="see"><strong>You should see:</strong> after <code>python park.py run powercut</code>, the command <code>python park.py ops</code> lists one operation in state <code>executing</code>.</p>
+<pre><code>  operation  request  order     amount  state      release  texted
+  OP-31e927  REQ-501  ORD-1063  $64.00  executing  1.4      no
+</code></pre>
+<p>Your operation id will be different.</p>
+<p class="why"><strong>Why:</strong> the process is dead, and the desk still knows that a refund of $64.00 was under way.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · State machine</span><p>An operation moves through a fixed set of states: <code>proposed</code>, sometimes <code>awaiting_approval</code>, then <code>executing</code>, then <code>settled</code>, <code>uncertain</code> or <code>failed</code>. A list of allowed states and moves is a <strong>state machine</strong>. It turns &quot;what was Pip doing?&quot; into one word you can look up.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Why is the state set to executing before the call to TokenBooth, and not after?</p><ol class="opts"><li><button type="button" data-ok="0">Because the call is slow</button><div class="fb" hidden>Speed doesn&#39;t decide the order.</div></li><li><button type="button" data-ok="1">If the process dies during the call, executing tells us that money may have moved</button><div class="fb" hidden>Right. Written after the call, that warning would be lost in the crash (step 2.2).</div></li><li><button type="button" data-ok="0">TokenBooth reads our state</button><div class="fb" hidden>It has no access to our database.</div></li></ol></div></section>
+<h2 id="part-3-pick-up-where-you-left-off">Part 3 · Pick up where you left off</h2>
+<h3 class="step" id="step-3-1">3.1 · Find the unfinished work<span class="mins" data-step-minutes="8">8 min</span></h3>
+<p>When Pip starts, <code>desk.work</code> first asks <code>operations.unfinished(ctx)</code> for a list. Today it gets an empty one. Return every operation that still needs something.</p>
+<p>Two kinds need something:</p>
+<ul>
+<li>Operations that have not reached an end state. <code>FINISHED</code> at the top of the file lists the end states.</li>
+<li>Operations that are <code>settled</code>, where the guest has not been told yet: <code>notified = 0</code>.</li>
+</ul>
+<p class="see"><strong>You should see:</strong> <code>Power cut before the text message: guest hears once</code> turns to <code>PASS</code>.</p>
+<p class="why"><strong>Why:</strong> the restart does not need to know what went wrong. It asks the table what is still open and carries on from there.</p>
+<h3 class="step" id="step-3-2">3.2 · Don&#39;t start over<span class="mins" data-step-minutes="3">3 min</span></h3>
+<p>One gap is left. A refund that waits for Marisol&#39;s yes is unfinished, and so is the guest&#39;s message. After a restart, Pip would read that message again and ask the model again.</p>
+<p><code>for_request(ctx, request_id)</code> tells the desk that a message already has a stored operation. Return that operation, or <code>None</code>.</p>
+<p class="see"><strong>You should see:</strong> the last red line turns to <code>PASS</code>: <code>Restart while Marisol thinks: the model is not asked again</code>.</p>
+<p class="why"><strong>Why:</strong> when an operation exists, the model has already decided. Asking it again would invite a second opinion about money.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Resume, don&#39;t re-ask</span><p>To <strong>resume</strong> is to continue from the last stored step. The model&#39;s answers are not repeatable, so treat each one as a decision: ask once, store it, and act on the stored copy. The model is for deciding. The record is for remembering.</p>
+</div></div>
+<h3 class="step" id="step-3-3">3.3 · Cut the power again<span class="mins" data-step-minutes="7">7 min</span></h3>
+<pre><code>python park.py run powercut
+python park.py ops
+python park.py work
+python park.py ledger
+python park.py trace REQ-501
+</code></pre>
+<p class="see"><strong>You should see:</strong> one payment for each of the three guests. <code>REQ-501</code> now says <code>texted</code>: she got a text message in place of a chat reply. Her trace ends with a <code>resume</code> step.</p>
+<p class="why"><strong>Why:</strong> the restart called TokenBooth a second time with the same key. TokenBooth returned the first receipt. Your Day 1 key and today&#39;s record each do half of the job.</p>
+<h3 class="step" id="step-3-4">3.4 · Inspection<span class="mins" data-step-minutes="3">3 min</span></h3>
+<pre><code>python park.py check 5
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>6 of 6 passed. Sticker earned.</code></p>
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>You can now kill Pip at any moment. The record says how far it got, the key makes asking again harmless, and nobody consults the model twice about the same money.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">The process dies right after TokenBooth pays. On restart, what stops a second payment?</p><ol class="opts"><li><button type="button" data-ok="0">The operation is marked settled</button><div class="fb" hidden>It is still executing. The crash came before that update.</div></li><li><button type="button" data-ok="0">The model remembers the first refund</button><div class="fb" hidden>The model remembers nothing between runs.</div></li><li><button type="button" data-ok="1">The stored amount produces the same key, and TokenBooth recognises it</button><div class="fb" hidden>Right. The record keeps the decision. The key makes repeating it harmless (step 3.3).</div></li></ol></div></section>
+<div class="callout atwork"><div class="ico">🛠️</div><div><span class="box-lbl">At your work</span><p>Agent frameworks can save progress for you: LangGraph calls it a checkpoint, Temporal calls it durable execution. Read the small print. When a LangGraph step resumes after a pause for a human, &quot;any code that ran before the interrupt will execute again&quot;. Saving progress tells you where you were. It does not make the last step safe to repeat. That part is still your key. (<a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph docs</a>)</p>
+</div></div>
+<h2 id="on-your-own">On your own</h2>
+<h3 class="step">Pick a challenge, then take the quiz<span class="mins" data-step-minutes="12">12 min</span></h3>
+<h3 class="challenge-h">Challenge A · Think: the popcorn machine strikes four times</h3>
+<p>The power can fail at four moments in <code>execute</code> (in <code>service/tools.py</code>). For each one, name the state in the table after the crash, and what the restart does.</p>
+<ol>
+<li>Before <code>begin</code> writes the row.</li>
+<li>After the row is written, before the state is <code>executing</code>.</li>
+<li>After TokenBooth pays, before the state is <code>settled</code>.</li>
+<li>After the text is sent, before <code>notified</code> is saved.</li>
+</ol>
+<p>One of the four still has a small flaw. Which one?</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Read <code>execute</code> from top to bottom. Each <code>advance</code> is a line where the story is safe on disk.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>TokenBooth recognises a repeated key. Does the outbox?</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Think about what the guest sees twice. Then ask how much it hurts.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<table>
+<thead>
+<tr>
+<th>Crash</th>
+<th>State in the table</th>
+<th>On restart</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>no row</td>
+<td>The message is handled from the start. Nothing had happened yet.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>proposed</code></td>
+<td>The refund is paid for the first time.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>executing</code></td>
+<td>Same key, same receipt, no second payment.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>settled</code>, <code>notified = 0</code></td>
+<td>The text is sent <strong>again</strong>.</td>
+</tr>
+</tbody></table>
+<p>Number 4 is the flaw: the guest gets two texts. There is always a gap between doing something and writing down that you did it. For money you close it with a key. For a text message, two is better than none, so we accept it. Decide this on purpose for every action your agent takes.</p>
+</div></details>
+
+<h3 class="challenge-h">Challenge B · Build: who is stuck?</h3>
+<p>Dex wants a list of refunds where money may have moved and nobody has confirmed it for a while. Write <code>stuck(ctx, older_than_s)</code> in <code>service/operations.py</code>. It returns operations in state <code>executing</code> or <code>uncertain</code> whose <code>updated</code> time is more than that many seconds ago. Save this as <code>mine.py</code>:</p>
+<pre><code class="language-python">from park import world
+from grove.ctx import Ctx
+from service import operations
+
+for op in operations.stuck(Ctx(world()), 600):
+    print(op[&quot;op_id&quot;], op[&quot;request_id&quot;], op[&quot;state&quot;])
+</code></pre>
+<p class="expected"><strong>Expected:</strong> run <code>powercut</code>, then <code>mine.py</code>: nothing. Then <code>python park.py clock 1</code> and <code>mine.py</code> again: one line for <code>REQ-501</code>. After <code>python park.py work</code>: nothing again.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p><code>advance</code> sets <code>updated</code> on every move. Your query compares it with the time now.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Now minus <code>updated</code>, against <code>older_than_s</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>SQLite can do the subtraction. Pass the time now as a parameter: <code>? - updated &gt; ?</code>.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<pre><code class="language-python">def stuck(ctx, older_than_s):
+    return [dict(r) for r in ctx.db.execute(
+        &quot;SELECT * FROM operations WHERE state IN (&#39;executing&#39;,&#39;uncertain&#39;) AND ? - updated &gt; ?&quot;,
+        (ctx.clock.now(), older_than_s))]
+</code></pre>
+<p>This is a good first dashboard for any agent that acts. It lists the work that started and never reported back. A healthy service shows an empty list.</p>
+</div></details>
+
+<h2 id="quiz">Quiz</h2>
+<section class="quiz"><div class="quiz-h"><span class="qc-k">Quiz · 4 questions</span><span class="quiz-score" aria-live="polite"></span></div><div class="qq" data-n="1"><p class="q" data-n="1">Your agent books a flight, then a hotel, then a car. The process dies after the hotel. What must the restart know?</p><ol class="opts"><li><button type="button" data-ok="0">The full chat, so the model can work it out</button><div class="fb" hidden>The model may decide differently the second time (step 1.3).</div></li><li><button type="button" data-ok="1">Which bookings were started, with what details and what key</button><div class="fb" hidden>Right. Then it can check the hotel, and carry on with the car.</div></li><li><button type="button" data-ok="0">The time of the crash</button><div class="fb" hidden>Useful for the report, useless for the traveller.</div></li><li><button type="button" data-ok="0">Nothing, it should begin again</button><div class="fb" hidden>That is a second flight and a second hotel.</div></li></ol></div><div class="qq" data-n="2"><p class="q" data-n="2">Which order is right for an action that costs money?</p><ol class="opts"><li><button type="button" data-ok="0">Pay, then write the record</button><div class="fb" hidden>A crash in between leaves a payment nobody knows about.</div></li><li><button type="button" data-ok="1">Write the intention, pay, write the result</button><div class="fb" hidden>Right. Every crash leaves a note (Part 2).</div></li><li><button type="button" data-ok="0">Write the result, pay</button><div class="fb" hidden>A crash in between leaves a record of a payment that never happened.</div></li><li><button type="button" data-ok="0">Pay, and let the nightly report find it</button><div class="fb" hidden>The guest will find it first.</div></li></ol></div><div class="qq" data-n="3"><p class="q" data-n="3">After a restart, should the model be asked again what to do with an open refund?</p><ol class="opts"><li><button type="button" data-ok="0">Yes, the situation may have changed</button><div class="fb" hidden>If the refund should change, a person changes the record. The model&#39;s mood should not.</div></li><li><button type="button" data-ok="0">Yes, models improve over time</button><div class="fb" hidden>Not between 09:00 and 09:01.</div></li><li><button type="button" data-ok="1">No, act on the stored decision</button><div class="fb" hidden>Right. Ask once, store it, use the stored copy (step 3.2).</div></li><li><button type="button" data-ok="0">Only when the amount is small</button><div class="fb" hidden>The size doesn&#39;t change the logic.</div></li></ol></div><div class="qq" data-n="4"><p class="q" data-n="4">A framework promises that your agent &quot;resumes from the last checkpoint&quot;. What do you still have to check?</p><ol class="opts"><li><button type="button" data-ok="0">Whether the checkpoint is large enough</button><div class="fb" hidden>Size is rarely the trouble.</div></li><li><button type="button" data-ok="0">Whether the framework is popular</button><div class="fb" hidden>Popular tools have the same gap.</div></li><li><button type="button" data-ok="1">Whether the step that was running can be repeated safely</button><div class="fb" hidden>Right. The last step may run twice. Your key decides if that hurts.</div></li><li><button type="button" data-ok="0">Nothing, that is the whole point of a framework</button><div class="fb" hidden>It saves progress. It can&#39;t see inside your payment company.</div></li></ol></div></section>
+<h2 id="key-takeaways">Key takeaways</h2>
+<div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
+<ul>
+<li><strong>Trust the record, not the memory.</strong> Memory dies with the process.</li>
+<li><strong>Write the intention first.</strong> Then every crash leaves a note.</li>
+<li><strong>Ask the model once.</strong> Store its answer and act on the stored copy.</li>
+<li><strong>Record plus key.</strong> One keeps the decision, the other makes repeating it harmless.</li>
+<li><strong>Look for stuck work.</strong> Started and never confirmed is the most honest dashboard you can build.</li>
+</ul>
+</div></div>
+<p><strong>Next:</strong> Lab 6 · Approved Yesterday, Changed Today. The record survives now. But who may change it after Marisol says yes?</p>
+
+<div class="pager">
+  <a href="lab04.html"><small>Previous</small>← Lab 4 · When the Ride Stops</a>
+  <a href="lab06.html" class="next"><small>Next</small>Lab 6 · Approved Yesterday, Changed Today →</a>
+</div>
+</main>
+<footer><span><b>Keep the Ride Running</b> · Gravity Grove, TokenBooth, their people and their guests are fictional, created for training.</span><span>Pip is a scripted stand-in for a language model, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261225a"></script>
+</body>
+</html>

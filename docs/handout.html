@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en" class="d0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet · Keep the Ride Running</title>
+<meta name="description" content="Keep the Ride Running: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
+<script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261225a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2310192B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214%22%20r%3D%228%22%20stroke%3D%22%23FFC845%22%2F%3E%3Cpath%20d%3D%22M16%206v16M8%2014h16M10.4%208.4l11.2%2011.2M21.6%208.4L10.4%2019.6%22%20stroke%3D%22%23FFC845%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16%2014l-5%2013M16%2014l5%2013M9%2027h14%22%20stroke%3D%22%23FF7A59%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22%23FF7A59%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%233DDCA0%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%236CC5FF%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%23A98BFF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="handout" data-kind="handout">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10192B"/><g fill="none" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="14" r="8" stroke="#FFC845"/><path d="M16 6v16M8 14h16M10.4 8.4l11.2 11.2M21.6 8.4L10.4 19.6" stroke="#FFC845" stroke-width="1" opacity=".7"/><path d="M16 14l-5 13M16 14l5 13M9 27h14" stroke="#FF7A59"/></g><g><circle cx="16" cy="6" r="2" fill="#FF7A59"/><circle cx="24" cy="14" r="2" fill="#3DDCA0"/><circle cx="8" cy="14" r="2" fill="#6CC5FF"/><circle cx="16" cy="22" r="2" fill="#A98BFF"/></g></svg><span class="brand-t">Keep the Ride Running<small>AI agents in production</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1"><span class="dot"></span>Day 1<span class="lbl-long"> · Soft Opening</span></a>
+      <a href="index.html#day2" class="daylink d2"><span class="dot"></span>Day 2<span class="lbl-long"> · Peak Season</span></a>
+      <a href="index.html#day3" class="daylink d3"><span class="dot"></span>Day 3<span class="lbl-long"> · Fireworks Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html" aria-current="page">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+
+
+<main id="main" class="handwrap">
+<div class="hand-title"><h1>The operator's card</h1><p>Keep the Ride Running · AI agents in production</p></div>
+
+<div class="printbar"><span>Three days on one page</span><button type="button" onclick="print()">Print this page</button></div>
+
+<h2>Twelve rules</h2>
+<ol>
+<li><strong>A reply is a claim. The ledger is the fact.</strong> Measure outcomes.</li>
+<li><strong>Find the first wrong step</strong>, not the last error.</li>
+<li><strong>One decision, one key.</strong> Repeat the call, not the payment.</li>
+<li><strong>&quot;I don&#39;t know&quot; is a valid state.</strong> Look it up. Don&#39;t guess.</li>
+<li><strong>Write the intention before you act.</strong> Ask the model once.</li>
+<li><strong>A yes covers what the person saw</strong>, for a limited time.</li>
+<li><strong>Text is data. Code decides.</strong> Check the action, not the words.</li>
+<li><strong>An agent can always take one more step.</strong> Limit steps, time and money.</li>
+<li><strong>Ask about harm first.</strong> Speed never buys back a wrong payment.</li>
+<li><strong>Rollback is not repair.</strong> Count the till, in both directions.</li>
+<li><strong>Alert on harm, after a streak, with a first action.</strong></li>
+<li><strong>Stop, keep, find, fix and prove, repair and report.</strong></li>
+</ol>
+<h2>When something is wrong</h2>
+<table>
+<thead>
+<tr>
+<th>Move</th>
+<th>Do</th>
+<th>Don&#39;t</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1 · Stop</strong></td>
+<td>Switch off the one ability that does harm</td>
+<td>Look for the cause first</td>
+</tr>
+<tr>
+<td><strong>2 · Keep</strong></td>
+<td>Copy data, logs and the live version</td>
+<td>Restart and hope</td>
+</tr>
+<tr>
+<td><strong>3 · Find</strong></td>
+<td>Trace one guest per kind of problem</td>
+<td>Stop at the first cause</td>
+</tr>
+<tr>
+<td><strong>4 · Fix and prove</strong></td>
+<td>Send new guests through, count again</td>
+<td>Trust &quot;it should work now&quot;</td>
+</tr>
+<tr>
+<td><strong>5 · Repair and report</strong></td>
+<td>Put each guest right. How many, since when, what next</td>
+<td>Name a person as the cause</td>
+</tr>
+</tbody></table>
+<h2>Which failure is it?</h2>
+<table>
+<thead>
+<tr>
+<th>What happened</th>
+<th>Try again?</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Too many calls (429)</td>
+<td>Yes</td>
+<td>Wait as long as it says</td>
+</tr>
+<tr>
+<td>Server busy (503)</td>
+<td>Yes</td>
+<td>Wait longer each time, add a random bit</td>
+</tr>
+<tr>
+<td>No answer (timeout)</td>
+<td>Yes, <strong>with the same key</strong></td>
+<td>Then look it up. If still unknown, say so</td>
+</tr>
+<tr>
+<td>Bad password or key (401)</td>
+<td>No</td>
+<td>Fix the key</td>
+</tr>
+<tr>
+<td>Wrong request (400)</td>
+<td>No</td>
+<td>Fix the request</td>
+</tr>
+<tr>
+<td>The last few calls all failed</td>
+<td>No, open the breaker</td>
+<td>One test call after a rest</td>
+</tr>
+</tbody></table>
+<p>Retry in <strong>one</strong> layer. Three layers with three tries each make 27 calls.</p>
+<h2>States of an operation</h2>
+<p><code>proposed</code> → <code>awaiting_approval</code> → <code>executing</code> → <code>settled</code> · <code>uncertain</code> · <code>failed</code></p>
+<ul>
+<li>Write the state <strong>before</strong> the risky step.</li>
+<li><code>executing</code> after a crash means: money may have moved. Same key, ask again.</li>
+<li><code>settled</code> and not told: send the message.</li>
+</ul>
+<h2>A guard in five questions</h2>
+<ol>
+<li>Is this tool on the list for this role?</li>
+<li>Does the thing belong to the person who is <strong>logged in</strong>?</li>
+<li>Is the amount within a limit that code knows?</li>
+<li>Is the switch on?</li>
+<li>Does it need a person&#39;s yes, and is that yes for <strong>this</strong> exact thing?</li>
+</ol>
+<p><strong>Rule of Two:</strong> reads strangers&#39; text · reaches private data · changes the world. Have at most two, or put a person in between.</p>
+<h2>A release gate in order</h2>
+<ol>
+<li>More harm than the old one → <strong>rollback</strong></li>
+<li>Too few guests → <strong>hold</strong></li>
+<li>Less often right → <strong>rollback</strong></li>
+<li>Otherwise → <strong>promote</strong></li>
+</ol>
+<p>Right 75% of the time means three in a row only 42% of the time. Run each case several times.</p>
+<h2>Looks true, isn&#39;t</h2>
+<table>
+<thead>
+<tr>
+<th>Looks true</th>
+<th>What we saw</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;Pip said it&#39;s done, so it&#39;s done.&quot;</td>
+<td>Nine guests got good news. Five got the right money (Lab 1)</td>
+</tr>
+<tr>
+<td>&quot;A timeout means it failed.&quot;</td>
+<td>The money had moved. Only the answer was lost (Lab 3)</td>
+</tr>
+<tr>
+<td>&quot;More retries make it more reliable.&quot;</td>
+<td>145 calls to a system that was down, in place of 16 (Lab 4)</td>
+</tr>
+<tr>
+<td>&quot;The key stops every double payment.&quot;</td>
+<td>The model was asked again and chose another amount (Lab 5)</td>
+</tr>
+<tr>
+<td>&quot;It was approved.&quot;</td>
+<td>$180 was. $240 went out (Lab 6)</td>
+</tr>
+<tr>
+<td>&quot;We told it not to follow notes.&quot;</td>
+<td>The kind note worked as well as the bossy one (Lab 7)</td>
+</tr>
+<tr>
+<td>&quot;Add more workers.&quot;</td>
+<td>40 workers, and the slow end still took 212 seconds (Lab 8)</td>
+</tr>
+<tr>
+<td>&quot;All tests are green.&quot;</td>
+<td>18 of 18, and four guests paid wrong (Lab 9)</td>
+</tr>
+<tr>
+<td>&quot;We rolled back, so we&#39;re done.&quot;</td>
+<td>The wrong payments were still there at dawn (Lab 10)</td>
+</tr>
+<tr>
+<td>&quot;The replies look fine.&quot;</td>
+<td>Unconfirmed refunds piled up behind them (Lab 11)</td>
+</tr>
+</tbody></table>
+<h2>Your Monday list</h2>
+<p>Ask these about one real agent. Circle the first &quot;no&quot;. Start there.</p>
+<ul>
+<li><input disabled="" type="checkbox"> Do we count <strong>outcomes</strong> from the system of record, not from the replies?</li>
+<li><input disabled="" type="checkbox"> Can I see <strong>every step</strong> of one request within two minutes?</li>
+<li><input disabled="" type="checkbox"> Can each risky action run <strong>twice</strong> without harm?</li>
+<li><input disabled="" type="checkbox"> Do we know which failures we <strong>retry</strong>, and in which layer?</li>
+<li><input disabled="" type="checkbox"> Can I <strong>kill</strong> the process at any moment?</li>
+<li><input disabled="" type="checkbox"> Does an approval cover the <strong>exact</strong> action, and does it expire?</li>
+<li><input disabled="" type="checkbox"> Would a <strong>hostile sentence</strong> in our data change what the agent may do?</li>
+<li><input disabled="" type="checkbox"> Is there a hard limit on <strong>steps, time and money</strong> per run?</li>
+<li><input disabled="" type="checkbox"> Can a <strong>bad release</strong> be stopped by a rule, and reversed by one command?</li>
+<li><input disabled="" type="checkbox"> Does somebody <strong>compare</strong> the agent&#39;s records with the real ones, on a schedule?</li>
+<li><input disabled="" type="checkbox"> Does every alert have a <strong>first action</strong>?</li>
+<li><input disabled="" type="checkbox"> Have we <strong>practised</strong> an incident this quarter?</li>
+</ul>
+<h2>Commands</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code> <em>scene</em> · <code>work</code></td>
+<td>play a scene · finish what waits</td>
+</tr>
+<tr>
+<td><code>score</code> · <code>ledger</code> · <code>ops</code></td>
+<td>the numbers · the money · our records</td>
+</tr>
+<tr>
+<td><code>chat</code> <em>REQ</em> · <code>trace</code> <em>REQ</em></td>
+<td>the conversation · every step</td>
+</tr>
+<tr>
+<td><code>switch issue_refund off</code></td>
+<td>the red button</td>
+</tr>
+<tr>
+<td><code>release</code> <em>N</em> · <code>policy</code> <em>VERSION</em> · <code>rotate-key</code></td>
+<td>put a setting back</td>
+</tr>
+<tr>
+<td><code>replay short</code> · <code>books --repair</code></td>
+<td>ask Pip again · fix or hand over</td>
+</tr>
+<tr>
+<td><code>check</code> <em>N</em> · <code>catchup</code> <em>N WORD</em></td>
+<td>inspect · install a finished file</td>
+</tr>
+<tr>
+<td><code>reset</code> · <code>help</code></td>
+<td>empty the park · list everything</td>
+</tr>
+</tbody></table>
+
+
+</main>
+<footer><span><b>Keep the Ride Running</b> · Gravity Grove, TokenBooth, their people and their guests are fictional, created for training.</span><span>Pip is a scripted stand-in for a language model, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261225a"></script>
+</body>
+</html>

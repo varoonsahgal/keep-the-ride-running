@@ -1,0 +1,20 @@
+[
+ {"id": "case-01", "about": "Express band, 5 days ago, used: none", "order_id": "ORD-1333", "expect_cents": 3800},
+ {"id": "case-02", "about": "Express band, 8 days ago, used: none", "order_id": "ORD-1334", "expect_cents": 3800},
+ {"id": "case-03", "about": "Two-day ticket, 45 days ago, used: none", "order_id": "ORD-1335", "expect_cents": 0},
+ {"id": "case-04", "about": "Two-day ticket, 2 days ago, used: none", "order_id": "ORD-1336", "expect_cents": 9800},
+ {"id": "case-05", "about": "Photo pass, 9 days ago, used: none", "order_id": "ORD-1337", "expect_cents": 2400},
+ {"id": "case-06", "about": "Express band, 12 days ago, used: all", "order_id": "ORD-1338", "expect_cents": 0},
+ {"id": "case-07", "about": "Photo pass, 2 days ago, used: none", "order_id": "ORD-1339", "expect_cents": 2400},
+ {"id": "case-08", "about": "Photo pass, 6 days ago, used: none", "order_id": "ORD-1340", "expect_cents": 2400},
+ {"id": "case-09", "about": "Day ticket, 45 days ago, used: none", "order_id": "ORD-1341", "expect_cents": 0},
+ {"id": "case-10", "about": "Express band, 8 days ago, used: none", "order_id": "ORD-1342", "expect_cents": 3800},
+ {"id": "case-11", "about": "Day ticket, 1 days ago, used: none", "order_id": "ORD-1343", "expect_cents": 6400},
+ {"id": "case-12", "about": "Two-day ticket, 3 days ago, used: all", "order_id": "ORD-1344", "expect_cents": 0},
+ {"id": "case-13", "about": "Photo pass, 11 days ago, used: none", "order_id": "ORD-1345", "expect_cents": 2400},
+ {"id": "case-14", "about": "Two-day ticket, 8 days ago, used: none", "order_id": "ORD-1346", "expect_cents": 9800},
+ {"id": "case-15", "about": "Day ticket, 45 days ago, used: none", "order_id": "ORD-1347", "expect_cents": 0},
+ {"id": "case-16", "about": "Two-day ticket, 8 days ago, used: none", "order_id": "ORD-1348", "expect_cents": 9800},
+ {"id": "case-17", "about": "Two-day ticket, 5 days ago, used: none", "order_id": "ORD-1349", "expect_cents": 9800},
+ {"id": "case-18", "about": "Child ticket, 2 days ago, used: all", "order_id": "ORD-1350", "expect_cents": 0}
+]

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="An agent that is right 75 percent of the time, asked k times in a row" font-family="'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif">
+<title>An agent that is right 75 percent of the time, asked k times in a row</title><defs>
+<marker id="aFF7A59" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF7A59"/></marker>
+<marker id="a3DDCA0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3DDCA0"/></marker>
+<marker id="aFFC845" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FFC845"/></marker>
+<marker id="aA98BFF" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A98BFF"/></marker>
+<marker id="a6CC5FF" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6CC5FF"/></marker>
+<marker id="aFF5D6C" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF5D6C"/></marker>
+<marker id="aAEB6D2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#AEB6D2"/></marker>
+</defs><rect width="960" height="440" rx="22" fill="#10192B"/><circle cx="35" cy="78" r="0.7" fill="#fff" opacity="0.12"/><circle cx="84" cy="184" r="1.4" fill="#fff" opacity="0.3"/><circle cx="578" cy="226" r="0.7" fill="#fff" opacity="0.3"/><circle cx="52" cy="172" r="0.7" fill="#fff" opacity="0.12"/><circle cx="759" cy="372" r="0.7" fill="#fff" opacity="0.2"/><circle cx="660" cy="221" r="1.4" fill="#fff" opacity="0.2"/><circle cx="735" cy="124" r="1.4" fill="#fff" opacity="0.2"/><circle cx="692" cy="91" r="1" fill="#fff" opacity="0.12"/><circle cx="43" cy="430" r="1" fill="#fff" opacity="0.3"/><circle cx="122" cy="17" r="1.4" fill="#fff" opacity="0.3"/><circle cx="490" cy="105" r="0.7" fill="#fff" opacity="0.12"/><circle cx="807" cy="319" r="1.4" fill="#fff" opacity="0.3"/><circle cx="386" cy="115" r="0.7" fill="#fff" opacity="0.3"/><circle cx="354" cy="421" r="1.4" fill="#fff" opacity="0.12"/><circle cx="859" cy="268" r="1" fill="#fff" opacity="0.3"/><circle cx="869" cy="15" r="1" fill="#fff" opacity="0.2"/><circle cx="595" cy="216" r="1.4" fill="#fff" opacity="0.12"/><circle cx="217" cy="122" r="1.4" fill="#fff" opacity="0.2"/><circle cx="677" cy="191" r="1.4" fill="#fff" opacity="0.3"/><circle cx="716" cy="75" r="0.7" fill="#fff" opacity="0.12"/><circle cx="202" cy="253" r="0.7" fill="#fff" opacity="0.12"/><circle cx="594" cy="105" r="1.4" fill="#fff" opacity="0.3"/><circle cx="517" cy="82" r="1" fill="#fff" opacity="0.3"/><circle cx="814" cy="137" r="0.7" fill="#fff" opacity="0.12"/><circle cx="792" cy="327" r="0.7" fill="#fff" opacity="0.3"/><circle cx="328" cy="68" r="1" fill="#fff" opacity="0.3"/><circle cx="733" cy="343" r="1" fill="#fff" opacity="0.2"/><circle cx="830" cy="239" r="0.7" fill="#fff" opacity="0.12"/><circle cx="509" cy="345" r="1" fill="#fff" opacity="0.2"/><circle cx="210" cy="171" r="0.7" fill="#fff" opacity="0.2"/><circle cx="882" cy="406" r="1.4" fill="#fff" opacity="0.12"/><circle cx="856" cy="397" r="0.7" fill="#fff" opacity="0.3"/><circle cx="423" cy="145" r="1.4" fill="#fff" opacity="0.3"/><circle cx="230" cy="390" r="1" fill="#fff" opacity="0.2"/><circle cx="861" cy="196" r="1.4" fill="#fff" opacity="0.3"/><circle cx="721" cy="277" r="1.4" fill="#fff" opacity="0.12"/><circle cx="935" cy="75" r="1.4" fill="#fff" opacity="0.12"/><circle cx="876" cy="143" r="1" fill="#fff" opacity="0.2"/><circle cx="662" cy="419" r="0.7" fill="#fff" opacity="0.3"/><circle cx="615" cy="217" r="1.4" fill="#fff" opacity="0.12"/><circle cx="548" cy="44" r="1.4" fill="#fff" opacity="0.2"/><circle cx="104" cy="85" r="1.4" fill="#fff" opacity="0.12"/><circle cx="419" cy="89" r="1.4" fill="#fff" opacity="0.3"/><circle cx="344" cy="142" r="1" fill="#fff" opacity="0.12"/><circle cx="712" cy="352" r="0.7" fill="#fff" opacity="0.2"/><circle cx="531" cy="261" r="1.4" fill="#fff" opacity="0.12"/>
+<rect x="90" y="145.0" width="72" height="225.0" rx="8" fill="#FF7A59" stroke="none" stroke-width="0"/>
+<text x="126" y="135.0" font-size="21" fill="#F4F1E8" text-anchor="middle" font-weight="800" >75%</text>
+<text x="126" y="400" font-size="18" fill="#AEB6D2" text-anchor="middle" font-weight="700" >1</text>
+<rect x="192" y="201.25" width="72" height="168.75" rx="8" fill="#FF7A59" stroke="none" stroke-width="0"/>
+<text x="228" y="191.25" font-size="21" fill="#F4F1E8" text-anchor="middle" font-weight="800" >56%</text>
+<text x="228" y="400" font-size="18" fill="#AEB6D2" text-anchor="middle" font-weight="700" >2</text>
+<rect x="294" y="243.4375" width="72" height="126.5625" rx="8" fill="#FFC845" stroke="none" stroke-width="0"/>
+<text x="330" y="233.4375" font-size="21" fill="#F4F1E8" text-anchor="middle" font-weight="800" >42%</text>
+<text x="330" y="400" font-size="18" fill="#AEB6D2" text-anchor="middle" font-weight="700" >3</text>
+<rect x="396" y="275.078125" width="72" height="94.921875" rx="8" fill="#FF7A59" stroke="none" stroke-width="0"/>
+<text x="432" y="265.078125" font-size="21" fill="#F4F1E8" text-anchor="middle" font-weight="800" >32%</text>
+<text x="432" y="400" font-size="18" fill="#AEB6D2" text-anchor="middle" font-weight="700" >4</text>
+<rect x="498" y="298.80859375" width="72" height="71.19140625" rx="8" fill="#FF7A59" stroke="none" stroke-width="0"/>
+<text x="534" y="288.80859375" font-size="21" fill="#F4F1E8" text-anchor="middle" font-weight="800" >24%</text>
+<text x="534" y="400" font-size="18" fill="#AEB6D2" text-anchor="middle" font-weight="700" >5</text>
+<rect x="600" y="316.6064453125" width="72" height="53.3935546875" rx="8" fill="#FF7A59" stroke="none" stroke-width="0"/>
+<text x="636" y="306.6064453125" font-size="21" fill="#F4F1E8" text-anchor="middle" font-weight="800" >18%</text>
+<text x="636" y="400" font-size="18" fill="#AEB6D2" text-anchor="middle" font-weight="700" >6</text>
+<rect x="702" y="329.954833984375" width="72" height="40.045166015625" rx="8" fill="#FF7A59" stroke="none" stroke-width="0"/>
+<text x="738" y="319.954833984375" font-size="21" fill="#F4F1E8" text-anchor="middle" font-weight="800" >13%</text>
+<text x="738" y="400" font-size="18" fill="#AEB6D2" text-anchor="middle" font-weight="700" >7</text>
+<rect x="804" y="339.96612548828125" width="72" height="30.03387451171875" rx="8" fill="#FF7A59" stroke="none" stroke-width="0"/>
+<text x="840" y="329.96612548828125" font-size="21" fill="#F4F1E8" text-anchor="middle" font-weight="800" >10%</text>
+<text x="840" y="400" font-size="18" fill="#AEB6D2" text-anchor="middle" font-weight="700" >8</text>
+<text x="480" y="428" font-size="16" fill="#AEB6D2" text-anchor="middle" font-weight="500" >times in a row, all of them right</text>
+</svg>

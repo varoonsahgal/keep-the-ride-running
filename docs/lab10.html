@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" class="d3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 10 · Count the Till · Keep the Ride Running</title>
+<meta name="description" content="Keep the Ride Running: a three-day, hands-on course in running AI agents in production: measure, trace, recover, limit, release and handle a live incident.">
+<script>try{var t=localStorage.getItem('gravity:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261225a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2310192B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214%22%20r%3D%228%22%20stroke%3D%22%23FFC845%22%2F%3E%3Cpath%20d%3D%22M16%206v16M8%2014h16M10.4%208.4l11.2%2011.2M21.6%208.4L10.4%2019.6%22%20stroke%3D%22%23FFC845%22%20stroke-width%3D%221%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16%2014l-5%2013M16%2014l5%2013M9%2027h14%22%20stroke%3D%22%23FF7A59%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%222%22%20fill%3D%22%23FF7A59%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%233DDCA0%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%236CC5FF%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%23A98BFF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="lab10" data-lab-minutes="50">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10192B"/><g fill="none" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="14" r="8" stroke="#FFC845"/><path d="M16 6v16M8 14h16M10.4 8.4l11.2 11.2M21.6 8.4L10.4 19.6" stroke="#FFC845" stroke-width="1" opacity=".7"/><path d="M16 14l-5 13M16 14l5 13M9 27h14" stroke="#FF7A59"/></g><g><circle cx="16" cy="6" r="2" fill="#FF7A59"/><circle cx="24" cy="14" r="2" fill="#3DDCA0"/><circle cx="8" cy="14" r="2" fill="#6CC5FF"/><circle cx="16" cy="22" r="2" fill="#A98BFF"/></g></svg><span class="brand-t">Keep the Ride Running<small>AI agents in production</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1"><span class="dot"></span>Day 1<span class="lbl-long"> · Soft Opening</span></a>
+      <a href="index.html#day2" class="daylink d2"><span class="dot"></span>Day 2<span class="lbl-long"> · Peak Season</span></a>
+      <a href="index.html#day3" class="daylink d3" aria-current="page"><span class="dot"></span>Day 3<span class="lbl-long"> · Fireworks Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Day 3 · Fireworks Night &nbsp;·&nbsp; Lab 10 of 12</p>
+    <h1>Count the Till</h1>
+    <p class="lede">Two lists of the same night. They don&#39;t agree, and one of them moved real money.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">50 min</span></span><span class="chip"><b>Level</b> <span class="cv">Basic Python</span></span><span class="chip"><b>You need</b> <span class="cv">Lab 9 finished, or your instructor&#39;s word: <code>python park.py catchup 10 WORD</code></span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">A repair script you can run twice without paying anyone twice</span></span></div>
+  </div>
+  <button class="timer" type="button" data-min="50" title="Lab timer: click to start or pause, double-click to reset"><span class="timer-k">Lab timer</span><b>50:00</b><small>click to start</small></button>
+</div></section>
+<nav class="route" aria-label="All labs"><div class="route-in">
+    <div class="route-day d1"><span class="route-k">Day 1 · Soft Opening</span><div class="route-dots"><a href="lab01.html" data-lab="lab01" title="Lab 1 · The Smile Score"><b>1</b><span>The Smile Score</span></a><a href="lab02.html" data-lab="lab02" title="Lab 2 · Follow the Ticket"><b>2</b><span>Follow the Ticket</span></a><a href="lab03.html" data-lab="lab03" title="Lab 3 · The Double Refund"><b>3</b><span>The Double Refund</span></a><a href="lab04.html" data-lab="lab04" title="Lab 4 · When the Ride Stops"><b>4</b><span>When the Ride Stops</span></a></div></div>
+    <div class="route-day d2"><span class="route-k">Day 2 · Peak Season</span><div class="route-dots"><a href="lab05.html" data-lab="lab05" title="Lab 5 · Power Cut"><b>5</b><span>Power Cut</span></a><a href="lab06.html" data-lab="lab06" title="Lab 6 · Approved Yesterday, Changed Today"><b>6</b><span>Approved Yesterday, Changed Today</span></a><a href="lab07.html" data-lab="lab07" title="Lab 7 · The Note That Gives Orders"><b>7</b><span>The Note That Gives Orders</span></a><a href="lab08.html" data-lab="lab08" title="Lab 8 · The Runaway Queue"><b>8</b><span>The Runaway Queue</span></a></div></div>
+    <div class="route-day d3"><span class="route-k">Day 3 · Fireworks Night</span><div class="route-dots"><a href="lab09.html" data-lab="lab09" title="Lab 9 · Sandbags First"><b>9</b><span>Sandbags First</span></a><a href="lab10.html" data-lab="lab10" title="Lab 10 · Count the Till" aria-current="page"><b>10</b><span>Count the Till</span></a><a href="lab11.html" data-lab="lab11" title="Lab 11 · Radio Check"><b>11</b><span>Radio Check</span></a><a href="lab12.html" data-lab="lab12" title="Lab 12 · Fireworks Night"><b>12</b><span>Fireworks Night</span></a></div></div>
+  </div></nav>
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#part-1-look-at-the-night">Part 1 · Look at the night</a></li><li><a href="#part-2-write-the-comparison">Part 2 · Write the comparison</a></li><li><a href="#part-3-repair-with-care">Part 3 · Repair with care</a></li><li><a href="#on-your-own">On your own</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details><aside class="story"><span class="story-k">📻 On the radio: June Halloway · finance</span><p>&quot;At closing time every shop in this park counts its till. Then we compare the cash with the receipts. Nobody is offended by it. Now Pip pays out more than all the shops together, and nobody has counted Pip&#39;s till since the season opened. I&#39;ll make coffee.&quot;</p>
+</aside>
+<div class="callout overview"><div class="ico">🧭</div><div><span class="box-lbl">Overview</span><p>You compare what Pip wrote down with what TokenBooth did, sort the differences, and repair only what is safe to repair.</p>
+<p class="ov-learn"><b>New ideas, each taught in the step that uses it:</b><span>reconciliation</span><span>drift</span><span>safe repair</span><span>human handover</span></p>
+</div></div>
+<h2 id="part-1-look-at-the-night">Part 1 · Look at the night</h2>
+<h3 class="step" id="step-1-1">1.1 · Load the dawn books<span class="mins" data-step-minutes="4">4 min</span></h3>
+<pre><code>python park.py books --dawn
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>compare() reports no differences.</code></p>
+<p class="why"><strong>Why:</strong> the starter <code>compare</code> always returns an empty list. A check that can&#39;t fail always looks like good news.</p>
+<h3 class="step" id="step-1-2">1.2 · Find one by eye<span class="mins" data-step-minutes="4">4 min</span></h3>
+<pre><code>python park.py ops
+python park.py ledger
+</code></pre>
+<p>There are 30 operations and 31 ledger rows. Find <strong>two</strong> differences yourself. Look for an order that appears twice in the ledger, and for one that is in only one of the lists.</p>
+<p class="see"><strong>You should see:</strong> at least one order with two payments, near the end of the ledger.</p>
+<p class="why"><strong>Why:</strong> now you know what a difference looks like, and why nobody will do this by eye every morning.</p>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Reconciliation and drift</span><p><strong>Reconciliation</strong> means comparing two records of the same events and explaining every difference. You do it when you check your bank statement against your receipts. The differences are called <strong>drift</strong>. Some drift is normal in any system that spans two companies. Drift that nobody looks at is how small losses become large ones.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">June asks which of the two lists is right about money. What do you answer?</p><ol class="opts"><li><button type="button" data-ok="0">Our operations, because we wrote them</button><div class="fb" hidden>We wrote down what we wanted to happen.</div></li><li><button type="button" data-ok="1">TokenBooth&#39;s ledger, because that is where money moved</button><div class="fb" hidden>Right. Our list explains why. Their list says what happened (step 1.2).</div></li><li><button type="button" data-ok="0">The one with more rows</button><div class="fb" hidden>More rows can just as well mean more mistakes.</div></li></ol></div></section>
+<h2 id="part-2-write-the-comparison">Part 2 · Write the comparison</h2>
+<figure class="diagram"><img src="images/diagrams/lab10-ledger-match.svg" alt="Two columns of records joined by lines; five kinds of mismatch are marked in different colours" loading="lazy"><figcaption>Walk from our list to theirs, then from theirs to ours. The second walk finds what we never knew about.</figcaption></figure>
+<h3 class="step" id="step-2-1">2.1 · Sort the differences<span class="mins" data-step-minutes="14">14 min</span></h3>
+<p>Open <code>service/reconcile.py</code>. <code>compare(ops, ledger, expected)</code> receives plain lists, so you need no database here. <code>expected</code> holds what the policy owes for each order, in cents. Return one finding for each problem:</p>
+<table>
+<thead>
+<tr>
+<th>kind</th>
+<th>What happened</th>
+<th>cents</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>missing</code></td>
+<td>We say settled, the ledger has nothing</td>
+<td>our amount</td>
+</tr>
+<tr>
+<td><code>unrecorded</code></td>
+<td>The ledger has it, our operation doesn&#39;t say settled</td>
+<td>ledger amount</td>
+</tr>
+<tr>
+<td><code>wrong_amount</code></td>
+<td>The first payment isn&#39;t what the policy owes</td>
+<td>paid minus owed</td>
+</tr>
+<tr>
+<td><code>duplicate</code></td>
+<td>There is a second ledger row for the same order</td>
+<td>the extra row</td>
+</tr>
+<tr>
+<td><code>orphan</code></td>
+<td>The ledger has an order we have no operation for</td>
+<td>ledger amount</td>
+</tr>
+</tbody></table>
+<p>Each finding is a dictionary with <code>kind</code>, <code>op_id</code>, <code>order_id</code>, <code>refund_id</code> and <code>cents</code>. Use <code>None</code> where there is nothing to fill in. A missing refund looks like this:</p>
+<pre><code class="language-python">{&quot;kind&quot;: &quot;missing&quot;, &quot;op_id&quot;: op[&quot;op_id&quot;], &quot;order_id&quot;: op[&quot;order_id&quot;],
+ &quot;refund_id&quot;: None, &quot;cents&quot;: op[&quot;amount_cents&quot;]}
+</code></pre>
+<p>Run <code>python park.py books --dawn</code> after each kind you add.</p>
+<p class="see"><strong>You should see:</strong> seven findings, once all five kinds are in.</p>
+<pre><code>  kind          operation  order     refund   cents
+  wrong_amount  OP-D05     ORD-1357  TB-0005  6400
+  missing       OP-D08     ORD-1360  -        9800
+  wrong_amount  OP-D12     ORD-1364  TB-0012  6400
+  unrecorded    OP-D16     ORD-1368  TB-0016  6400
+  wrong_amount  OP-D20     ORD-1372  TB-0020  6400
+  duplicate     OP-D23     ORD-1375  TB-0031  9800
+  orphan        -          ORD-1383  TB-0032  6400
+</code></pre>
+<p class="why"><strong>Why:</strong> each kind has its own cause and its own repair. A single number, &quot;seven problems&quot;, would help nobody.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>For each operation, collect the ledger rows with the same <code>order_id</code>. The number of rows, 0, 1 or 2, already tells you most of the story.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>One kind can&#39;t be found by walking through our operations, however carefully you do it.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>You need two loops. The second goes through the ledger and asks: do we know this order?</p>
+</div></details>
+
+
+
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Which problem would you never find by going through your own operations one by one?</p><ol class="opts"><li><button type="button" data-ok="0">The missing refund</button><div class="fb" hidden>You have the operation. You would see that its payment is absent.</div></li><li><button type="button" data-ok="0">The wrong amount</button><div class="fb" hidden>You have both sides to compare.</div></li><li><button type="button" data-ok="1">The orphan, because there is no operation to start from</button><div class="fb" hidden>Right. What you never recorded can only be found from the other side (step 2.1).</div></li></ol></div></section>
+<h2 id="part-3-repair-with-care">Part 3 · Repair with care</h2>
+<div class="callout concept"><div class="ico">🎡</div><div><span class="box-lbl">New idea · Safe repair</span><p>A <strong>safe repair</strong> finishes something that was already decided, and does no harm if it runs twice. Sending a refund we promised is safe. Taking money back from a guest is a new decision, and it lands on a real person. That one goes to a human, with everything they need in the ticket.</p>
+</div></div>
+<h3 class="step" id="step-3-1">3.1 · Fix two kinds, hand over three<span class="mins" data-step-minutes="14">14 min</span></h3>
+<p>Write <code>repair(ctx, finding)</code>. It returns <code>&quot;fixed&quot;</code> or <code>&quot;ticket&quot;</code>.</p>
+<ul>
+<li><code>missing</code>: pay it, with the stored operation. <code>payments.refund(ctx, op)</code> still uses your key from Day 1. Save the result with <code>operations.advance</code>.</li>
+<li><code>unrecorded</code>: no money moves. Update our record so it matches the ledger.</li>
+<li>The other three: open <strong>one</strong> ticket for each. <code>ctx.tickets.open(order_id, reason, ref=ref)</code> does not check for repeats. <code>ctx.tickets.find(ref)</code> tells you whether a ticket with that <code>ref</code> exists.</li>
+</ul>
+<p>Loading and saving an operation look like this:</p>
+<pre><code class="language-python">row = ctx.db.execute(&quot;SELECT * FROM operations WHERE op_id = ?&quot;, (finding[&quot;op_id&quot;],)).fetchone()
+op = dict(row)
+operations.advance(ctx, op, &quot;settled&quot;, refund_id=&quot;TB-0000&quot;)   # put the real refund id here
+</code></pre>
+<pre><code>python park.py books --repair
+</code></pre>
+<p>A repair changes the books. To try again after a change in your code, put the night back first with <code>python park.py books --dawn</code>.</p>
+<p class="see"><strong>You should see:</strong> the seven findings again with a result column: 2 × <code>fixed</code> and 5 × <code>ticket</code>.</p>
+<p class="why"><strong>Why:</strong> the script does the boring part, and the people get a short list of five decisions with order, reason and amount.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>You have done all of this before: paying with a key in Lab 3, moving states in Lab 5, a ticket with a <code>ref</code> in Lab 3.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>A <code>ref</code> must be the same tomorrow for the same problem, and different for a different problem.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Build the <code>ref</code> from facts in the finding. No time, no random number.</p>
+</div></details>
+
+<h3 class="step" id="step-3-2">3.2 · Run it twice<span class="mins" data-step-minutes="3">3 min</span></h3>
+<pre><code>python park.py books --repair
+</code></pre>
+<p class="see"><strong>You should see:</strong> only the five tickets are listed. The two repairs are gone, because those books now agree. No new payment and no new ticket.</p>
+<p class="why"><strong>Why:</strong> repair jobs crash, get scheduled twice and get started by two people at once. Running twice has to be boring.</p>
+<h3 class="step" id="step-3-3">3.3 · Inspection<span class="mins" data-step-minutes="2">2 min</span></h3>
+<pre><code>python park.py check 10
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>5 of 5 passed. Sticker earned.</code></p>
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>You can compare two systems, explain every difference, fix what is safe and hand over the rest. That is the difference between &quot;we rolled back&quot; and &quot;we put it right&quot;.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">The script pays the missing refund and crashes before it saves the receipt. You run it again. What happens to that guest?</p><ol class="opts"><li><button type="button" data-ok="0">They are paid twice</button><div class="fb" hidden>The ledger has a payment now, so the refund is no longer <code>missing</code>.</div></li><li><button type="button" data-ok="1">Nothing, because the ledger now shows the payment</button><div class="fb" hidden>Right. Look first, pay second. Your key is the second lock, for two copies running at once (step 3.1).</div></li><li><button type="button" data-ok="0">A person gets a ticket</button><div class="fb" hidden>Only wrong amounts, duplicates and orphans go to a person.</div></li></ol></div></section>
+<div class="callout atwork"><div class="ico">🛠️</div><div><span class="box-lbl">At your work</span><p>Check how long your payment company remembers a key. Stripe, for example, may remove idempotency keys <strong>once they are at least 24 hours old</strong>. A repair script that runs three days later with the old key could then pay a second time. So for old cases, look in the ledger first and pay only if nothing is there. Your <code>compare</code> does that by design: it finds a refund <code>missing</code> only after reading the ledger. (<a href="https://docs.stripe.com/api/idempotent_requests">Stripe docs</a>)</p>
+</div></div>
+<h2 id="on-your-own">On your own</h2>
+<h3 class="step">Pick a challenge, then take the quiz<span class="mins" data-step-minutes="9">9 min</span></h3>
+<h3 class="challenge-h">Challenge A · Think: why not take it back?</h3>
+<p>The script knows that five guests got too much, and exactly how much. TokenBooth can take money out of a wallet. Dex suggests that the script should do it. Name three reasons to say no, and one case where you might say yes.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Look at the orphan. What do you know about it?</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Compare the two possible mistakes: leaving $64 with a guest who shouldn&#39;t have it, and taking $64 from a guest who should.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Who has to explain it to the guest?</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<p>Reasons to say no:</p>
+<ul>
+<li><strong>We may be wrong.</strong> The orphan could be a refund that a colleague made by hand at the counter, with good reason.</li>
+<li><strong>The harm isn&#39;t equal.</strong> $64 too much costs the park $64. Money vanishing from a wallet costs a guest&#39;s trust, and perhaps their dinner.</li>
+<li><strong>It is a new decision.</strong> The policy says what to refund. It says nothing about taking money back.</li>
+</ul>
+<p>You might say yes when the mistake was found within minutes, the guest hasn&#39;t seen the money yet, and the terms allow it. Even then, let a person approve the batch.</p>
+</div></details>
+
+<h3 class="challenge-h">Challenge B · Build: one number for the director</h3>
+<p>Nana Osei wants to know how much was overpaid last night, in total. Save this as <code>mine.py</code> and complete it:</p>
+<pre><code class="language-python">from park import world
+from grove import sim
+from service import reconcile
+
+findings = reconcile.compare(*sim.books(world()))
+total = ...
+print(f&quot;Overpaid: ${total / 100:.2f}&quot;)
+</code></pre>
+<p class="expected"><strong>Expected:</strong> <code>Overpaid: $354.00</code></p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Each finding has <code>kind</code> and <code>cents</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Which kinds mean that too much money left the park? Two kinds don&#39;t.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p><code>sum(... for f in findings if f[&quot;kind&quot;] in ...)</code></p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<pre><code class="language-python">total = sum(f[&quot;cents&quot;] for f in findings
+            if f[&quot;kind&quot;] in (&quot;wrong_amount&quot;, &quot;duplicate&quot;, &quot;orphan&quot;))
+</code></pre>
+<p>Three wrong amounts of $64, one duplicate of $98 and one orphan of $64. A <code>missing</code> refund is money we still owe, and an <code>unrecorded</code> one was paid correctly. Adding them all up would give the director a large number that means nothing.</p>
+</div></details>
+
+<h2 id="quiz">Quiz</h2>
+<section class="quiz"><div class="quiz-h"><span class="qc-k">Quiz · 4 questions</span><span class="quiz-score" aria-live="polite"></span></div><div class="qq" data-n="1"><p class="q" data-n="1">An agent creates orders in a supplier&#39;s system. How do you find out what it really ordered?</p><ol class="opts"><li><button type="button" data-ok="0">Read the agent&#39;s log of successful calls</button><div class="fb" hidden>That is one of the two lists. It can&#39;t check itself.</div></li><li><button type="button" data-ok="1">Compare your records with the supplier&#39;s order list, in both directions</button><div class="fb" hidden>Right. The second direction finds orders you never recorded (Part 2).</div></li><li><button type="button" data-ok="0">Ask the agent to summarise its day</button><div class="fb" hidden>It would tell you a good story.</div></li><li><button type="button" data-ok="0">Wait for the invoice</button><div class="fb" hidden>That is reconciliation too, a month late.</div></li></ol></div><div class="qq" data-n="2"><p class="q" data-n="2">A repair job finds 400 problems of the same kind this morning, and usually finds 3. What should it do?</p><ol class="opts"><li><button type="button" data-ok="0">Fix all 400 quickly</button><div class="fb" hidden>If the comparison itself is broken, that is 400 new problems.</div></li><li><button type="button" data-ok="0">Ignore them, since the kind is known</button><div class="fb" hidden>The kind is known. The number is not normal.</div></li><li><button type="button" data-ok="1">Stop and call a person</button><div class="fb" hidden>Right. A repair job needs a limit too. An unusual number is a finding of its own.</div></li><li><button type="button" data-ok="0">Open 400 tickets</button><div class="fb" hidden>Nobody reads 400 tickets.</div></li></ol></div><div class="qq" data-n="3"><p class="q" data-n="3">What makes a repair safe to automate?</p><ol class="opts"><li><button type="button" data-ok="0">It is easy to code</button><div class="fb" hidden>Taking money back is easy to code as well.</div></li><li><button type="button" data-ok="0">It is rare</button><div class="fb" hidden>Rare things get less testing, not more.</div></li><li><button type="button" data-ok="1">It finishes something already decided, and running it twice changes nothing</button><div class="fb" hidden>Right. Both halves matter (Part 3).</div></li><li><button type="button" data-ok="0">A senior engineer wrote it</button><div class="fb" hidden>The guest can&#39;t tell.</div></li></ol></div><div class="qq" data-n="4"><p class="q" data-n="4">How often should you reconcile?</p><ol class="opts"><li><button type="button" data-ok="0">Once, after each incident</button><div class="fb" hidden>Then you only find the incidents you already know about.</div></li><li><button type="button" data-ok="1">On a schedule, often enough that a difference is still cheap to fix</button><div class="fb" hidden>Right. A till is counted every evening for that reason.</div></li><li><button type="button" data-ok="0">Only when a guest complains</button><div class="fb" hidden>Guests who were paid too much rarely complain.</div></li><li><button type="button" data-ok="0">Once a year, for the audit</button><div class="fb" hidden>By then nobody remembers why.</div></li></ol></div></section>
+<h2 id="key-takeaways">Key takeaways</h2>
+<div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
+<ul>
+<li><strong>Rollback is not repair.</strong> Someone has to count the till.</li>
+<li><strong>Compare in both directions.</strong> What you never recorded is only on their list.</li>
+<li><strong>Sort before you fix.</strong> Each kind has its own cause and its own repair.</li>
+<li><strong>Finish promises. Don&#39;t take back gifts.</strong> New decisions belong to people.</li>
+<li><strong>Running twice must be boring.</strong> Same key, same ticket, no surprise.</li>
+</ul>
+</div></div>
+<p><strong>Next:</strong> Lab 11 · Radio Check. June found this at dawn. You would rather have known at 18:54.</p>
+
+<div class="pager">
+  <a href="lab09.html"><small>Previous</small>← Lab 9 · Sandbags First</a>
+  <a href="lab11.html" class="next"><small>Next</small>Lab 11 · Radio Check →</a>
+</div>
+</main>
+<footer><span><b>Keep the Ride Running</b> · Gravity Grove, TokenBooth, their people and their guests are fictional, created for training.</span><span>Pip is a scripted stand-in for a language model, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261225a"></script>
+</body>
+</html>
